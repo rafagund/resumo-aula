@@ -812,7 +812,7 @@ function stNotes(){const s=scale(),w=stPos?windows()[stPos-1]:null,lo=w?w[0]:0,h
 for(let k=0;k<6;k++)for(let f=lo;f<=hi;f++){const pc=((OPEN[k]+f-ekey)%12+12)%12;if(!s.iv.includes(pc))continue;const m=OPEN[k]+f;if(seen.has(m))continue;seen.add(m);out.push({k,f,m,pc})}
 out.sort((a,b)=>a.m-b.m);return out}
 function stBuild(){const n=stNotes();stSeq=n.concat(n.slice(0,-1).reverse().slice(1));if(!stSeq.length)stSeq=n}
-function drawH(){const s=scale(),W=1100,FR=12,ML=70,MR=20,top=40,sh=46,H=top+5*sh+70,fw=(W-ML-MR)/(FR+.6),X=f=>f===0?ML+fw*.3:ML+fw*.6+(f-.5)*fw,Y=k=>top+(5-k)*sh,win=stPos?windows()[stPos-1]:null,fl=useFlat();
+function drawH(){const s=scale(),W=1100,FR=12,ML=70,MR=20,top=40,sh=46,H=top+5*sh+70,fw=(W-ML-MR)/(FR+.6),X=f=>f===0?ML+fw*.3:ML+fw*.6+(f-.5)*fw,Y=k=>top+k*sh,win=stPos?windows()[stPos-1]:null,fl=useFlat();
 const RN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];let o='';
 if(win){const x0=win[0]===0?ML-6:ML+fw*.6+(win[0]-1)*fw,x1=ML+fw*.6+win[1]*fw;o+='<rect x="'+x0+'" y="'+(top-24)+'" width="'+(x1-x0)+'" height="'+(5*sh+48)+'" rx="8" fill="rgba(220,196,156,.08)"/>'}
 o+='<rect x="'+(ML+fw*.6-3)+'" y="'+top+'" width="6" height="'+(5*sh)+'" rx="1" fill="#eeeeee"/>';
