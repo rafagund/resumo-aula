@@ -79,6 +79,19 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro T
 .bases a{font-size:14px;padding:6px 11px;border-radius:6px;background:#2b2b2b;text-decoration:none;color:var(--fg)}
 .bases a:hover{color:var(--wood)}
 /* strum strip */
+.practice{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 28px;border-radius:24px;border:0;background:linear-gradient(#e6d1ab,#cfb58a);color:#2a1d10;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(220,196,156,.18)}
+.practice svg{width:16px;height:16px}
+.study{position:fixed;inset:0;z-index:50;background:#050505;overflow-y:auto;padding:clamp(14px,3vw,36px)}
+.study-in{max-width:1200px;margin:0 auto;display:grid;gap:18px}
+.sthead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sthead h2{font-size:clamp(28px,3.6vw,42px);font-weight:700;letter-spacing:-.02em}
+.stclose{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:#1a1a1a;color:var(--fg);font-size:26px;line-height:1;cursor:pointer;flex:none}
+.stchips{justify-content:center}
+.hneck{background:linear-gradient(#141414,#0b0b0b);border:1px solid rgba(255,255,255,.06);border-radius:12px;overflow-x:auto;scrollbar-width:thin}
+.hneck svg{display:block;min-width:760px;width:100%;height:auto}
+.stctrl{display:grid;gap:12px;max-width:820px;width:100%;margin:0 auto}
+.stbtns{gap:22px;align-items:center}
+.sthint{text-align:center;font-size:14px}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .shead h3{font-size:20px}
 .lnk{border:0;background:none;color:var(--muted);font:700 12.5px "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:6px 8px;border-radius:6px}
@@ -170,7 +183,8 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
 .beats i.on{background:var(--root);box-shadow:none}
 ol.tips{margin:0;padding-left:20px;display:grid;gap:6px}
 /* escalas */
-.sgrid{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr) minmax(280px,360px);gap:22px;align-items:start}
+.sgrid{display:grid;grid-template-columns:minmax(230px,280px) minmax(240px,300px) minmax(0,1fr);gap:22px;align-items:start}
+.neckwrap{width:100%;max-width:520px;justify-self:center}
 .wheelcol{display:grid;gap:16px;justify-items:center;position:sticky;top:20px}
 .wheel{width:100%;max-width:300px;aspect-ratio:1}
 .wheel svg{width:100%;height:100%;display:block}
@@ -200,7 +214,7 @@ ol.tips{margin:0;padding-left:20px;display:grid;gap:6px}
 .neckwrap{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;border-radius:10px;scrollbar-width:thin;background:linear-gradient(#141414,#0b0b0b);border:1px solid rgba(255,255,255,.06)}
 .neck{position:relative}
 .neck svg{display:block;width:100%}
-@media (max-width:1180px){.cols,.bgrid{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}.wheelcol{position:static;grid-column:1}.plist{grid-column:1}.neckwrap{grid-column:2;grid-row:1/span 2}}
+@media (max-width:1180px){.cols,.bgrid{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:minmax(250px,320px) minmax(0,1fr)}.wheelcol{position:static;grid-column:1}.plist{grid-column:1}.neckwrap{grid-column:2;grid-row:1/span 2}}
 @media (max-width:900px){
 .app{grid-template-columns:minmax(0,1fr)}
 .side{position:static;height:auto;border-right:0;border-bottom:1px solid #1c1c1c;padding:14px max(16px,env(safe-area-inset-left,0px)) 10px;gap:12px}
@@ -341,12 +355,25 @@ main.content{padding-top:16px}
 <button class="tool" id="elab" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M9 9h6M12 9v7"/></svg><span id="elabt">Graus</span></button>
 <button class="tool" id="eclick" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 21h8l-2-17h-4z"/><path d="M12 15l5-8"/></svg>Metrônomo</button>
 </div>
+<button class="practice" id="epract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button>
 </div>
 <div class="plist" id="plist"></div>
 <div class="neckwrap" id="neckwrap"><div class="neck" id="neck"><svg id="nsvg"></svg></div></div>
 </div>
 </section>
 </main>
+<div class="study" id="study" hidden role="dialog" aria-label="Tela de estudo">
+<div class="study-in">
+<div class="sthead"><div><h2 id="stt">Escala</h2><p class="muted" id="sts"></p></div><button class="stclose" id="stclose" aria-label="Fechar">×</button></div>
+<div class="chips stchips" id="stpos"></div>
+<div class="hneck" id="hneck"><svg id="hsvg"></svg></div>
+<div class="stctrl">
+<div class="speeds" id="stspeeds"><button data-b="60"><b>Lento</b><small>60</small></button><button data-b="80"><b>Estudo</b><small>80</small></button><button data-b="110"><b>Performance</b><small>110</small></button></div>
+<div class="sliders"><label class="sl"><span class="sll">BPM</span><output id="stobpm">80</output><input type="range" id="strbpm" min="40" max="180" value="80" aria-label="Andamento"></label><label class="sl"><span class="sll">NOTAS POR TEMPO</span><output id="stonpb">1</output><input type="range" id="strnpb" min="1" max="4" value="1" aria-label="Notas por tempo"></label></div>
+<div class="pc stbtns"><button class="lnk" id="stclick" aria-pressed="true">Metrônomo</button><button class="playc" id="stplay" aria-label="Tocar"><svg viewBox="0 0 20 20"><path id="sticon" d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button><button class="lnk" id="stlab" aria-pressed="false">Graus</button></div>
+<p class="muted sthint">A escala sobe e desce dentro do desenho escolhido, uma nota por vez. A nota da vez acende em verde.</p>
+</div></div></div>
+
 </div>
 
 <script>
@@ -751,6 +778,45 @@ let etimer=0,eT=0;function estop(){clearInterval(etimer);etimer=0;$('#eclick').s
 $('#eclick').onclick=()=>{if(etimer)return estop();audio();ac.resume();let b=0;eT=ac.currentTime+.05;etimer=setInterval(()=>{while(eT<ac.currentTime+.12){click(eT,b%4===0);b++;eT+=60/80}},25);$('#eclick').setAttribute('aria-pressed','true')};
 $('#eplay').onclick=()=>{audio();ac.resume();const s=scale();const m=40+rootFret6();const notes=[];for(let o=0;o<2;o++)s.iv.forEach(iv=>notes.push(m+o*12+iv));notes.push(m+24);const all=notes.concat(notes.slice(0,-1).reverse());let t=ac.currentTime+.05;all.forEach(n=>{pluck(n,t,.2,.6);t+=.22})};
 
+/* ---------- tela de estudo das escalas ---------- */
+let stOn=false,stTimer=0,stSeq=[],stStep=0,stNext=0,stQ=[],stRaf=0,stCur=-1,stBpm=store.get('stbpm',80),stNpb=store.get('stnpb',1),stClick=store.get('stclick',true),stPos=0;
+function stNotes(){const s=scale(),w=stPos?windows()[stPos-1]:null,lo=w?w[0]:0,hi=w?w[1]:4,seen=new Set(),out=[];
+for(let k=0;k<6;k++)for(let f=lo;f<=hi;f++){const pc=((OPEN[k]+f-ekey)%12+12)%12;if(!s.iv.includes(pc))continue;const m=OPEN[k]+f;if(seen.has(m))continue;seen.add(m);out.push({k,f,m,pc})}
+out.sort((a,b)=>a.m-b.m);return out}
+function stBuild(){const n=stNotes();stSeq=n.concat(n.slice(0,-1).reverse().slice(1));if(!stSeq.length)stSeq=n}
+function drawH(){const s=scale(),W=1100,FR=12,ML=70,MR=20,top=40,sh=46,H=top+5*sh+70,fw=(W-ML-MR)/(FR+.6),X=f=>f===0?ML+fw*.3:ML+fw*.6+(f-.5)*fw,Y=k=>top+(5-k)*sh,win=stPos?windows()[stPos-1]:null,fl=useFlat();
+const RN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];let o='';
+if(win){const x0=win[0]===0?ML-6:ML+fw*.6+(win[0]-1)*fw,x1=ML+fw*.6+win[1]*fw;o+='<rect x="'+x0+'" y="'+(top-24)+'" width="'+(x1-x0)+'" height="'+(5*sh+48)+'" rx="8" fill="rgba(220,196,156,.08)"/>'}
+o+='<rect x="'+(ML+fw*.6-3)+'" y="'+top+'" width="6" height="'+(5*sh)+'" rx="1" fill="#eeeeee"/>';
+for(let f=1;f<=FR;f++){const x=ML+fw*.6+f*fw;o+='<line x1="'+x+'" x2="'+x+'" y1="'+top+'" y2="'+(top+5*sh)+'" stroke="#8a8a8a" stroke-width="'+(f===12?2.2:1.4)+'"/><text x="'+(x-fw/2)+'" y="'+(top+5*sh+40)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#e0646c">'+RN[f]+'</text>'}
+for(const f of [3,5,7,9])o+='<circle cx="'+(ML+fw*.6+(f-.5)*fw)+'" cy="'+(top+2.5*sh)+'" r="4" fill="#555"/>';o+='<circle cx="'+(ML+fw*.6+11.5*fw)+'" cy="'+(top+1.5*sh)+'" r="4" fill="#555"/><circle cx="'+(ML+fw*.6+11.5*fw)+'" cy="'+(top+3.5*sh)+'" r="4" fill="#555"/>';
+['Mi','Lá','Ré','Sol','Si','Mi'].forEach((n,k)=>{o+='<line x1="'+(ML+fw*.6)+'" x2="'+(W-MR)+'" y1="'+Y(k)+'" y2="'+Y(k)+'" stroke="#c9c9c9" stroke-width="'+(2.4-k*.3)+'"/><text x="14" y="'+(Y(k)+5)+'" font-size="15" font-weight="700" fill="#eeeeee">'+n+'</text><text x="44" y="'+(Y(k)+5)+'" font-size="13" font-weight="700" fill="#e0646c">'+(6-k)+'ª</text>'});
+const bw=Math.min(fw*.78,56),bh=30,cur=stCur>=0?stSeq[stCur]:null;
+for(let k=0;k<6;k++)for(let f=0;f<=FR;f++){const pc=((OPEN[k]+f-ekey)%12+12)%12;if(!s.iv.includes(pc))continue;const x=X(f),y=Y(k),inW=!win||(f>=win[0]&&f<=win[1]);
+if(!inW){o+='<rect x="'+(x-bw/2+6)+'" y="'+(y-bh/2+4)+'" width="'+(bw-12)+'" height="'+(bh-8)+'" rx="5" fill="#141414" stroke="rgba(255,255,255,.16)"/>';continue}
+const on=cur&&cur.k===k&&cur.f===f,rt=pc===0,lab=elab?IVN[pc]:(fl?PF:PS)[(OPEN[k]+f)%12];
+o+='<rect x="'+(x-bw/2)+'" y="'+(y-bh/2)+'" width="'+bw+'" height="'+bh+'" rx="6" fill="'+(on?'#3ddc84':rt?'#b3343e':'#f2f2f2')+'"/>';
+o+='<text x="'+x+'" y="'+(y+5.5)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+(rt&&!on?'#fff':'#141414')+'">'+lab+'</text>'}
+$('#hsvg').setAttribute('viewBox','0 0 '+W+' '+H);$('#hsvg').innerHTML=o}
+function stRender(){const s=scale(),w=windows();$('#stt').textContent=pname(ekey)+' · '+s.n;$('#sts').textContent=s.iv.map(v=>IVN[v]).join(' · ');
+$('#stpos').innerHTML='<button class="chip" data-p="0" aria-pressed="'+(stPos===0)+'">Primeiras casas</button>'+w.map((x,i)=>'<button class="chip" data-p="'+(i+1)+'" aria-pressed="'+(stPos===i+1)+'">Desenho '+(i+1)+' · '+(x[2]===0?'cordas soltas':x[2]+'ª casa')+'</button>').join('');
+$('#stobpm').textContent=stBpm;$('#strbpm').value=stBpm;$('#stonpb').textContent=stNpb;$('#strnpb').value=stNpb;$('#stclick').setAttribute('aria-pressed',stClick);$('#stlab').setAttribute('aria-pressed',elab);$('#stlab').textContent=elab?'Notas':'Graus';
+document.querySelectorAll('#stspeeds button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===stBpm));stBuild();drawH()}
+function stSched(){const sd=60/stBpm/stNpb;while(stNext<ac.currentTime+.12){const i=stStep%stSeq.length,n=stSeq[i];pluck(n.m,stNext,.3,.9);if(stClick&&stStep%stNpb===0)click(stNext,(stStep/stNpb)%4===0);stQ.push([stNext,i]);stStep++;stNext+=sd}}
+function stDraw(){const t=ac.currentTime;let ch=false;while(stQ.length&&stQ[0][0]<=t){stCur=stQ.shift()[1];ch=true}if(ch)drawH();stRaf=requestAnimationFrame(stDraw)}
+function stStart(){if(!stSeq.length)return;audio();ac.resume();stOn=true;stStep=0;stQ=[];stNext=ac.currentTime+.1;stTimer=setInterval(stSched,25);stSched();stDraw();$('#stplay').classList.add('on');$('#sticon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z')}
+function stStop(){if(!stOn)return;stOn=false;clearInterval(stTimer);cancelAnimationFrame(stRaf);stCur=-1;drawH();$('#stplay').classList.remove('on');$('#sticon').setAttribute('d','M6 3.5l11 6.5-11 6.5z')}
+function openStudy(){stPos=epos;estop();$('#study').hidden=false;document.body.style.overflow='hidden';stRender()}
+function closeStudy(){stStop();$('#study').hidden=true;document.body.style.overflow='';drawNeck()}
+$('#epract').onclick=openStudy;$('#stclose').onclick=closeStudy;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#study').hidden)closeStudy()});
+$('#stplay').onclick=()=>stOn?stStop():stStart();
+$('#stpos').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const was=stOn;stStop();stPos=+b.dataset.p;stRender();if(was)stStart()};
+$('#strbpm').oninput=e=>{stBpm=+e.target.value;store.set('stbpm',stBpm);$('#stobpm').textContent=stBpm;document.querySelectorAll('#stspeeds button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===stBpm))};
+$('#stspeeds').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;stBpm=+b.dataset.b;store.set('stbpm',stBpm);stRender()};
+$('#strnpb').oninput=e=>{stNpb=+e.target.value;store.set('stnpb',stNpb);$('#stonpb').textContent=stNpb};
+$('#stclick').onclick=()=>{stClick=!stClick;store.set('stclick',stClick);$('#stclick').setAttribute('aria-pressed',stClick)};
+$('#stlab').onclick=()=>{elab=!elab;store.set('elab2',elab);$('#elab').setAttribute('aria-pressed',elab);$('#elabt').textContent=elab?'Notas':'Graus';stRender()};
 /* ---------- início ---------- */
 renderList();renderStage();renderChords();renderShapes();renderDrill(0);renderScale();tab(store.get('tab','acordes'));
 }
