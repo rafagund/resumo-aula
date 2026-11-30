@@ -176,7 +176,26 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
 .shape b{font-size:22px;font-weight:800}
 .shape small{color:var(--muted);font-size:13px}
 .drill{display:grid;gap:14px;justify-items:center;text-align:center}
-.drill .now{display:grid;grid-template-columns:minmax(0,200px) auto;gap:20px;align-items:center;justify-content:center;width:100%}
+.drill .now{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center;justify-content:center;width:100%;max-width:1100px}
+.chartcol{display:grid;gap:10px;min-width:0}
+.chart{background:#f6f4ef;color:#111;border-radius:6px;padding:16px 20px 22px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+.chart .ch-top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:'col col col' 'sty tit aut';align-items:end;gap:10px}.chart .ch-col{grid-area:col}.chart .ch-sty{grid-area:sty}.chart .ch-tit{grid-area:tit}.chart .ch-aut{grid-area:aut}.chart .cs{white-space:nowrap}
+.chart .ch-col{color:#9a9a9a;font-size:clamp(14px,1.6vw,20px);grid-column:1/-1;margin-bottom:-6px}
+.chart .ch-sty,.chart .ch-aut{font-size:clamp(14px,1.7vw,22px)}.chart .ch-aut{text-align:right}
+.chart .ch-tit{font-weight:800;font-size:clamp(17px,2.2vw,28px);text-align:center;letter-spacing:-.01em}
+.chart .rows{display:grid;gap:18px;margin-top:22px}
+.chart .row{display:grid;grid-template-columns:30px repeat(4,minmax(0,1fr)) 22px;align-items:stretch;min-height:clamp(64px,7vw,92px)}
+.chart .ts{display:grid;align-content:center;justify-items:center;color:#e0533f;font-weight:800;font-size:clamp(20px,2.4vw,30px);line-height:.95}
+.chart .ts i{display:block;width:20px;height:3px;background:#e0533f;margin:2px 0}
+.chart .bar{border-left:3px solid #111;display:flex;align-items:center;justify-content:center;gap:10%;font-family:"DIN Condensed","Avenir Next Condensed","Arial Narrow",-apple-system,sans-serif;font-weight:700;font-size:clamp(34px,4.6vw,62px);line-height:1;transition:background .12s;border-radius:0 6px 6px 0}
+.chart .bar.two{font-size:clamp(24px,3vw,40px)}
+.chart .bar.on{background:rgba(61,220,132,.28)}
+.chart .bar sub{font-size:.5em;vertical-align:baseline;position:relative;bottom:-.1em;margin-left:.02em}
+.chart .bar sup{font-size:.5em;vertical-align:top;position:relative;top:-.05em}
+.chart .sim{width:.9em;height:.9em}
+.chart .end{border-left:3px solid #111}
+.chart .rep{display:grid;align-items:center;justify-items:end}
+.chart .rep svg{height:100%;max-height:96px;width:22px}
 .drill .big svg{width:100%;height:auto}
 .drill .name{font-weight:800;font-size:clamp(56px,8vw,92px);letter-spacing:-.03em;line-height:1}
 .drill .next{color:var(--muted);font-size:15px}
@@ -235,7 +254,7 @@ main.content{padding-top:16px}
 .prow::after{display:none}
 .prow .pt b{font-size:16px}.prow .pt small{font-size:12px;letter-spacing:.12em}
 .bar.n16{grid-template-columns:repeat(8,minmax(0,1fr));row-gap:10px}
-.drill .now{grid-template-columns:minmax(0,160px) auto}
+.drill .now{grid-template-columns:minmax(0,1fr)}.drill .big{max-width:180px;justify-self:center}.chart{padding:12px 12px 16px}.chart .ch-top{grid-template-columns:1fr 1fr;grid-template-areas:'col col' 'tit tit' 'sty aut';gap:4px 10px}.chart .row{grid-template-columns:22px repeat(4,minmax(0,1fr)) 16px}
 }
 </style>
 
@@ -315,7 +334,7 @@ main.content{padding-top:16px}
 <div class="controls"><label class="f">Tônica<select id="c7root"></select></label></div><div class="shapes ch" id="c7list"></div></div><aside class="acvid"><div class="vlab">Vídeo do professor</div><div class="video" data-vslot="ac-7" data-vname="Acordes com sétima"></div></aside></div></div>
 </section>
 <section class="view" id="v-pestanas" hidden>
-<div class="head"><div style="display:grid;gap:8px"><div class="meta">Formas móveis · treino de troca</div><h2>Pestanas</h2></div></div>
+<div class="head"><div style="display:grid;gap:8px"><div class="meta">Formas móveis · estudo de mudanças</div><h2>Pestanas</h2></div></div>
 <div class="mobile-pick secpick" id="sp-pestanas"></div>
 <div class="bgrid">
 <div class="panel sub">
@@ -325,15 +344,15 @@ main.content{padding-top:16px}
 <div class="shapes" id="shapes"></div>
 </div>
 <div class="panel sub">
-<h3>Treino de troca</h3>
+<h3>Estudo de mudanças</h3>
 <div class="chips" id="dpre"></div>
 <div class="drill">
-<div class="now"><div class="big" id="dbig"></div><div><div class="name" id="dname">F</div><p class="next" id="dnext"></p></div></div>
+<div class="now"><div class="big" id="dbig"></div><div class="chartcol"><div class="chart" id="dchart"></div><p class="next" id="dnext"></p></div></div>
 <div class="beats" id="dbeats"></div>
 <div class="controls" style="justify-content:center">
 <button class="play" id="dplay"><svg viewBox="0 0 20 20"><path id="dicon" d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span id="dtxt">Começar</span></button>
 <div class="bpm" style="flex:0 1 240px"><output id="dobpm">60</output><small>BPM</small><input type="range" id="drbpm" min="40" max="140" value="60" aria-label="Andamento do treino"></div>
-<label class="f">Tempos por acorde<select id="dper"><option>2</option><option selected>4</option><option>8</option></select></label>
+<label class="f">Tempos por acorde<select id="dper"><option>2</option><option>4</option><option selected>8</option></select></label>
 </div>
 </div>
 <h3>Dicas de pestana</h3>
@@ -719,16 +738,29 @@ const PRE=[
 {l:'C#m · A · E · B',c:[['Am',4],['E',5],['A',7],['E',7]]}];
 let dpre=store.get('dpre',0),dplaying=false,dtimer=0,dbeat=0,dnextT=0,dq=[],draf=0,dbpm=store.get('dbpm',60);
 $('#drbpm').value=dbpm;$('#dobpm').textContent=dbpm;
+const STYLE={0:'Rock',1:'Pop',2:'Pop',3:'Rock',4:'Rock'};
+function chordHTML(c){const m=String(c).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!m)return esc(c);const acc=m[2]==='#'||m[2]==='♯'?'♯':m[2]?'♭':'';return '<span class="cs">'+m[1]+(acc?'<sup>'+acc+'</sup>':'')+(m[3]?'<sub>'+esc(m[3])+'</sub>':'')+'</span>'}
+const SIM='<svg class="sim" viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#111"/><circle cx="31" cy="30" r="4.2" fill="#111"/><path d="M6 37L30 3h6L12 37z" fill="#111"/></svg>';
+function drillBars(){const p=PRE[dpre]||PRE[0],per=+$('#dper').value,total=p.c.length*per,nb=Math.ceil(total/4),bars=[];
+for(let k=0;k<nb;k++){const ch=[];for(let t=4*k;t<4*k+4&&t<total;t++)if(t%per===0){const [id,n]=p.c[t/per];ch.push(cname(SH.find(s=>s.id===id),n))}bars.push(ch)}return bars}
+function renderChart(){const bars=drillBars(),rows=[];for(let i=0;i<bars.length;i+=4)rows.push(bars.slice(i,i+4));
+let o='<div class="ch-top"><div class="ch-col">Fundamentos do Violão</div><div class="ch-sty">('+(STYLE[dpre]||'Rock')+')</div><div class="ch-tit">Exercício de Mudança - '+(dpre+1)+'</div><div class="ch-aut">Rafael Fagundes</div></div><div class="rows">';
+rows.forEach((r,ri)=>{o+='<div class="row">'+(ri===0?'<div class="ts">4<i></i>4</div>':'<div></div>');
+for(let j=0;j<4;j++){const bi=ri*4+j,ch=r[j];if(!ch){o+='<div class="bar" style="border-left-color:transparent"></div>';continue}
+o+='<div class="bar'+(ch.length>1?' two':'')+'" data-bar="'+bi+'">'+(ch.length?ch.map(chordHTML).join('<span style="width:.3em"></span>'):SIM)+'</div>'}
+o+=ri===rows.length-1?'<div class="rep end"><svg viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M4 2l12 10v76L4 98" fill="none" stroke="#e0533f" stroke-width="3.5"/><circle cx="9" cy="42" r="3.2" fill="#e0533f"/><circle cx="9" cy="56" r="3.2" fill="#e0533f"/></svg></div>':'<div class="end"></div>';o+='</div>'});
+$('#dchart').innerHTML=o+'</div>'}
+function markBar(i){document.querySelectorAll('#dchart .bar[data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===i))}
 function renderDrill(ci){const p=PRE[dpre]||PRE[0],per=+$('#dper').value;ci=ci||0;const [id,n]=p.c[ci%p.c.length],sh=SH.find(s=>s.id===id),[nid,nn]=p.c[(ci+1)%p.c.length],nsh=SH.find(s=>s.id===nid);
 $('#dpre').innerHTML=PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dpre)+'">'+x.l+'</button>').join('');
-$('#dbig').innerHTML=diagram(sh,n);$('#dname').textContent=cname(sh,n);$('#dnext').innerHTML='Próximo: <b>'+cname(nsh,nn)+'</b> · forma de '+nsh.f+', '+nn+'ª casa';
+$('#dbig').innerHTML=diagram(sh,n);if(!dplaying||!$('#dchart').firstChild)renderChart();$('#dnext').innerHTML='Agora: <b>'+cname(sh,n)+'</b> · Próximo: <b>'+cname(nsh,nn)+'</b> · forma de '+nsh.f+', '+nn+'ª casa';
 $('#dbeats').innerHTML=Array.from({length:per},()=>'<i></i>').join('')}
 $('#dpre').onclick=e=>{const b=e.target.closest('[data-i]');if(b){dpre=+b.dataset.i;store.set('dpre',dpre);dstop();renderDrill(0)}};
 $('#dper').onchange=()=>{dstop();renderDrill(0)};
 $('#drbpm').oninput=e=>{dbpm=+e.target.value;$('#dobpm').textContent=dbpm;store.set('dbpm',dbpm)};
-function dsched(){const per=+$('#dper').value,p=PRE[dpre];while(dnextT<ac.currentTime+.12){const b=dbeat%per,ci=Math.floor(dbeat/per);click(dnextT,b===0);if(b===0){const [id,n]=p.c[ci%p.c.length];playChord(SH.find(s=>s.id===id),n,dnextT)}dq.push([dnextT,b,ci]);dnextT+=60/dbpm;dbeat++}}
-function ddraw(){const now=ac.currentTime;let last=null;while(dq.length&&dq[0][0]<=now)last=dq.shift();if(last){const [,b,ci]=last;if(b===0)renderDrill(ci);const dots=$('#dbeats').children;for(let i=0;i<dots.length;i++)dots[i].classList.toggle('on',i<=b)}draf=requestAnimationFrame(ddraw)}
-function dstop(){if(!dplaying)return;dplaying=false;clearInterval(dtimer);cancelAnimationFrame(draf);$('#dtxt').textContent='Começar';$('#dicon').setAttribute('d','M5 3l12 7-12 7z')}
+function dsched(){const per=+$('#dper').value,p=PRE[dpre];while(dnextT<ac.currentTime+.12){const b=dbeat%per,ci=Math.floor(dbeat/per);click(dnextT,b===0);if(b===0){const [id,n]=p.c[ci%p.c.length];playChord(SH.find(s=>s.id===id),n,dnextT)}dq.push([dnextT,b,ci,dbeat]);dnextT+=60/dbpm;dbeat++}}
+function ddraw(){const now=ac.currentTime;let last=null;while(dq.length&&dq[0][0]<=now)last=dq.shift();if(last){const [,b,ci,bt]=last;if(b===0)renderDrill(ci);const per=+$('#dper').value,tot=PRE[dpre].c.length*per;markBar(Math.floor((bt%tot)/4));const dots=$('#dbeats').children;for(let i=0;i<dots.length;i++)dots[i].classList.toggle('on',i<=b)}draf=requestAnimationFrame(ddraw)}
+function dstop(){if(!dplaying)return;dplaying=false;markBar(-1);clearInterval(dtimer);cancelAnimationFrame(draf);$('#dtxt').textContent='Começar';$('#dicon').setAttribute('d','M5 3l12 7-12 7z')}
 $('#dplay').onclick=()=>{if(dplaying)return dstop();audio();ac.resume();dplaying=true;dbeat=0;dq=[];dnextT=ac.currentTime+.1;dtimer=setInterval(dsched,25);dsched();ddraw();$('#dtxt').textContent='Parar';$('#dicon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z')};
 
 /* ---------- escalas ---------- */
