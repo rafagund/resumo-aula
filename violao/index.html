@@ -176,7 +176,15 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
 .shape b{font-size:22px;font-weight:800}
 .shape small{color:var(--muted);font-size:13px}
 .drill{display:grid;gap:14px;justify-items:center;text-align:center}
-.drill .now{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center;justify-content:center;width:100%;max-width:1100px}
+.drill .now{display:grid;grid-template-columns:minmax(0,200px) minmax(0,460px);gap:28px;align-items:center;justify-content:center;width:100%;max-width:900px}
+#dchart{padding:10px 12px 12px}#dchart .ch-col{font-size:11px;margin-bottom:-2px}#dchart .ch-sty,#dchart .ch-aut{font-size:12px}#dchart .ch-tit{font-size:15px}#dchart .rows{gap:8px;margin-top:10px}#dchart .row{grid-template-columns:18px repeat(4,minmax(0,1fr)) 12px;min-height:44px}#dchart .ts{font-size:15px}#dchart .ts i{width:11px;height:2px}#dchart .bar{font-size:26px;border-left-width:2px}#dchart .bar.two{font-size:18px}#dchart .end{border-left-width:2px}#dchart .rep svg{width:12px}
+.mgrid{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:32px;align-items:center}
+#mchart .rows{gap:26px}#mchart .row{min-height:clamp(80px,9vw,120px)}#mchart .bar{font-size:clamp(40px,5.4vw,76px)}
+#mbig{width:100%}#mbig svg{width:100%;height:auto;display:block}
+#mstudy .sliders{grid-template-columns:minmax(0,1fr)}
+.mper{display:flex;gap:6px;justify-content:center;align-items:center;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.mper button{min-width:44px;height:34px;border-radius:17px;border:1px solid rgba(255,255,255,.1);background:#1f1f1f;color:var(--fg);font-weight:700;cursor:pointer}.mper button[aria-pressed=true]{background:linear-gradient(#e6d1ab,#cfb58a);color:#2a1d10;border-color:transparent}
+@media (max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}.mgrid .big{max-width:170px;justify-self:center}}
 .chartcol{display:grid;gap:10px;min-width:0}
 .chart{background:#f6f4ef;color:#111;border-radius:6px;padding:16px 20px 22px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
 .chart .ch-top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:'col col col' 'sty tit aut';align-items:end;gap:10px}.chart .ch-col{grid-area:col}.chart .ch-sty{grid-area:sty}.chart .ch-tit{grid-area:tit}.chart .ch-aut{grid-area:aut}.chart .cs{white-space:nowrap}
@@ -354,6 +362,7 @@ main.content{padding-top:16px}
 <div class="bpm" style="flex:0 1 240px"><output id="dobpm">60</output><small>BPM</small><input type="range" id="drbpm" min="40" max="140" value="60" aria-label="Andamento do treino"></div>
 <label class="f">Tempos por acorde<select id="dper"><option>2</option><option>4</option><option selected>8</option></select></label>
 </div>
+<button class="practice" id="dpract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button>
 </div>
 <h3>Dicas de pestana</h3>
 <ol class="tips">
@@ -384,6 +393,19 @@ main.content{padding-top:16px}
 </div>
 </section>
 </main>
+<div class="study" id="mstudy" hidden role="dialog" aria-label="Estudo de mudanças">
+<div class="study-in">
+<div class="sthead"><div><h2>Estudo de mudanças</h2><p class="muted" id="msub"></p></div><button class="stclose" id="mclose" aria-label="Fechar">×</button></div>
+<div class="chips stchips" id="mpre"></div>
+<div class="mgrid"><div class="big" id="mbig"></div><div class="chart" id="mchart"></div></div>
+<div class="beats" id="mbeats"></div>
+<div class="stctrl">
+<div class="speeds" id="mspeeds"><button data-b="60"><b>Lento</b><small>60</small></button><button data-b="80"><b>Estudo</b><small>80</small></button><button data-b="110"><b>Performance</b><small>110</small></button></div>
+<div class="sliders"><label class="sl"><span class="sll">BPM</span><output id="mobpm">60</output><input type="range" id="mrbpm" min="40" max="160" value="60" aria-label="Andamento"></label></div>
+<div class="mper" id="mper">Tempos por acorde <button data-v="2">2</button><button data-v="4">4</button><button data-v="8">8</button></div>
+<div class="pc stbtns"><button class="lnk" id="mclick" aria-pressed="true">Metrônomo</button><button class="playc" id="mplay" aria-label="Tocar"><svg viewBox="0 0 20 20"><path id="micon" d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button><span class="lnk" style="visibility:hidden">Metrônomo</span></div>
+<div class="timrow"><label class="f tim">Timbre<select class="timsel" aria-label="Timbre do violão"><option value="taylor">Taylor 814ce</option><option value="martin">Martin D-18</option><option value="om28">Martin OM-28</option><option value="synth">Sintetizado</option></select></label></div>
+</div></div></div>
 <div class="study" id="study" hidden role="dialog" aria-label="Tela de estudo">
 <div class="study-in">
 <div class="sthead"><div><h2 id="stt">Escala</h2><p class="muted" id="sts"></p></div><button class="stclose" id="stclose" aria-label="Fechar">×</button></div>
@@ -749,19 +771,27 @@ rows.forEach((r,ri)=>{o+='<div class="row">'+(ri===0?'<div class="ts">4<i></i>4<
 for(let j=0;j<4;j++){const bi=ri*4+j,ch=r[j];if(!ch){o+='<div class="bar" style="border-left-color:transparent"></div>';continue}
 o+='<div class="bar'+(ch.length>1?' two':'')+'" data-bar="'+bi+'">'+(ch.length?ch.map(chordHTML).join('<span style="width:.3em"></span>'):SIM)+'</div>'}
 o+=ri===rows.length-1?'<div class="rep end"><svg viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M4 2l12 10v76L4 98" fill="none" stroke="#e0533f" stroke-width="3.5"/><circle cx="9" cy="42" r="3.2" fill="#e0533f"/><circle cx="9" cy="56" r="3.2" fill="#e0533f"/></svg></div>':'<div class="end"></div>';o+='</div>'});
-$('#dchart').innerHTML=o+'</div>'}
-function markBar(i){document.querySelectorAll('#dchart .bar[data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===i))}
+$('#dchart').innerHTML=$('#mchart').innerHTML=o+'</div>'}
+function markBar(i){document.querySelectorAll('#dchart .bar[data-bar],#mchart .bar[data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===i))}
 function renderDrill(ci){const p=PRE[dpre]||PRE[0],per=+$('#dper').value;ci=ci||0;const [id,n]=p.c[ci%p.c.length],sh=SH.find(s=>s.id===id),[nid,nn]=p.c[(ci+1)%p.c.length],nsh=SH.find(s=>s.id===nid);
-$('#dpre').innerHTML=PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dpre)+'">'+x.l+'</button>').join('');
-$('#dbig').innerHTML=diagram(sh,n);if(!dplaying||!$('#dchart').firstChild)renderChart();$('#dnext').innerHTML='Agora: <b>'+cname(sh,n)+'</b> · Próximo: <b>'+cname(nsh,nn)+'</b> · forma de '+nsh.f+', '+nn+'ª casa';
-$('#dbeats').innerHTML=Array.from({length:per},()=>'<i></i>').join('')}
-$('#dpre').onclick=e=>{const b=e.target.closest('[data-i]');if(b){dpre=+b.dataset.i;store.set('dpre',dpre);dstop();renderDrill(0)}};
+const chips=PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dpre)+'">'+x.l+'</button>').join('');$('#dpre').innerHTML=chips;$('#mpre').innerHTML=chips;$('#msub').textContent=p.l+' · '+per+' tempos por acorde';
+$('#dbig').innerHTML=$('#mbig').innerHTML=diagram(sh,n);if(!dplaying||!$('#dchart').firstChild)renderChart();$('#dnext').innerHTML='Agora: <b>'+cname(sh,n)+'</b> · Próximo: <b>'+cname(nsh,nn)+'</b> · forma de '+nsh.f+', '+nn+'ª casa';
+$('#dbeats').innerHTML=$('#mbeats').innerHTML=Array.from({length:per},()=>'<i></i>').join('');document.querySelectorAll('#mper button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===per))}
+$('#mpre').onclick=$('#dpre').onclick=e=>{const b=e.target.closest('[data-i]');if(b){dpre=+b.dataset.i;store.set('dpre',dpre);dstop();renderDrill(0)}};
 $('#dper').onchange=()=>{dstop();renderDrill(0)};
-$('#drbpm').oninput=e=>{dbpm=+e.target.value;$('#dobpm').textContent=dbpm;store.set('dbpm',dbpm)};
-function dsched(){const per=+$('#dper').value,p=PRE[dpre];while(dnextT<ac.currentTime+.12){const b=dbeat%per,ci=Math.floor(dbeat/per);click(dnextT,b===0);if(b===0){const [id,n]=p.c[ci%p.c.length];playChord(SH.find(s=>s.id===id),n,dnextT)}dq.push([dnextT,b,ci,dbeat]);dnextT+=60/dbpm;dbeat++}}
-function ddraw(){const now=ac.currentTime;let last=null;while(dq.length&&dq[0][0]<=now)last=dq.shift();if(last){const [,b,ci,bt]=last;if(b===0)renderDrill(ci);const per=+$('#dper').value,tot=PRE[dpre].c.length*per;markBar(Math.floor((bt%tot)/4));const dots=$('#dbeats').children;for(let i=0;i<dots.length;i++)dots[i].classList.toggle('on',i<=b)}draf=requestAnimationFrame(ddraw)}
-function dstop(){if(!dplaying)return;dplaying=false;markBar(-1);clearInterval(dtimer);cancelAnimationFrame(draf);$('#dtxt').textContent='Começar';$('#dicon').setAttribute('d','M5 3l12 7-12 7z')}
-$('#dplay').onclick=()=>{if(dplaying)return dstop();audio();ac.resume();dplaying=true;dbeat=0;dq=[];dnextT=ac.currentTime+.1;dtimer=setInterval(dsched,25);dsched();ddraw();$('#dtxt').textContent='Parar';$('#dicon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z')};
+function setDbpm(v){dbpm=v;$('#dobpm').textContent=$('#mobpm').textContent=v;$('#drbpm').value=$('#mrbpm').value=v;store.set('dbpm',v);document.querySelectorAll('#mspeeds button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===v))}
+$('#drbpm').oninput=e=>setDbpm(+e.target.value);$('#mrbpm').oninput=e=>setDbpm(+e.target.value);
+$('#mspeeds').onclick=e=>{const b=e.target.closest('[data-b]');if(b)setDbpm(+b.dataset.b)};
+$('#mper').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;$('#dper').value=b.dataset.v;dstop();renderDrill(0)};
+let dclick=store.get('dclick',true);$('#mclick').setAttribute('aria-pressed',dclick);$('#mclick').onclick=()=>{dclick=!dclick;store.set('dclick',dclick);$('#mclick').setAttribute('aria-pressed',dclick)};
+$('#mplay').onclick=()=>$('#dplay').click();
+function openM(){$('#mstudy').hidden=false;document.body.style.overflow='hidden';setDbpm(dbpm);renderDrill(0)}
+function closeM(){dstop();$('#mstudy').hidden=true;document.body.style.overflow=''}
+$('#dpract').onclick=openM;$('#mclose').onclick=closeM;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mstudy').hidden)closeM()});
+function dsched(){const per=+$('#dper').value,p=PRE[dpre];while(dnextT<ac.currentTime+.12){const b=dbeat%per,ci=Math.floor(dbeat/per);if(dclick)click(dnextT,b===0);if(b===0){const [id,n]=p.c[ci%p.c.length];playChord(SH.find(s=>s.id===id),n,dnextT)}dq.push([dnextT,b,ci,dbeat]);dnextT+=60/dbpm;dbeat++}}
+function ddraw(){const now=ac.currentTime;let last=null;while(dq.length&&dq[0][0]<=now)last=dq.shift();if(last){const [,b,ci,bt]=last;if(b===0)renderDrill(ci);const per=+$('#dper').value,tot=PRE[dpre].c.length*per;markBar(Math.floor((bt%tot)/4));for(const el of [$('#dbeats'),$('#mbeats')]){const dots=el.children;for(let i=0;i<dots.length;i++)dots[i].classList.toggle('on',i<=b)}}draf=requestAnimationFrame(ddraw)}
+function dstop(){if(!dplaying)return;dplaying=false;markBar(-1);clearInterval(dtimer);cancelAnimationFrame(draf);$('#dtxt').textContent='Começar';$('#dicon').setAttribute('d','M5 3l12 7-12 7z');$('#micon').setAttribute('d','M6 3.5l11 6.5-11 6.5z')}
+$('#dplay').onclick=()=>{if(dplaying)return dstop();audio();ac.resume();dplaying=true;dbeat=0;dq=[];dnextT=ac.currentTime+.1;dtimer=setInterval(dsched,25);dsched();ddraw();$('#dtxt').textContent='Parar';$('#dicon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z');$('#micon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z')};
 
 /* ---------- escalas ---------- */
 const IVN=['T','2m','2M','3m','3M','4J','5d','5J','6m','6M','7m','7M'];
