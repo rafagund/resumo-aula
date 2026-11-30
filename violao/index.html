@@ -33,7 +33,7 @@ p{margin:0}
 .tabs .list{margin:4px 0 10px 10px}
 .tabs .rcard{min-height:42px;font-size:15px;padding:8px 12px}
 .tabs button[role=tab]::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.6;transition:transform .15s}
-.tabs button[role=tab][aria-selected=true]::after{transform:rotate(45deg)}
+.tabs button[role=tab][aria-expanded=true]::after{transform:rotate(45deg)}
 @media (min-width:901px){
 .app{grid-template-columns:var(--sw,264px) minmax(0,1fr);transition:grid-template-columns .2s}
 .app.rail{--sw:72px}
@@ -468,12 +468,12 @@ function applySec(t){const ps=secPanels(t);if(!ps.length)return;let k=SEC[t];if(
 $('#sp-'+t).innerHTML=ps.map((p,i)=>'<button class="chip" data-s="'+i+'" aria-pressed="'+(i===k)+'">'+esc(p.firstElementChild.textContent)+'</button>').join('')}
 function setSec(t,k){SEC[t]=k;store.set('sec_'+t,k);applySec(t);renderSide();window.scrollTo({top:0,behavior:'smooth'})}
 ['acordes','pestanas'].forEach(t=>{$('#sp-'+t).addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSec(t,+b.dataset.s)});applySec(t)});
-let curTab='acordes';
+let curTab='acordes',subOpen=true;
 function renderSide(){const t=curTab,btn=document.querySelector('.tabs [data-tab='+t+']'),L=$('#rlist');if(btn&&btn.nextElementSibling!==L)btn.after(L);let it=[];
 if(t==='ritmos'||t==='arpejo')it=R.filter(inG).map(r=>['r:'+r.id,r.name,r===cur]);
 else if(t==='acordes'||t==='pestanas')it=secPanels(t).map((p,i)=>['p:'+i,p.firstElementChild.textContent,i===SEC[t]]);
 else if(t==='escalas'){const s=$('#escale');it=[...s.options].map(o=>['e:'+o.value,o.textContent,o.value===s.value])}
-L.setAttribute('aria-label',t);L.hidden=!it.length;L.innerHTML=it.map(([k,l,c])=>'<button class="rcard" data-k="'+k+'" aria-current="'+c+'">'+esc(l)+'</button>').join('')}
+L.setAttribute('aria-label',t);L.hidden=!it.length||!subOpen;document.querySelectorAll('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-expanded',x===btn&&!L.hidden));L.innerHTML=it.map(([k,l,c])=>'<button class="rcard" data-k="'+k+'" aria-current="'+c+'">'+esc(l)+'</button>').join('')}
 $('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const [ty,v]=b.dataset.k.split(':');
 if(ty==='r')select(v);
 else if(ty==='p'){setSec(curTab,+v)}
@@ -572,7 +572,7 @@ function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttrib
 const side=t==='ritmos'||t==='arpejo';$('#rcap').hidden=true;
 if(side){const g=t==='arpejo'?'arp':'rit';if(g!==grp||(cur.g||'rit')!==g){grp=g;const last=store.get('r_'+g,g==='arp'?'arpejo4':'pop');cur=R.find(r=>r.id===last&&inG(r))||R.find(inG);renderList();renderStage()}}
 renderSide();if(t==='escalas')drawNeck()}
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[role=tab]');if(b)tab(b.dataset.tab)};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[role=tab]');if(!b)return;if(b.dataset.tab===curTab){subOpen=!subOpen;renderSide()}else{subOpen=true;tab(b.dataset.tab)}};
 
 /* ---------- notas ---------- */
 const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],NB=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
