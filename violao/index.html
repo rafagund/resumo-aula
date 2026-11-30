@@ -361,7 +361,7 @@ const R=[
 tip:'↓ no 1, ↓ no 2, ↑ no "e" do 2, ↑ no "e" do 3, ↓ no 4 e ↑ no "e" do 4. A mão segue o movimento contínuo ↓↑ e passa no ar onde há ponto. Conte "1 e 2 e 3 e 4 e".',
 songs:['Era um Garoto que Como Eu','Tempo Perdido','Revolution'],
 bases:[['80 BPM','1dr4jQ0wqRVQ1xigDBXa4Us_AqR7KpCad'],['100 BPM','1Fc78iGy_c7G75vZLyY-nWtA9peddZqX2'],['115 BPM','1mehtSLeqsOHUhxjqV3i6wi0eNo2hzfxA']]},
-{id:'pop',name:'Pop',lvl:'i',beats:4,bars:1,sub:2,bpm:90,p:'D - D U - U D U',
+{id:'pop',name:'Pop',lvl:'i',beats:4,bars:1,sub:2,bpm:90,p:'D - D U - U D U',sil:['Bom','','xi','Bom','','xi','Bom','Bom'],
 tip:'A mão nunca para: desce nos tempos e sobe nos contratempos. Os pontos são movimentos no ar, sem tocar as cordas.',
 songs:['O Sol','Trem Bala','Chamego Meu'],
 bases:[['Balada 55 BPM','160CeFXiv5GW4QVDGQWNwEXhx5PXRdKRJ'],['Balada 60 BPM','1Yvih0FW95NY3asWpy9RKORe9YhsqWjNF'],['Balada 70 BPM','1-pKbou_vbxlnyFOryCLc9f7WRwtGJ28v'],['Balada 75 BPM','12VFuRvGFH3LhDqlADxaqVppwZF0f7RQh']]},
@@ -427,6 +427,7 @@ if(t.s==='B')return '<span class="stack"><span class="fing">IMA</span><span clas
 const lab={T:'P',F:'IMA',p:'P',i:'I',m:'M',a:'A'}[t.s]||t.s;
 return '<span class="fing'+(t.s==='p'||t.s==='T'?' bass':'')+'">'+lab+'</span>';
 }
+function autoSil(t){const w={T:'Pum',B:'Pum',D:'tum',U:'ta',F:'ta',x:'TÁ'}[t.s]||'';return t.a&&w?w.toUpperCase():w}
 function count(r,i){if(r.g==='arp')return [String(i%(r.beats*r.sub)+1),true];const per=r.sub,k=i%per,b=Math.floor(i/per)%r.beats+1;if(k===0)return [String(b),true];return ['',false];}
 function renderList(){
 renderSide();
@@ -436,7 +437,7 @@ function renderBar(){
 const r=cur,n=r.pat.length,bar=$('#bar');
 bar.style.setProperty('--n',n);bar.classList.toggle('n16',n===16);bar.classList.toggle('editing',editing);
 bar.innerHTML=r.pat.map((t,i)=>{const [c,b]=count(r,i);const cls=['slot'];if(i%r.sub===0)cls.push('beat');if(i%(r.sub*r.beats)===0)cls.push('bar1');if(t.s==='-')cls.push('rest');
-return '<button class="'+cls.join(' ')+'" data-i="'+i+'" tabindex="'+(editing?0:-1)+'" aria-label="'+t.s+'"><span class="acc">'+(t.a?'&gt;':'')+'</span><span class="sym">'+symHTML(t)+'</span>'+(r.sil?'<span class="sil'+(t.a?' b':'')+'">'+esc(r.sil[i]||'')+'</span>':'')+'<span class="cnt'+(b?' b':'')+'">'+c+'</span></button>'}).join('');
+return '<button class="'+cls.join(' ')+'" data-i="'+i+'" tabindex="'+(editing?0:-1)+'" aria-label="'+t.s+'"><span class="acc">'+(t.a?'&gt;':'')+'</span><span class="sym">'+symHTML(t)+'</span>'+(r.g!=='arp'?'<span class="sil'+(t.a?' b':'')+'">'+esc(r.sil?(r.sil[i]||''):autoSil(t))+'</span>':'')+'<span class="cnt'+(b?' b':'')+'">'+c+'</span></button>'}).join('');
 const fing=r.pat.some(t=>FINGER.has(t.s)),strum=r.pat.some(t=>'DUx'.includes(t.s)),hasT=r.pat.some(t=>t.s==='T');
 $('#legend').innerHTML=(strum&&hasT?'<span><b style="color:#e08a90">P</b> polegar no baixo</span>':'')+(fing&&!strum?
 '<span><b>P</b> polegar</span><span><b>I</b> indicador</span><span><b>M</b> médio</span><span><b>A</b> anelar</span>'+(r.pat.some(t=>t.s==='F'||t.s==='B')?'<span><b>IMA</b> dedos juntos (pinçado)</span>':''):
@@ -592,8 +593,9 @@ if(c.barre){const y=y0+(c.barre.f-st+.5)*fh;s+='<rect x="'+(X(c.barre.a)-8)+'" y
 c.fr.forEach((fr,k)=>{const x=X(k);
 if(fr===null){s+='<text x="'+x+'" y="'+(y0-12)+'" text-anchor="middle" font-size="14" font-weight="800" fill="#e08a90">×</text>';return}
 if(fr<=0)return;const y=y0+(fr-st+.5)*fh,fg=c.fg[k],rt=(c.root||[]).includes(k),sv=(c.sev||[]).includes(k);
-if(rt||sv)s+='<circle cx="'+x+'" cy="'+y+'" r="11" fill="'+(rt?'#b3343e':'#dcc49c')+'"/>';
-s+='<text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="'+(rt||sv?15:19)+'" font-weight="800" fill="'+(rt?'#fff':sv?'#1d1511':'#f2f2f2')+'">'+fg+'</text>'});
+if(fg===''||fg==null)return;
+s+='<circle cx="'+x+'" cy="'+y+'" r="11.5" fill="'+(rt?'#b3343e':sv?'#dcc49c':'#f2f2f2')+'"/>';
+s+='<text x="'+x+'" y="'+(y+5.5)+'" text-anchor="middle" font-size="15" font-weight="800" fill="'+(rt?'#fff':'#141414')+'">'+fg+'</text>'});
 const ym=y1+12;
 c.fr.forEach((fr,k)=>{const x=X(k);if(k===c.bass)s+='<circle cx="'+x+'" cy="'+ym+'" r="6.5" fill="none" stroke="#eeeeee" stroke-width="2"/>';else if((c.ima||[]).includes(k))s+='<circle cx="'+x+'" cy="'+ym+'" r="6.5" fill="#eeeeee"/>';
 s+='<text x="'+x+'" y="'+(ym+22)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#8a8a8a">'+(6-k)+'</text>'});
