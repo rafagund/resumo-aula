@@ -36,21 +36,20 @@ p{margin:0}
 .tabs button[role=tab][aria-selected=true]::after{transform:rotate(45deg)}
 @media (min-width:901px){
 .app{grid-template-columns:var(--sw,264px) minmax(0,1fr);transition:grid-template-columns .2s}
-.app.rail{--sw:96px}
+.app.rail{--sw:72px}
 .side{gap:14px}
-.railtg{display:grid;place-items:center;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.08);background:#1a1a1a;cursor:pointer;color:var(--muted)}
+.railtg{display:grid;place-items:center;height:34px;border-radius:17px;border:1px solid rgba(255,255,255,.08);background:#1a1a1a;cursor:pointer;color:var(--muted)}
 .railtg:hover{color:var(--fg)}
-.railtg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg);transition:transform .2s}
+.railtg svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:rotate(180deg);transition:transform .2s}
 .app.rail .railtg svg{transform:none}
-.tabs{background:#161616;border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:6px;gap:0}
-.tabs button[role=tab]{border-radius:16px;min-height:56px;border-top:1px solid transparent}
-.tabs button[role=tab]+button[role=tab],.tabs .list+button[role=tab]{border-top-color:rgba(255,255,255,.06)}
-.tabs svg{width:34px;height:34px;padding:5px;border:1.7px solid currentColor;border-radius:10px;stroke-width:1.9}
+.tabs{background:#141414;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:4px;gap:2px}
+.tabs button[role=tab]{border-radius:11px;min-height:42px;border-top:0;font-size:15px}
+.tabs svg{width:24px;height:24px;padding:3.5px;border:1.2px solid currentColor;border-radius:7px;stroke-width:1.5;opacity:.9}
 .tabs button[aria-selected=true]{background:#2a2a2a}
 .app.rail .brand div,.app.rail .tl,.app.rail .tabs .list,.app.rail .tabs button[role=tab]::after{display:none}
 .app.rail .brand{justify-content:center;padding:0}
-.app.rail .side{padding:18px 12px}
-.app.rail .tabs button[role=tab]{justify-content:center;padding:10px 0}
+.app.rail .side{padding:16px 10px}.app.rail .brand svg{width:28px;height:28px}
+.app.rail .tabs button[role=tab]{justify-content:center;padding:9px 0}
 }
 @media (max-width:900px){.railtg{display:none}}
 .rcard{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 14px;border:0;border-top:1px solid var(--sep);background:var(--row);cursor:pointer;text-align:left;font-weight:600;font-size:16px}
