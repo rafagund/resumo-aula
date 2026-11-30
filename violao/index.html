@@ -681,7 +681,7 @@ function useFlat(){const s=scale();const rel=s.min?(ekey+3)%12:ekey;return FLATM
 const pname=pc=>(useFlat()?PF:PS)[(pc%12+12)%12];
 function rootFret6(){return ((ekey-4)%12+12)%12}
 function windows(){const s=scale(),r=rootFret6(),n=s.iv.length===7?7:5;
-return s.iv.slice(0,n).map((iv,i)=>{const st=(r+iv)%12;return (i===0||st===0?[st,st+3]:[st-1,st+3]).concat(st)})}
+return s.iv.slice(0,n).map((iv,i)=>{const st=(r+iv)%12;return (i===0||st===0?[st,st+3]:[st-1,st+3]).concat(st)}).sort((a,b)=>a[2]-b[2])}
 /* roda de tons (ciclo de quintas, como no ScaleBank) */
 const FIFTHS=[0,7,2,9,4,11,6,1,8,3,10,5];
 const WL={0:['Dó'],7:['Sol'],2:['Ré'],9:['Lá'],4:['Mi'],11:['Si'],6:['Solb','Fá#'],1:['Réb','Dó#'],8:['Láb','Sol#'],3:['Mib','Ré#'],10:['Sib','Lá#'],5:['Fá']};
