@@ -136,6 +136,8 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
 .chip{min-height:38px;padding:0 13px;border-radius:6px;border:0;background:#2b2b2b;cursor:pointer;font-size:14px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--wood);color:#2a1d10}
 .mobile-pick{display:none}
+@media (min-width:901px){.app.rail .mobile-pick{display:flex;flex-wrap:wrap;gap:6px}}
+.view.solo .bgrid{grid-template-columns:minmax(0,1fr)}
 /* pestanas */
 .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .shapes.ch{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -276,6 +278,7 @@ main.content{padding-top:16px}
 
 <section class="view" id="v-acordes" hidden>
 <div class="head"><div style="display:grid;gap:8px"><div class="meta">Diagramas no padrão da apostila</div><h2>Acordes</h2></div></div>
+<div class="mobile-pick secpick" id="sp-acordes"></div>
 <div class="panel sub"><h3>Como ler o diagrama</h3>
 <div class="howto"><div id="chowto"></div><ul class="keys">
 <li><b>I, II, III…</b> casas do braço</li>
@@ -293,6 +296,7 @@ main.content{padding-top:16px}
 </section>
 <section class="view" id="v-pestanas" hidden>
 <div class="head"><div style="display:grid;gap:8px"><div class="meta">Formas móveis · treino de troca</div><h2>Pestanas</h2></div></div>
+<div class="mobile-pick secpick" id="sp-pestanas"></div>
 <div class="bgrid">
 <div class="panel sub">
 <h3>Formas móveis</h3>
@@ -455,15 +459,21 @@ renderBar();renderVideo();
 }
 const appEl=document.querySelector('.app');if(store.get('rail',true))appEl.classList.add('rail');
 $('#railtg').onclick=()=>{appEl.classList.toggle('rail');store.set('rail',appEl.classList.contains('rail'));setTimeout(()=>{if(!$('#v-escalas').hidden)drawNeck()},250)};
+const SEC={acordes:store.get('sec_acordes',0),pestanas:store.get('sec_pestanas',0)};
+const secPanels=t=>[...document.querySelectorAll('#v-'+t+' .panel')].filter(p=>p.firstElementChild&&p.firstElementChild.tagName==='H3');
+function applySec(t){const ps=secPanels(t);if(!ps.length)return;let k=SEC[t];if(k>=ps.length)k=0;ps.forEach((p,i)=>p.hidden=i!==k);$('#v-'+t).classList.add('solo');
+$('#sp-'+t).innerHTML=ps.map((p,i)=>'<button class="chip" data-s="'+i+'" aria-pressed="'+(i===k)+'">'+esc(p.firstElementChild.textContent)+'</button>').join('')}
+function setSec(t,k){SEC[t]=k;store.set('sec_'+t,k);applySec(t);renderSide();window.scrollTo({top:0,behavior:'smooth'})}
+['acordes','pestanas'].forEach(t=>{$('#sp-'+t).addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSec(t,+b.dataset.s)});applySec(t)});
 let curTab='acordes';
 function renderSide(){const t=curTab,btn=document.querySelector('.tabs [data-tab='+t+']'),L=$('#rlist');if(btn&&btn.nextElementSibling!==L)btn.after(L);let it=[];
 if(t==='ritmos'||t==='arpejo')it=R.filter(inG).map(r=>['r:'+r.id,r.name,r===cur]);
-else if(t==='acordes'||t==='pestanas')it=[...document.querySelectorAll('#v-'+t+' .panel > h3:first-child')].map((h,i)=>['p:'+i,h.textContent,false]);
+else if(t==='acordes'||t==='pestanas')it=secPanels(t).map((p,i)=>['p:'+i,p.firstElementChild.textContent,i===SEC[t]]);
 else if(t==='escalas'){const s=$('#escale');it=[...s.options].map(o=>['e:'+o.value,o.textContent,o.value===s.value])}
 L.setAttribute('aria-label',t);L.hidden=!it.length;L.innerHTML=it.map(([k,l,c])=>'<button class="rcard" data-k="'+k+'" aria-current="'+c+'">'+esc(l)+'</button>').join('')}
 $('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const [ty,v]=b.dataset.k.split(':');
 if(ty==='r')select(v);
-else if(ty==='p'){const ps=document.querySelectorAll('#v-'+curTab+' .panel > h3:first-child');const h=ps[+v];if(h)h.parentElement.scrollIntoView({behavior:'smooth',block:'start'});$('#rlist').querySelectorAll('.rcard').forEach(x=>x.setAttribute('aria-current',x===b))}
+else if(ty==='p'){setSec(curTab,+v)}
 else if(ty==='e'){const s=$('#escale');s.value=v;s.dispatchEvent(new Event('change'))}});
 function select(id){const r=R.find(x=>x.id===id);if(!r)return;stop();cur=r;store.set('r',id);store.set('r_'+grp,id);renderList();renderStage();const c=$('#mpick [aria-pressed=true]');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}
 $('#mpick').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)select(b.dataset.id)});
