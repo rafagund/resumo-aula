@@ -186,8 +186,7 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
 .beats i.on{background:var(--root);box-shadow:none}
 ol.tips{margin:0;padding-left:20px;display:grid;gap:6px}
 /* escalas */
-.sgrid{display:grid;grid-template-columns:minmax(230px,280px) minmax(240px,300px) minmax(0,1fr);gap:22px;align-items:start}
-.neckwrap{width:100%;max-width:520px;justify-self:center}
+.sgrid{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr) minmax(280px,360px);gap:22px;align-items:start}
 .wheelcol{display:grid;gap:16px;justify-items:center;position:sticky;top:20px}
 .wheel{width:100%;max-width:300px;aspect-ratio:1}
 .wheel svg{width:100%;height:100%;display:block}
@@ -217,7 +216,7 @@ ol.tips{margin:0;padding-left:20px;display:grid;gap:6px}
 .neckwrap{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;border-radius:10px;scrollbar-width:thin;background:linear-gradient(#141414,#0b0b0b);border:1px solid rgba(255,255,255,.06)}
 .neck{position:relative}
 .neck svg{display:block;width:100%}
-@media (max-width:1180px){.cols,.bgrid{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:minmax(250px,320px) minmax(0,1fr)}.wheelcol{position:static;grid-column:1}.plist{grid-column:1}.neckwrap{grid-column:2;grid-row:1/span 2}}
+@media (max-width:1180px){.cols,.bgrid{grid-template-columns:minmax(0,1fr)}.sgrid{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}.wheelcol{position:static;grid-column:1}.plist{grid-column:1}.neckwrap{grid-column:2;grid-row:1/span 2}}
 @media (max-width:900px){
 .app{grid-template-columns:minmax(0,1fr)}
 .side{position:static;height:auto;border-right:0;border-bottom:1px solid #1c1c1c;padding:14px max(16px,env(safe-area-inset-left,0px)) 10px;gap:12px}
@@ -376,7 +375,6 @@ main.content{padding-top:16px}
 <div class="sliders"><label class="sl"><span class="sll">BPM</span><output id="stobpm">80</output><input type="range" id="strbpm" min="40" max="180" value="80" aria-label="Andamento"></label><label class="sl"><span class="sll">NOTAS POR TEMPO</span><output id="stonpb">1</output><input type="range" id="strnpb" min="1" max="4" value="1" aria-label="Notas por tempo"></label></div>
 <div class="pc stbtns"><button class="lnk" id="stclick" aria-pressed="true">Metrônomo</button><button class="playc" id="stplay" aria-label="Tocar"><svg viewBox="0 0 20 20"><path id="sticon" d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button><button class="lnk" id="stlab" aria-pressed="false">Graus</button></div>
 <div class="timrow"><label class="f tim">Timbre<select class="timsel" aria-label="Timbre do violão"><option value="taylor">Taylor 814ce</option><option value="martin">Martin D-18</option><option value="om28">Martin OM-28</option><option value="synth">Sintetizado</option></select></label></div>
-<p class="muted sthint">A escala sobe e desce dentro do desenho escolhido, uma nota por vez. A nota da vez acende em verde.</p>
 </div></div></div>
 
 </div>
