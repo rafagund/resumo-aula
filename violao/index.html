@@ -218,7 +218,6 @@ ol.tips{margin:0;padding-left:20px;display:grid;gap:6px}
 .wheel{width:100%;max-width:300px;aspect-ratio:1}
 .wheel svg{width:100%;height:100%;display:block}
 .wheel .seg{cursor:pointer}
-.wheel .seg:hover path{fill:rgba(255,255,255,.12)}
 .wsel{width:100%;max-width:300px;position:relative}
 .wsel select{width:100%;min-height:56px;font-size:20px;font-weight:700;padding:0 44px 0 18px;appearance:none;-webkit-appearance:none;background:#3a3a3a;border-radius:8px}
 .wsel::after{content:"";position:absolute;right:20px;top:50%;margin-top:-4px;border:7px solid transparent;border-top:9px solid var(--fg);border-bottom:0}
@@ -337,7 +336,7 @@ main.content{padding-bottom:110px!important}
 html[data-ui=light]{filter:invert(1) hue-rotate(180deg);background:#050505}
 html[data-ui=light] img,html[data-ui=light] video,html[data-ui=light] iframe,html[data-ui=light] .hm-photo,html[data-ui=light] .cvneck svg,html[data-ui=light] .wheel,html[data-ui=light] .brand svg{filter:invert(1) hue-rotate(180deg)}
 @media (max-width:900px){.side{position:relative}.gearbtn{position:absolute;top:12px;right:max(14px,env(safe-area-inset-right,0px));margin:0;padding:8px;border-radius:50%}.gearbtn .tl{display:none}}
-#dchart,#mchart{background:none;box-shadow:none;padding:0;border-radius:0;color:#fff;display:grid;gap:clamp(10px,1.4vw,18px)}#dchart .cvph,#mchart .cvph{margin-bottom:2px}#dchart .cvts0,#mchart .cvts0{color:transparent}#dchart .cvts0 i,#mchart .cvts0 i{background:transparent}#dchart .cvbar.cvle,#mchart .cvbar.cvle{border-right:0}#mchart{margin-bottom:14px}#dchart .cvbar.two,#mchart .cvbar.two{font-size:clamp(30px,4vw,54px)}.c7h{grid-column:1/-1;font:700 15px "Source Sans 3",sans-serif;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:14px 2px 2px}.c7h:first-child{margin-top:0}@media (min-width:1001px){#c7list{grid-template-columns:repeat(5,minmax(0,1fr))}}.dvid{position:static;width:100%;text-align:center}.hm-left{display:grid;gap:0;align-content:start}.hm-left .hm-text{padding-bottom:clamp(14px,2vw,24px)!important}.hm-two>.hm-photo{align-self:start;height:auto;aspect-ratio:4/5;margin-top:clamp(24px,4vw,52px)}@media (max-width:760px){.hm-two>.hm-photo{margin-top:0;aspect-ratio:auto}}.rcard.rsub{padding-left:30px;font-size:14px;min-height:40px;font-weight:500;color:var(--muted)}.rcard.rsub[aria-current=true]{color:#fff;box-shadow:inset 3px 0 0 #8a7a5c}.rcard.rsub::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6;margin-right:10px;flex:none}.rcard.rsub{justify-content:flex-start}#c7rsel .chip{min-width:46px}</style>
+#dchart,#mchart{background:none;box-shadow:none;padding:0;border-radius:0;color:#fff;display:grid;gap:clamp(10px,1.4vw,18px)}#dchart .cvph,#mchart .cvph{margin-bottom:2px}#dchart .cvts0,#mchart .cvts0{color:transparent}#dchart .cvts0 i,#mchart .cvts0 i{background:transparent}#dchart .cvbar.cvle,#mchart .cvbar.cvle{border-right:0}#mchart{margin-bottom:14px}#dchart .cvbar.two,#mchart .cvbar.two{font-size:clamp(30px,4vw,54px)}.c7h{grid-column:1/-1;font:700 15px "Source Sans 3",sans-serif;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:14px 2px 2px}.c7h:first-child{margin-top:0}@media (min-width:1001px){#c7list{grid-template-columns:repeat(5,minmax(0,1fr))}}.dvid{position:static;width:100%;text-align:center}.hm-left{display:grid;gap:0;align-content:start}.hm-left .hm-text{padding-bottom:clamp(14px,2vw,24px)!important}.hm-two>.hm-photo{align-self:start;height:auto;aspect-ratio:4/5;margin-top:clamp(24px,4vw,52px)}@media (max-width:760px){.hm-two>.hm-photo{margin-top:0;aspect-ratio:auto}}.rcard.rsub{padding-left:30px;font-size:14px;min-height:40px;font-weight:500;color:var(--muted)}.rcard.rsub[aria-current=true]{color:#fff;box-shadow:inset 3px 0 0 #8a7a5c}.rcard.rsub::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6;margin-right:10px;flex:none}.rcard.rsub{justify-content:flex-start}#c7rsel .chip{min-width:46px}.rprow{display:flex;justify-content:center;margin:6px 0 4px}.rsbody{display:grid;gap:clamp(18px,3vw,34px);max-width:1000px;margin:clamp(20px,5vh,60px) auto 0}.rsbody .bar{margin:0 auto}.now:has(.dvid){grid-template-columns:minmax(0,220px) minmax(0,1fr);max-width:1000px}.dvid{max-width:340px;justify-self:end}@media (max-width:900px){.dvid{max-width:none;justify-self:stretch}.now:has(.dvid){grid-template-columns:minmax(0,1fr)}}.wheel .seg,.wheel .seg:focus,.wheel .seg:focus-visible{outline:none;-webkit-tap-highlight-color:transparent}.wheel svg *{transition:none!important;animation:none!important}.tb-lab{background:none;border:0;color:inherit;cursor:pointer;font:inherit}.tb-lab b{font-size:clamp(16px,1.6vw,19px);font-weight:600;white-space:nowrap}.tb-lab.on b{color:#e4cfa6}.tb-lab:hover b{text-decoration:underline;text-underline-offset:4px}#study .sliders{display:none}.rcard.rexp::after{transition:transform .15s}.rcard.rexp.open::after{transform:rotate(135deg)}#smeta,#rstsub{display:none!important}</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
@@ -387,8 +386,9 @@ html[data-ui=light] img,html[data-ui=light] video,html[data-ui=light] iframe,htm
 </div>
 </div>
 <div class="panel sub" id="stage">
-<div class="shead"><h3 id="stitle">Ritmo</h3><div class="rowbtns"><span id="editbtns" class="rowbtns" hidden><button class="lnk" id="bedit" aria-pressed="false">Editar</button><button class="lnk" id="breset" hidden>Restaurar</button></span><button class="lnk" id="bclick" aria-pressed="true" hidden>Metrônomo</button><button class="lnk" id="bfull" hidden>Tela cheia</button><button class="cvprbtn rprbtn" id="bprac" aria-expanded="false"><svg viewBox="0 0 20 20" width="15" height="15"><path d="M3 4h14M3 8h14M3 12h14M3 16h14" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="14.5" r="2.2" fill="currentColor"/></svg>Praticar</button></div></div>
+<div class="shead"><h3 id="stitle">Ritmo</h3><div class="rowbtns"><span id="editbtns" class="rowbtns" hidden><button class="lnk" id="bedit" aria-pressed="false">Editar</button><button class="lnk" id="breset" hidden>Restaurar</button></span><button class="lnk" id="bclick" aria-pressed="true" hidden>Metrônomo</button><button class="lnk" id="bfull" hidden>Tela cheia</button></div></div>
 <div class="bar" id="bar"></div>
+<div class="rprow"><button class="practice" id="bprac"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div>
 <div id="rtb" hidden></div><div class="speeds" id="speeds" hidden><button data-b="60"><b>Lento</b><small>60</small></button><button data-b="80"><b>Estudo</b><small>80</small></button><button data-b="110"><b>Performance</b><small>110</small></button></div>
 <div class="sliders"><label class="sl" hidden><span class="sll">BPM</span><output id="obpm">90</output><input type="range" id="rbpm" min="40" max="160" value="90" aria-label="Andamento"></label><label class="sl"><span class="sll"><svg viewBox="0 0 20 20"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7c1.2 1.6 1.2 4.4 0 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>VOL</span><output id="ovol">100%</output><input type="range" id="rvol" min="0" max="150" value="100" aria-label="Volume"></label></div>
 <div class="timrow"><label class="f tim">Timbre<select class="timsel" aria-label="Timbre do violão"><option value="taylor">Taylor 814ce</option><option value="martin">Martin D-18</option><option value="om28">Martin OM-28</option><option value="synth">Sintetizado</option></select></label></div>
@@ -486,6 +486,7 @@ html[data-ui=light] img,html[data-ui=light] video,html[data-ui=light] iframe,htm
 <div class="cvprac" id="cvprac" hidden><div class="pchart" id="cvchart"></div><div class="beats" id="cvbeats"><i></i><i></i><i></i><i></i></div><div class="stctrl"><div id="cvtb"></div><div class="speeds" id="cvspeeds" hidden><button data-b="60"><b>Lento</b><small>60</small></button><button data-b="80"><b>Estudo</b><small>80</small></button><button data-b="110"><b>Performance</b><small>110</small></button></div><div class="sliders" hidden><label class="sl"><span class="sll">BPM</span><output id="cvobpm">60</output><input type="range" id="cvrbpm" min="40" max="160" value="60" aria-label="Andamento"></label></div><div class="pc stbtns" hidden><button class="lnk" id="cvclick" aria-pressed="true">Metrônomo</button><button class="playc" id="cvpplay" style="visibility:hidden" aria-label="Tocar exercício"><svg viewBox="0 0 20 20"><path id="cvpicon" d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button><button class="lnk" id="cvstr" aria-pressed="false">Batida</button></div></div></div>
 
 </div></div>
+<div class="study" id="rstudy" hidden role="dialog" aria-label="Praticar ritmo"><div class="study-in"><div class="sthead"><div><h2 id="rsttl">Ritmo</h2><p class="muted" id="rstsub"></p></div><button class="stclose" id="rclose" aria-label="Fechar">×</button></div><div id="rsbody" class="rsbody"></div></div></div>
 <div class="study" id="mstudy" hidden role="dialog" aria-label="Estudo de mudanças">
 <div class="study-in">
 <div class="sthead"><div><h2>Estudo de mudanças</h2><p class="muted" id="msub"></p></div><button class="stclose" id="mclose" aria-label="Fechar">×</button></div>
@@ -506,8 +507,8 @@ html[data-ui=light] img,html[data-ui=light] video,html[data-ui=light] iframe,htm
 <div class="hneck" id="hneck"><svg id="hsvg"></svg></div>
 <div class="stctrl">
 <div id="sttb"></div><div class="speeds" id="stspeeds" hidden><button data-b="60"><b>Lento</b><small>60</small></button><button data-b="80"><b>Estudo</b><small>80</small></button><button data-b="110"><b>Performance</b><small>110</small></button></div>
-<div class="sliders"><label class="sl" hidden><span class="sll">BPM</span><output id="stobpm">80</output><input type="range" id="strbpm" min="40" max="180" value="80" aria-label="Andamento"></label><label class="sl"><span class="sll">NOTAS POR TEMPO</span><output id="stonpb">1</output><input type="range" id="strnpb" min="1" max="4" value="1" aria-label="Notas por tempo"></label></div>
-<div class="pc stbtns"><button class="lnk" id="stclick" aria-pressed="true" style="visibility:hidden">Metrônomo</button><button class="playc" id="stplay" style="visibility:hidden" aria-label="Tocar"><svg viewBox="0 0 20 20"><path id="sticon" d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button><button class="lnk" id="stlab" aria-pressed="false">Graus</button></div>
+<div class="sliders"><label class="sl" hidden><span class="sll">BPM</span><output id="stobpm">80</output><input type="range" id="strbpm" min="40" max="180" value="80" aria-label="Andamento"></label><label class="sl" hidden><span class="sll">NOTAS POR TEMPO</span><output id="stonpb">1</output><input type="range" id="strnpb" min="1" max="4" value="1" aria-label="Notas por tempo"></label></div>
+<div class="pc stbtns" hidden><button class="lnk" id="stclick" aria-pressed="true" style="visibility:hidden">Metrônomo</button><button class="playc" id="stplay" style="visibility:hidden" aria-label="Tocar"><svg viewBox="0 0 20 20"><path id="sticon" d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button><button class="lnk" id="stlab" aria-pressed="false">Graus</button></div>
 <div class="timrow"><label class="f tim">Timbre<select class="timsel" aria-label="Timbre do violão"><option value="taylor">Taylor 814ce</option><option value="martin">Martin D-18</option><option value="om28">Martin OM-28</option><option value="synth">Sintetizado</option></select></label></div>
 </div></div></div>
 
@@ -621,7 +622,7 @@ $('#smeta').innerHTML='<span class="tag '+r.lvl+'">'+LV[r.lvl]+'</span><span>Com
 $('#stip').textContent=r.tip;
 $('#ssongs').hidden=$('#ssongs').previousElementSibling.hidden=!r.songs.length;$('#ssongs').innerHTML=r.songs.map(s=>'<span>'+esc(s)+'</span>').join('');
 $('#sbases').hidden=$('#sbases').previousElementSibling.hidden=$('#sbnote').hidden=!r.bases.length;$('#sbases').innerHTML=r.bases.map(([l,id])=>id.startsWith('F:')?'<a href="'+folder(id.slice(2))+'" target="_blank" rel="noopener">Pasta completa ↗</a>':'<a href="'+drive(id)+'" target="_blank" rel="noopener">'+esc(l)+' ↗</a>').join('');
-bpm=store.get('bpm_'+r.id,r.bpm);$('#rbpm').value=bpm;$('#obpm').textContent=bpm;$('#stitle').textContent=r.name;speedUI();
+bpm=store.get('bpm_'+r.id,r.bpm);$('#rbpm').value=bpm;$('#obpm').textContent=bpm;$('#stitle').textContent=r.name;if($('#rsttl'))$('#rsttl').textContent=r.name;speedUI();
 $('#breset').hidden=!(editing||custom[r.id]);
 renderBar();renderVideo();
 }
@@ -634,14 +635,15 @@ $('#sp-'+t).innerHTML=ps.map((p,i)=>'<button class="chip" data-s="'+i+'" aria-pr
 function setSec(t,k){SEC[t]=k;store.set('sec_'+t,k);applySec(t);renderSide();window.scrollTo({top:0,behavior:'smooth'})}
 ['acordes','pestanas'].forEach(t=>{$('#sp-'+t).addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSec(t,+b.dataset.s)});applySec(t)});
 let curTab='acordes',subOpen=true;
+let c7open=true;
 function renderSide(){const t=curTab,btn=document.querySelector('.tabs [data-tab='+t+']'),L=$('#rlist');if(btn&&btn.nextElementSibling!==L)btn.after(L);let it=[];
 if(t==='ritmos'||t==='arpejo')it=R.filter(inG).map(r=>['r:'+r.id,r.name,r===cur]);
-else if(t==='acordes'||t==='pestanas'){secPanels(t).forEach((p,i)=>{const nm=p.firstElementChild.textContent;it.push(['p:'+i,nm,i===SEC[t]]);if(t==='acordes'&&nm==='Acordes com sétima'&&i===SEC[t])[6,5,4].forEach(n=>it.push(['c:'+n,'Tônica na '+n+'ª corda',n===c7rs,1]))})}
+else if(t==='acordes'||t==='pestanas'){secPanels(t).forEach((p,i)=>{const nm=p.firstElementChild.textContent;it.push(['p:'+i,nm,i===SEC[t]]);if(t==='acordes'&&nm==='Acordes com sétima'&&i===SEC[t]){it[it.length-1][4]=c7open?'open':'shut';if(c7open)[6,5,4].forEach(n=>it.push(['c:'+n,'Tônica na '+n+'ª corda',n===c7rs,1]))}})}
 else if(t==='escalas'){const s=$('#escale');it=[...s.options].map(o=>['e:'+o.value,o.textContent,o.value===s.value])}
-L.setAttribute('aria-label',t);L.hidden=!it.length||!subOpen;document.querySelectorAll('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-expanded',x===btn&&!L.hidden));L.innerHTML=it.map(([k,l,c,sub])=>'<button class="rcard'+(sub?' rsub':'')+'" data-k="'+k+'" aria-current="'+c+'">'+esc(l)+'</button>').join('')}
+L.setAttribute('aria-label',t);L.hidden=!it.length||!subOpen;document.querySelectorAll('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-expanded',x===btn&&!L.hidden));L.innerHTML=it.map(([k,l,c,sub,ex])=>'<button class="rcard'+(sub?' rsub':'')+(ex?' rexp '+ex:'')+'" data-k="'+k+'" aria-current="'+c+'"'+(ex?' aria-expanded="'+(ex==='open')+'"':'')+'>'+esc(l)+'</button>').join('')}
 $('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const [ty,v]=b.dataset.k.split(':');
 if(ty==='r')select(v);
-else if(ty==='p'){setSec(curTab,+v)}
+else if(ty==='p'){if(b.classList.contains('rexp')){c7open=!c7open;renderSide();return}c7open=true;setSec(curTab,+v)}
 else if(ty==='c'){setC7rs(+v)}
 else if(ty==='e'){const s=$('#escale');s.value=v;s.dispatchEvent(new Event('change'))}});
 function select(id){const r=R.find(x=>x.id===id);if(!r)return;stop();cur=r;store.set('r',id);store.set('r_'+grp,id);renderList();renderStage();const c=$('#mpick [aria-pressed=true]');if(c)c.scrollIntoView({block:'nearest',inline:'center'})}
@@ -1101,7 +1103,7 @@ o+='<text x="'+x+'" y="'+(y+5.5)+'" text-anchor="middle" font-size="15" font-wei
 $('#hsvg').setAttribute('viewBox','0 0 '+W+' '+H);$('#hsvg').innerHTML=o}
 function stRender(){if(window.__stb)STB.sync();const s=scale(),w=windows();$('#stt').textContent=pname(ekey)+' · '+s.n;$('#sts').textContent=s.iv.map(v=>IVN[v]).join(' · ');
 $('#stpos').innerHTML='<button class="chip" data-p="0" aria-pressed="'+(stPos===0)+'">Primeiras casas</button>'+w.map((x,i)=>'<button class="chip" data-p="'+(i+1)+'" aria-pressed="'+(stPos===i+1)+'">Desenho '+(i+1)+' · '+(x[2]===0?'cordas soltas':x[2]+'ª casa')+'</button>').join('');
-$('#stobpm').textContent=stBpm;$('#strbpm').value=stBpm;$('#stonpb').textContent=stNpb;$('#strnpb').value=stNpb;$('#stclick').setAttribute('aria-pressed',stClick);$('#stlab').setAttribute('aria-pressed',elab);$('#stlab').textContent=elab?'Notas':'Graus';
+$('#stobpm').textContent=stBpm;$('#strbpm').value=stBpm;$('#stonpb').textContent=stNpb;$('#strnpb').value=stNpb;$('#stclick').setAttribute('aria-pressed',stClick);$('#stlab').setAttribute('aria-pressed',elab);$('#stlab').textContent=elab?'Notas':'Graus';window.stTbSync&&stTbSync();
 document.querySelectorAll('#stspeeds button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===stBpm));stBuild();drawH()}
 function stSched(){const sd=60/stBpm/stNpb;if(STB.ending)return;while(stNext<ac.currentTime+.12){const i=stStep%stSeq.length,n=stSeq[i];if(i===0&&stStep>0&&STB.done(stStep/stSeq.length)){STB.end(stNext,stStop);return}pluck(n.m,stNext,.3,.9);if(stClick&&stStep%stNpb===0)click(stNext,(stStep/stNpb)%4===0);stQ.push([stNext,i]);stStep++;stNext+=sd}}
 function stDraw(){const t=ac.currentTime;let ch=false;while(stQ.length&&stQ[0][0]<=t){stCur=stQ.shift()[1];ch=true}if(ch)drawH();stRaf=requestAnimationFrame(stDraw)}
@@ -1168,7 +1170,10 @@ play:()=>start(),stop:()=>stop(),playing:()=>playing,bpm:()=>bpm,setBpm:v=>{bpm=
 (()=>{const bar=document.querySelector('#rtb .tbar'),r=$('#rvol'),o=$('#ovol');if(!bar||!r)return;const box=r.closest('.sliders'),lab=r.closest('label');const w=document.createElement('div');w.className='tb-c tb-vol';
 w.innerHTML='<span class="tb-vr"><svg viewBox="0 0 20 20"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7c1.2 1.6 1.2 4.4 0 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><small>Volume <b class="tb-vo"></b></small>';
 w.querySelector('.tb-vr').appendChild(r);w.querySelector('.tb-vo').appendChild(o);bar.appendChild(w);if(lab)lab.hidden=true;if(box)box.hidden=true})();
-$('#bprac').onclick=()=>{const t=$('#rtb'),o=t.hidden;t.hidden=!o;$('#bprac').setAttribute('aria-expanded',o);if(!o&&playing)stop()};
+const rHome=$('#bar').parentNode,rAnchor=$('#bar').nextElementSibling;
+function openR(){const b=$('#rsbody');b.appendChild($('#bar'));b.appendChild($('#rtb'));$('#rtb').hidden=false;$('#rsttl').textContent=cur.name;$('#rstsub').textContent=[...$('#smeta').children].map(e=>e.textContent.trim()).join(' · ');$('#rstudy').hidden=false;document.body.style.overflow='hidden';RTB.sync()}
+function closeR(){if(playing)stop();RTB.reset&&RTB.reset();$('#rtb').hidden=true;rHome.insertBefore($('#bar'),rAnchor);rHome.insertBefore($('#rtb'),rAnchor.nextSibling);$('#rstudy').hidden=true;document.body.style.overflow=''}
+$('#bprac').onclick=openR;$('#rclose').onclick=closeR;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#rstudy').hidden)closeR()});
 
 /* ---------- configurações (engrenagem) ---------- */
 (()=>{const TH=[['system','Usar tema do dispositivo'],['dark','Tema escuro'],['light','Tema claro']],TB=[['taylor','Taylor 814ce'],['martin','Martin D-18'],['om28','Martin OM-28'],['synth','Sintetizado']];
@@ -1188,6 +1193,14 @@ play:()=>{if(!dplaying)$('#dplay').click()},stop:()=>dstop(),playing:()=>dplayin
 /* escalas */
 window.STB=makeTB('#sttb',{id:'s',style:()=>scale().n,nextStyle:()=>{const i=SC.findIndex(x=>x.id===esc_);esc_=SC[(i+1)%SC.length].id;store.set('esc2',esc_);stRender();try{renderScale()}catch(e){}},
 play:()=>stStart(),stop:()=>stStop(),playing:()=>stOn,bpm:()=>stBpm,setBpm:v=>{stBpm=v;store.set('stbpm',v);$('#stobpm').textContent=v;$('#strbpm').value=v},key:()=>ekey,setKey:k=>{ekey=k;store.set('ekey',k);stRender();try{renderScale()}catch(e){}}});
+(function(){const tb=document.querySelector('#sttb .tbar');if(!tb)return;const sty=tb.querySelector('.tb-sty');
+const n=document.createElement('div');n.className='tb-c tb-n tb-npb';n.innerHTML='<span class="tb-v" id="stnpbv">1</span><span class="tb-ud"><button data-nd="1" aria-label="Mais notas por tempo">'+UPI+'</button><button data-nd="-1" aria-label="Menos notas por tempo">'+DNI+'</button></span><small>Notas/tempo</small>';
+const g=document.createElement('button');g.className='tb-c tb-lab';g.setAttribute('aria-pressed','false');g.innerHTML='<b id="stlabv">Graus</b><small>Exibir</small>';
+tb.appendChild(n);tb.appendChild(g);
+window.stTbSync=()=>{$('#stnpbv').textContent=stNpb;$('#stlabv').textContent=elab?'Graus':'Notas';g.setAttribute('aria-pressed',elab);g.classList.toggle('on',elab)};
+n.addEventListener('click',e=>{const b=e.target.closest('[data-nd]');if(!b)return;e.stopPropagation();stNpb=Math.max(1,Math.min(4,stNpb+(+b.dataset.nd)));store.set('stnpb',stNpb);$('#strnpb').value=stNpb;$('#stonpb').textContent=stNpb;stTbSync()});
+g.addEventListener('click',e=>{e.stopPropagation();$('#stlab').click();stTbSync()});
+stTbSync()})();
 /* praticar do acorde ampliado */
 window.CTB=makeTB('#cvtb',{id:'c',style:()=>(CVS().find(x=>x.id===cvp.sty)||{name:'Acorde'}).name,styles:()=>CVS().map(x=>x.name),styleIdx:()=>Math.max(0,CVS().findIndex(x=>x.id===cvp.sty)),setStyle:i=>{const L=CVS(),was=cvp.on;if(was)cvpStop();cvp.sty=L[i].id;store.set('cvsty',cvp.sty);if(was)$('#cvpplay').click()},nextStyle:()=>{},
 play:()=>{if(!cvp.on)$('#cvpplay').click()},stop:()=>cvpStop(),playing:()=>cvp.on,bpm:()=>cvp.bpm,setBpm:v=>cvpBpm(v),key:()=>cvList.length?cvBase()+cvOff:0,setKey:k=>{if(!cvList.length)return;cvOff=((k-cvBase())%12+12)%12;cvRender();cvChart()}});
