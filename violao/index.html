@@ -337,7 +337,7 @@ main.content{padding-bottom:110px!important}
 html[data-ui=light]{filter:invert(1) hue-rotate(180deg);background:#050505}
 html[data-ui=light] img,html[data-ui=light] video,html[data-ui=light] iframe,html[data-ui=light] .hm-photo,html[data-ui=light] .cvneck svg,html[data-ui=light] .wheel,html[data-ui=light] .brand svg{filter:invert(1) hue-rotate(180deg)}
 @media (max-width:900px){.side{position:relative}.gearbtn{position:absolute;top:12px;right:max(14px,env(safe-area-inset-right,0px));margin:0;padding:8px;border-radius:50%}.gearbtn .tl{display:none}}
-#dchart,#mchart{background:none;box-shadow:none;padding:0;border-radius:0;color:#fff;display:grid;gap:clamp(10px,1.4vw,18px)}#dchart .cvph,#mchart .cvph{margin-bottom:2px}#dchart .cvts0,#mchart .cvts0{color:transparent}#dchart .cvts0 i,#mchart .cvts0 i{background:transparent}#dchart .cvbar.cvle,#mchart .cvbar.cvle{border-right:0}#mchart{margin-bottom:14px}#dchart .cvbar.two,#mchart .cvbar.two{font-size:clamp(30px,4vw,54px)}.c7h{grid-column:1/-1;font:700 15px "Source Sans 3",sans-serif;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:14px 2px 2px}.c7h:first-child{margin-top:0}@media (min-width:1001px){#c7list{grid-template-columns:repeat(5,minmax(0,1fr))}}</style>
+#dchart,#mchart{background:none;box-shadow:none;padding:0;border-radius:0;color:#fff;display:grid;gap:clamp(10px,1.4vw,18px)}#dchart .cvph,#mchart .cvph{margin-bottom:2px}#dchart .cvts0,#mchart .cvts0{color:transparent}#dchart .cvts0 i,#mchart .cvts0 i{background:transparent}#dchart .cvbar.cvle,#mchart .cvbar.cvle{border-right:0}#mchart{margin-bottom:14px}#dchart .cvbar.two,#mchart .cvbar.two{font-size:clamp(30px,4vw,54px)}.c7h{grid-column:1/-1;font:700 15px "Source Sans 3",sans-serif;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:14px 2px 2px}.c7h:first-child{margin-top:0}@media (min-width:1001px){#c7list{grid-template-columns:repeat(5,minmax(0,1fr))}}.dvid{position:static;width:100%;text-align:center}</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
@@ -440,14 +440,14 @@ html[data-ui=light] img,html[data-ui=light] video,html[data-ui=light] iframe,htm
 <h3>Estudo de mudanças</h3>
 <div class="chips" id="dpre"></div>
 <div class="drill">
-<div class="now"><div class="big" id="dbig"></div><div class="chartcol"><div class="chart pchart" id="dchart"></div><p class="next" id="dnext"></p></div></div>
-<div class="beats" id="dbeats"></div>
-<div class="controls" style="justify-content:center">
+<div class="now"><div class="big" id="dbig"></div><div class="chartcol" hidden><div class="chart pchart" id="dchart"></div><p class="next" id="dnext"></p></div><aside class="acvid dvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="pe-mud" data-vname="Estudo de mudanças"></div></aside></div>
+<div class="beats" id="dbeats" hidden></div>
+<div class="controls" style="justify-content:center" hidden>
 <button class="play" id="dplay" hidden><svg viewBox="0 0 20 20"><path id="dicon" d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span id="dtxt">Começar</span></button>
 <div class="bpm" hidden style="flex:0 1 240px"><output id="dobpm">60</output><small>BPM</small><input type="range" id="drbpm" min="40" max="140" value="60" aria-label="Andamento do treino"></div>
 <label class="f">Tempos por acorde<select id="dper"><option>2</option><option>4</option><option selected>8</option></select></label>
 </div>
-<div id="dtb"></div><button class="practice" id="dpract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button>
+<div id="dtb" hidden></div><button class="practice" id="dpract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button>
 </div>
 <h3>Dicas de pestana</h3>
 <ol class="tips">
