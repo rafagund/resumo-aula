@@ -140,7 +140,7 @@ h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro T
 input[type=range]{flex:1;accent-color:var(--wood);height:44px;min-width:110px}
 .status{font-size:14px;color:var(--muted);min-height:1.4em}
 .video{display:grid;gap:10px}
-.acgrid{display:grid;gap:18px}.acmain{min-width:0;display:grid;gap:10px;align-content:start}.acvid{display:grid;gap:8px;align-content:start}.vlab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.acgrid{display:grid;gap:18px}.acmain{min-width:0;display:grid;gap:10px;align-content:start}.acvid{display:grid;gap:8px;align-content:start}.vlab{text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
 @media (min-width:1050px){.acgrid{grid-template-columns:minmax(0,1fr) minmax(300px,38%)}.acvid{position:sticky;top:16px}}
 .video video{width:100%;border-radius:8px;background:#000;max-height:60vh}
 .drop{border:1.5px dashed #6a6a6a;border-radius:8px;padding:22px 16px;display:grid;gap:10px;justify-items:center;text-align:center;color:var(--muted);background:#2f2f2f}
@@ -161,7 +161,7 @@ label.f{display:grid;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
 .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .shapes.ch{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .shapes.ch .shape svg{max-width:150px}
-.shape small.full{font-style:italic}
+.shape small.full{font-style:normal;color:#fff;font-size:15px;font-weight:700;letter-spacing:.01em}
 .howto{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:18px;align-items:center}
 .howto svg{width:100%;height:auto}
 .keys{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--muted)}
@@ -312,6 +312,14 @@ main.content{padding-top:16px}
 .tabs .list{display:none!important}
 main.content{padding-bottom:110px!important}
 }
+
+.cvwrap{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center}
+.cvnav{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:#1a1a1a;color:var(--fg);font-size:26px;line-height:1;cursor:pointer}
+.cvneck{background:radial-gradient(120% 140% at 50% 50%,#1b1b1b,#070707)}
+.cvneck svg{min-width:880px}
+#cvname{font-size:clamp(40px,5vw,64px)}
+.shape{transition:transform .15s}.shape:hover{transform:translateY(-2px)}
+@media (max-width:700px){.cvwrap{grid-template-columns:minmax(0,1fr)}.cvnav{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -402,11 +410,10 @@ main.content{padding-bottom:110px!important}
 <li><b class="kx">×</b> corda que não deve soar</li>
 <li><span class="k kr"></span> tônica (fundamental do acorde)</li>
 <li><span class="k ks"></span> sétima (7M maior ou 7 menor)</li></ul></div></div>
-<div class="panel sub acp"><h3>Lista de acordes I</h3><div class="acgrid"><div class="acmain"><p class="muted">Lá Maior, Mi Maior, Ré Maior, Mi menor, Dó com 9ª e Ré com 9ª. Toque no acorde para ouvir.</p><div class="shapes ch" id="clist1"></div></div><aside class="acvid"><div class="vlab">Vídeo do professor</div><div class="video" data-vslot="ac-l1" data-vname="Lista de acordes I"></div></aside></div></div>
-<div class="panel sub acp"><h3>Lista de acordes II</h3><div class="acgrid"><div class="acmain"><p class="muted">Dó Maior, Sol Maior, Lá menor, Lá Maior com 7ª e Ré Maior com 7ª. Toque no acorde para ouvir.</p><div class="shapes ch" id="clist2"></div></div><aside class="acvid"><div class="vlab">Vídeo do professor</div><div class="video" data-vslot="ac-l2" data-vname="Lista de acordes II"></div></aside></div></div>
-<div class="panel sub acp"><h3>Lista de acordes III</h3><div class="acgrid"><div class="acmain"><p class="muted">Ré menor, Sol Maior com 7ª, Mi Maior com 7ª e Si Maior com 7ª.</p><div class="shapes ch" id="clist3"></div></div><aside class="acvid"><div class="vlab">Vídeo do professor</div><div class="video" data-vslot="ac-l3" data-vname="Lista de acordes III"></div></aside></div></div>
-<div class="panel sub acp"><h3>Acordes com sétima</h3><div class="acgrid"><div class="acmain"><p class="muted"><b>7M</b> = sétima maior · <b>7</b> = sétima menor. Formas móveis: escolha a tônica e o desenho vai para a casa certa.</p>
-<div class="controls"><label class="f">Tônica<select id="c7root"></select></label></div><div class="shapes ch" id="c7list"></div></div><aside class="acvid"><div class="vlab">Vídeo do professor</div><div class="video" data-vslot="ac-7" data-vname="Acordes com sétima"></div></aside></div></div>
+<div class="panel sub acp"><h3>Lista de acordes I</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist1"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l1" data-vname="Lista de acordes I"></div></aside></div></div>
+<div class="panel sub acp"><h3>Lista de acordes II</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist2"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l2" data-vname="Lista de acordes II"></div></aside></div></div>
+<div class="panel sub acp"><h3>Lista de acordes III</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist3"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l3" data-vname="Lista de acordes III"></div></aside></div></div>
+<div class="panel sub acp"><h3>Acordes com sétima</h3><div class="acgrid"><div class="acmain"><div class="controls"><label class="f">Tônica<select id="c7root"></select></label></div><div class="shapes ch" id="c7list"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-7" data-vname="Acordes com sétima"></div></aside></div></div>
 </section>
 <section class="view" id="v-pestanas" hidden>
 <div class="head"><div style="display:grid;gap:8px"><div class="meta">Formas móveis · estudo de mudanças</div><h2>Pestanas</h2></div></div>
@@ -460,6 +467,13 @@ main.content{padding-bottom:110px!important}
 </div>
 </section>
 </main>
+<div class="study" id="cview" hidden role="dialog" aria-label="Acorde no braço do violão">
+<div class="study-in">
+<div class="sthead"><div><h2 id="cvname">A</h2><p class="muted" id="cvfull"></p></div><button class="stclose" id="cvclose" aria-label="Fechar">×</button></div>
+<div class="cvwrap"><button class="cvnav" id="cvprev" aria-label="Acorde anterior">‹</button><div class="hneck cvneck"><svg id="cvsvg"></svg></div><button class="cvnav" id="cvnext" aria-label="Próximo acorde">›</button></div>
+<div class="pc stbtns"><button class="lnk" id="cvarp">Dedilhar</button><button class="playc" id="cvplay" aria-label="Tocar o acorde"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button><span class="lnk" id="cvpos" style="cursor:default"></span></div>
+<div class="timrow"><label class="f tim">Timbre<select class="timsel" aria-label="Timbre do violão"><option value="taylor">Taylor 814ce</option><option value="martin">Martin D-18</option><option value="om28">Martin OM-28</option><option value="synth">Sintetizado</option></select></label></div>
+</div></div>
 <div class="study" id="mstudy" hidden role="dialog" aria-label="Estudo de mudanças">
 <div class="study-in">
 <div class="sthead"><div><h2>Estudo de mudanças</h2><p class="muted" id="msub"></p></div><button class="stclose" id="mclose" aria-label="Fechar">×</button></div>
@@ -819,14 +833,56 @@ function c7list(){return C7S.map(t=>{const base=t.s6?4:9,r=((c7r-base)%12+12)%12
 function renderChords(){$('#clist1').innerHTML=CL1.map((c,i)=>card(c,i,1)).join('');$('#clist2').innerHTML=CL2.map((c,i)=>card(c,i,2)).join('');$('#clist3').innerHTML=CL3.map((c,i)=>card(c,i,3)).join('');$('#c7list').innerHTML=c7list().map((c,i)=>card(c,i,7)).join('');
 $('#chowto').innerHTML=chd(CL2[2],'Am')}
 $('#c7root').onchange=e=>{c7r=+e.target.value;store.set('c7r',c7r);renderChords()};
-$('#v-acordes').addEventListener('click',e=>{const b=e.target.closest('.shape[data-g]');if(!b)return;const g=b.dataset.g,c=(g==='1'?CL1:g==='2'?CL2:g==='3'?CL3:c7list())[+b.dataset.i];audio();ac.resume();let t=ac.currentTime+.02,k=0;c.fr.forEach((fr,i)=>{if(fr===null)return;pluck(OPEN[i]+fr,t+k*.03,.12,1.6);k++})});
+
+/* ---------- acorde ampliado: braço de violão na horizontal ---------- */
+function hnk(c){const W=1240,cy=200,nut=250,Lp=1660,X=n=>nut+Lp*(1-Math.pow(2,-n/12)),gap=x=>34+Math.max(0,x-nut)/880*6,Y=(k,x)=>cy+(k-2.5)*gap(x),edge=x=>2.5*gap(x)+15,fbEnd=X(12)+38;
+let o='<defs><linearGradient id="cvfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a12"/><stop offset=".5" stop-color="#3a2418"/><stop offset="1" stop-color="#22150e"/></linearGradient>'+
+'<linearGradient id="cvhead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a28"/><stop offset=".5" stop-color="#5e361c"/><stop offset="1" stop-color="#4a2a15"/></linearGradient>'+
+'<radialGradient id="cvtop" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#e8cc95"/><stop offset="1" stop-color="#c9a265"/></radialGradient>'+
+'<linearGradient id="cvwound" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8d8d"/><stop offset=".5" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient></defs>';
+/* corpo do violão com a boca */
+o+='<path d="M'+(X(12)-30)+' '+(cy-170)+' C'+(X(12)+60)+' '+(cy-200)+' 1300 '+(cy-215)+' 1320 '+(cy-215)+' L1320 '+(cy+215)+' C1300 '+(cy+215)+' '+(X(12)+60)+' '+(cy+200)+' '+(X(12)-30)+' '+(cy+170)+' C'+(X(12)-10)+' '+(cy+60)+' '+(X(12)-10)+' '+(cy-60)+' '+(X(12)-30)+' '+(cy-170)+'Z" fill="url(#cvtop)" stroke="#3a2412" stroke-width="5"/>';
+o+='<circle cx="1222" cy="'+cy+'" r="104" fill="none" stroke="#6b4422" stroke-width="10"/><circle cx="1222" cy="'+cy+'" r="94" fill="none" stroke="#2c6b5a" stroke-width="3" stroke-dasharray="4 3"/><circle cx="1222" cy="'+cy+'" r="86" fill="#120c08"/>';
+/* mão (cabeça) com fendas, roletes e tarraxas */
+const hh=96;o+='<path d="M'+(nut-6)+' '+(cy-edge(nut)+2)+' L38 '+(cy-hh)+' Q20 '+(cy-hh)+' 18 '+(cy-hh+16)+' L18 '+(cy+hh-16)+' Q20 '+(cy+hh)+' 38 '+(cy+hh)+' L'+(nut-6)+' '+(cy+edge(nut)-2)+'Z" fill="url(#cvhead)" stroke="#2a170b" stroke-width="2"/>';
+const RX=[92,142,192];
+[[-1],[1]].forEach(([sg])=>{const y0=cy+sg*22,y1=cy+sg*62;o+='<rect x="70" y="'+Math.min(y0,y1)+'" width="146" height="40" rx="8" fill="#140b05"/>';
+RX.forEach(x=>{o+='<rect x="'+(x-5)+'" y="'+Math.min(y0,y1)+'" width="10" height="40" fill="#efe6d2"/>';const by=cy+sg*(hh+16);o+='<line x1="'+x+'" x2="'+x+'" y1="'+(cy+sg*hh)+'" y2="'+by+'" stroke="#c9b27a" stroke-width="4"/><ellipse cx="'+x+'" cy="'+(by+sg*12)+'" rx="12" ry="15" fill="#f2ead6" stroke="#b9a77d"/>'})});
+/* escala */
+o+='<path d="M'+nut+' '+(cy-edge(nut))+' L'+fbEnd+' '+(cy-edge(fbEnd))+' L'+fbEnd+' '+(cy+edge(fbEnd))+' L'+nut+' '+(cy+edge(nut))+'Z" fill="url(#cvfb)"/>';
+o+='<rect x="'+(nut-9)+'" y="'+(cy-edge(nut)-1)+'" width="10" height="'+(2*edge(nut)+2)+'" rx="2" fill="#efe8d8"/>';
+const RN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+for(let n=1;n<=12;n++){const x=X(n);o+='<line x1="'+x+'" x2="'+x+'" y1="'+(cy-edge(x))+'" y2="'+(cy+edge(x))+'" stroke="#d9d9d9" stroke-width="3.2"/>';
+const xm=(X(n-1)+x)/2;o+='<text x="'+xm+'" y="'+(cy+edge(x)+34)+'" text-anchor="middle" font-size="17" font-weight="700" fill="'+(c.fr.some(f=>f===n)?'#e0646c':'#6e6e6e')+'">'+RN[n]+'</text>'}
+/* cordas: 3 bordões revestidos + 3 primas de nylon; 6ª em cima */
+const SW=[3.4,2.9,2.4,2.3,1.9,1.6];
+for(let k=0;k<6;k++){const r=k<3?RX[k]:RX[k-3],ry=k<3?cy-42:cy+42;o+='<path d="M'+r+' '+ry+' L'+(nut-4)+' '+Y(k,nut)+' L1320 '+Y(k,1320)+'" fill="none" stroke="'+(k<3?'url(#cvwound)':'#f3ecd9')+'" stroke-width="'+SW[k]+'" stroke-opacity="'+(k<3?1:.92)+'"/>'}
+/* pestana e dedos */
+const fx=f=>{const a=X(f-1),b=X(f);return a+(b-a)*.6};
+if(c.barre){const x=fx(c.barre.f);o+='<rect x="'+(x-15)+'" y="'+(Y(c.barre.a,x)-18)+'" width="30" height="'+(Y(c.barre.b,x)-Y(c.barre.a,x)+36)+'" rx="15" fill="rgba(239,230,218,.22)" stroke="rgba(239,230,218,.55)"/>'}
+c.fr.forEach((fr,k)=>{const yN=Y(k,nut);
+if(fr===null){o+='<circle cx="'+(nut-28)+'" cy="'+yN+'" r="12" fill="#120c08"/><text x="'+(nut-28)+'" y="'+(yN+7)+'" text-anchor="middle" font-size="21" font-weight="800" fill="#ff8a8a">×</text>';return}
+if(fr===0){o+='<circle cx="'+(nut-28)+'" cy="'+yN+'" r="12" fill="#120c08"/><circle cx="'+(nut-28)+'" cy="'+yN+'" r="8" fill="none" stroke="#f2f2f2" stroke-width="2.6"/>';return}
+const fg=c.fg[k];if(fg===''||fg==null)return;const x=fx(fr),y=Y(k,x),rt=(c.root||[]).includes(k),sv=(c.sev||[]).includes(k);
+o+='<circle cx="'+x+'" cy="'+y+'" r="19" fill="'+(rt?'#b3343e':sv?'#dcc49c':'#f2f2f2')+'" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" font-size="20" font-weight="800" fill="'+(rt?'#fff':'#141414')+'">'+fg+'</text>'});
+return o}
+let cvList=[],cvI=0;
+function cvStrum(){const c=cvList[cvI].c;audio();ac.resume();let t=ac.currentTime+.02,k=0;c.fr.forEach((fr,i)=>{if(fr===null)return;pluck(OPEN[i]+fr,t+k*.035,.14,1.8);k++})}
+function cvArp(){const c=cvList[cvI].c;audio();ac.resume();let t=ac.currentTime+.02;const ord=c.bass!=null&&c.ima?[c.bass,...c.ima,...c.ima.slice(0,-1).reverse()]:c.fr.map((f,i)=>i).filter(i=>c.fr[i]!==null);ord.forEach((i,j)=>{if(c.fr[i]!==null)pluck(OPEN[i]+c.fr[i],t+j*.22,.16,1.4)})}
+function cvRender(){const it=cvList[cvI];$('#cvname').textContent=it.n;$('#cvfull').textContent=it.full||'';$('#cvsvg').setAttribute('viewBox','0 0 1240 400');$('#cvsvg').innerHTML=hnk(it.c);$('#cvpos').textContent=(cvI+1)+' de '+cvList.length}
+function cvOpen(list,i){cvList=list;cvI=i;$('#cview').hidden=false;document.body.style.overflow='hidden';cvRender();cvStrum()}
+function cvClose(){$('#cview').hidden=true;document.body.style.overflow=''}
+function cvGo(d){cvI=(cvI+d+cvList.length)%cvList.length;cvRender();cvStrum()}
+$('#cvclose').onclick=cvClose;$('#cvprev').onclick=()=>cvGo(-1);$('#cvnext').onclick=()=>cvGo(1);$('#cvplay').onclick=cvStrum;$('#cvarp').onclick=cvArp;
+document.addEventListener('keydown',e=>{if($('#cview').hidden)return;if(e.key==='Escape')cvClose();if(e.key==='ArrowLeft')cvGo(-1);if(e.key==='ArrowRight')cvGo(1)});
+$('#v-acordes').addEventListener('click',e=>{const b=e.target.closest('.shape[data-g]');if(!b)return;const g=b.dataset.g,L=(g==='1'?CL1:g==='2'?CL2:g==='3'?CL3:c7list());cvOpen(L.map(c=>({c,n:c.n,full:c.full})),+b.dataset.i)});
 let bfret=store.get('bfret',1),bform=store.get('bform','todas');
 $('#sfret').innerHTML=Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'"'+(i+1===bfret?' selected':'')+'>'+(i+1)+'ª casa</option>').join('');
 function renderShapes(){$('#sform').innerHTML=[['todas','Todas'],['Mi','Forma de Mi'],['Lá','Forma de Lá']].map(([v,l])=>'<button class="chip" data-v="'+v+'" aria-pressed="'+(bform===v)+'">'+l+'</button>').join('');
 $('#shapes').innerHTML=SH.filter(s=>bform==='todas'||s.f===bform).map(s=>'<button class="shape" data-id="'+s.id+'"><b>'+cname(s,bfret)+'</b>'+diagram(s,bfret)+'<small>Forma de '+s.f+' · '+s.lab+'</small></button>').join('')}
 $('#sfret').onchange=e=>{bfret=+e.target.value;store.set('bfret',bfret);renderShapes()};
 $('#sform').onclick=e=>{const b=e.target.closest('[data-v]');if(b){bform=b.dataset.v;store.set('bform',bform);renderShapes()}};
-$('#shapes').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;audio();ac.resume();playChord(SH.find(s=>s.id===b.dataset.id),bfret)};
+$('#shapes').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const L=SH.filter(s=>bform==='todas'||s.f===bform);cvOpen(L.map(s=>({c:shapeToC(s,bfret),n:cname(s,bfret),full:'Forma de '+s.f+' · '+s.lab})),Math.max(0,L.findIndex(s=>s.id===b.dataset.id)))};
 function playChord(sh,n,t){t=t||ac.currentTime+.02;let k=0;sh.rel.forEach((r,i)=>{if(r===null)return;pluck(OPEN[i]+n+r,t+k*.025,.12,1.6);k++})}
 const PRE=[
 {l:'F · B♭ · C',c:[['E',1],['A',1],['A',3],['E',1]]},
