@@ -313,10 +313,10 @@ main.content{padding-top:16px}
 main.content{padding-bottom:110px!important}
 }
 
-.cvwrap{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center}
+.cvprow{display:flex;justify-content:center}.cvprbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(230,209,171,.45);background:rgba(230,209,171,.08);color:#ecdcbc;font:700 14px "Source Sans 3",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:11px 22px;border-radius:999px;cursor:pointer}.cvprbtn[aria-expanded=true]{background:linear-gradient(#e6d1ab,#cfb58a);color:#2a1d10;border-color:transparent}.cvprac{display:grid;gap:16px}.pchart{width:100%;max-width:1100px;margin:0 auto;background:#3d3d3d;border-radius:10px;padding:18px 18px 22px;box-shadow:0 12px 30px rgba(0,0,0,.45)}.pchart .cvph{display:flex;justify-content:space-between;align-items:baseline;color:#bdbdbd;font:600 14px "Source Sans 3",sans-serif;margin:0 4px 14px}.pchart .cvph b{color:#fff;font-size:19px;letter-spacing:.01em}.pchart .cvrow{display:grid;grid-template-columns:34px repeat(4,minmax(0,1fr)) 22px;align-items:stretch;height:clamp(84px,10vw,132px)}.pchart .cvts{display:grid;align-content:center;justify-items:center;color:#e0533f;font:800 clamp(24px,3vw,40px)/.9 "DIN Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;border-right:3px solid #f2f2f2;padding-right:6px}.pchart .cvts i{display:block;width:24px;height:3px;background:#e0533f;margin:3px 0}.pchart .cvbar{border-right:3px solid #f2f2f2;display:flex;align-items:center;justify-content:center;color:#fff;font:700 clamp(44px,6vw,80px)/1 "DIN Condensed","Avenir Next Condensed","Arial Narrow",-apple-system,sans-serif;transition:background .12s}.pchart .cvbar.on{background:rgba(61,220,132,.2)}.pchart .cvbar sub{font-size:.5em;vertical-align:baseline}.pchart .cvbar sup{font-size:.5em;vertical-align:top}.pchart .cvbar svg{width:.85em;height:.85em}.pchart .cvend svg{width:100%;height:100%}.cvwrap{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;align-items:center}#cview .study-in{max-width:1560px}
 .cvnav{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:#1a1a1a;color:var(--fg);font-size:26px;line-height:1;cursor:pointer}
 .cvneck{background:radial-gradient(120% 140% at 50% 50%,#1b1b1b,#070707)}
-.cvneck svg{min-width:880px}
+.cvneck svg{min-width:1060px}
 #cvname{font-size:clamp(40px,5vw,64px)}
 .shape{transition:transform .15s}.shape:hover{transform:translateY(-2px)}
 @media (max-width:700px){.cvwrap{grid-template-columns:minmax(0,1fr)}.cvnav{display:none}}
@@ -401,7 +401,7 @@ main.content{padding-bottom:110px!important}
 <section class="view" id="v-acordes" hidden>
 <div class="head"><div style="display:grid;gap:8px"><h2>Acordes</h2></div></div>
 <div class="mobile-pick secpick" id="sp-acordes"></div>
-<div class="panel sub acp"><h3>Como ler o diagrama</h3><div class="acgrid"><div class="acmain">
+<div class="panel sub acp"><h3 style="display:none">Como ler o diagrama</h3><div class="acgrid"><div class="acmain">
 <div class="howto"><div id="chowto"></div></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-how" data-vname="Como ler o diagrama"></div></aside></div></div>
 <div class="panel sub acp"><h3>Lista de acordes I</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist1"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l1" data-vname="Lista de acordes I"></div></aside></div></div>
 <div class="panel sub acp"><h3>Lista de acordes II</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist2"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l2" data-vname="Lista de acordes II"></div></aside></div></div>
@@ -465,6 +465,8 @@ main.content{padding-bottom:110px!important}
 <div class="sthead"><div><h2 id="cvname">A</h2><p class="muted" id="cvfull"></p></div><button class="stclose" id="cvclose" aria-label="Fechar">×</button></div>
 <div class="cvwrap"><button class="cvnav" id="cvprev" aria-label="Acorde anterior">‹</button><div class="hneck cvneck"><svg id="cvsvg"></svg></div><button class="cvnav" id="cvnext" aria-label="Próximo acorde">›</button></div>
 <div class="pc stbtns"><button class="lnk" id="cvarp">Dedilhar</button><button class="playc" id="cvplay" aria-label="Tocar o acorde"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button><span class="lnk" id="cvpos" style="cursor:default"></span></div>
+<div class="cvprow"><button class="cvprbtn" id="cvpr" aria-expanded="false"><svg viewBox="0 0 20 20" width="16" height="16"><path d="M3 4h14M3 8h14M3 12h14M3 16h14" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="14.5" r="2.2" fill="currentColor"/></svg>Praticar</button></div>
+<div class="cvprac" id="cvprac" hidden><div class="pchart" id="cvchart"></div><div class="beats" id="cvbeats"><i></i><i></i><i></i><i></i></div><div class="stctrl"><div class="speeds" id="cvspeeds"><button data-b="60"><b>Lento</b><small>60</small></button><button data-b="80"><b>Estudo</b><small>80</small></button><button data-b="110"><b>Performance</b><small>110</small></button></div><div class="sliders"><label class="sl"><span class="sll">BPM</span><output id="cvobpm">60</output><input type="range" id="cvrbpm" min="40" max="160" value="60" aria-label="Andamento"></label></div><div class="pc stbtns"><button class="lnk" id="cvclick" aria-pressed="true">Metrônomo</button><button class="playc" id="cvpplay" aria-label="Tocar exercício"><svg viewBox="0 0 20 20"><path id="cvpicon" d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button><button class="lnk" id="cvstr" aria-pressed="false">Batida</button></div></div></div>
 <div class="timrow"><label class="f tim">Timbre<select class="timsel" aria-label="Timbre do violão"><option value="taylor">Taylor 814ce</option><option value="martin">Martin D-18</option><option value="om28">Martin OM-28</option><option value="synth">Sintetizado</option></select></label></div>
 </div></div>
 <div class="study" id="mstudy" hidden role="dialog" aria-label="Estudo de mudanças">
@@ -828,67 +830,80 @@ $('#chowto').innerHTML=chd(CL2[2],'Am')}
 $('#c7root').onchange=e=>{c7r=+e.target.value;store.set('c7r',c7r);renderChords()};
 
 /* ---------- acorde ampliado: braço de violão na horizontal ---------- */
-function hnk(c){const cy=260,NUT=1300,Lp=1500,X=n=>NUT-Lp*(1-Math.pow(2,-n/12)),BR=94,gap=x=>27+Math.max(0,NUT-x)/(NUT-BR)*9,Y=(k,x)=>cy+(k-2.5)*gap(x),edge=x=>2.5*gap(x)+14,fbEnd=468,SH=362;
-const P=(x,y)=>x.toFixed(1)+' '+y.toFixed(1);
-let o='<defs><linearGradient id="cvfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c120c"/><stop offset=".5" stop-color="#2b1b12"/><stop offset="1" stop-color="#160e09"/></linearGradient>'+
-'<linearGradient id="cvced" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f4518"/><stop offset=".18" stop-color="#b7612a"/><stop offset=".5" stop-color="#c46d32"/><stop offset=".82" stop-color="#b05b26"/><stop offset="1" stop-color="#843f15"/></linearGradient>'+
-'<radialGradient id="cvglow" cx=".62" cy=".38" r=".7"><stop offset="0" stop-color="#ffd2a0" stop-opacity=".28"/><stop offset="1" stop-color="#ffd2a0" stop-opacity="0"/></radialGradient>'+
-'<linearGradient id="cvhd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c3a14"/><stop offset=".5" stop-color="#a8542191"/><stop offset="1" stop-color="#6e3311"/></linearGradient>'+
+function hnk(c){const E=1.95,NUT=810,SC=650,S=163,FB=405,J=485,SHX=345,X=n=>NUT-SC*(1-Math.pow(2,-n/12)),
+lin=(x,a,b,va,vb)=>va+(x-a)/(b-a)*(vb-va),sh=x=>lin(x,S,NUT,28.5*E,21*E),Y=(k,x)=>(k-2.5)*2*sh(x)/5,nw=x=>lin(x,J,NUT,29.5*E,26*E),hw=x=>nw(NUT)+2+Math.max(0,x-812)/138*6;
+const P=(x,y)=>(+x).toFixed(1)+' '+(+y).toFixed(1);
+let o='<defs><linearGradient id="cvfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a110b"/><stop offset=".5" stop-color="#2a1a11"/><stop offset="1" stop-color="#140c07"/></linearGradient>'+
+'<linearGradient id="cvced" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c4c1c"/><stop offset=".25" stop-color="#bf6a30"/><stop offset=".5" stop-color="#c97436"/><stop offset=".75" stop-color="#bb662d"/><stop offset="1" stop-color="#94471a"/></linearGradient>'+
+'<radialGradient id="cvglow" cx=".55" cy=".35" r=".65"><stop offset="0" stop-color="#ffdcb0" stop-opacity=".25"/><stop offset="1" stop-color="#ffdcb0" stop-opacity="0"/></radialGradient>'+
+'<linearGradient id="cvmah" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a16"/><stop offset=".5" stop-color="#a3521f"/><stop offset="1" stop-color="#6c3212"/></linearGradient>'+
 '<linearGradient id="cvwound" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".5" stop-color="#f6f6f6"/><stop offset="1" stop-color="#777"/></linearGradient>'+
 '<linearGradient id="cvgold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c7a3c"/><stop offset=".5" stop-color="#f0d68e"/><stop offset="1" stop-color="#9c7a3c"/></linearGradient>'+
-'<filter id="cvsh" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".55"/></filter>';
-/* contorno do corpo (bojo superior, cintura e início do bojo inferior) */
-const T=[[590,100],[585,190,540,238,440,245],[330,252,272,190,172,196],[92,200,24,250,-40,272]];
-let bp='M'+P(T[0][0],cy-T[0][1]);for(let i=1;i<4;i++){const t=T[i];bp+=' C'+P(t[0],cy-t[1])+' '+P(t[2],cy-t[3])+' '+P(t[4],cy-t[5])}
-bp+=' L-40 '+(cy+272);for(let i=3;i>=1;i--){const t=T[i],pv=T[i-1],px=i-1?pv[4]:pv[0],py=i-1?pv[5]:pv[1];bp+=' C'+P(t[2],cy+t[3])+' '+P(t[0],cy+t[1])+' '+P(px,cy+py)}bp+='Z';
+'<filter id="cvsh" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="#000" flood-opacity=".6"/></filter>';
+/* contorno do corpo com medidas de violão clássico: bojo superior 285, cintura 240, bojo inferior 370, comprimento 485 */
+const T=[[J,58],[J-12,122,450,143,392,143],[338,143,305,119,268,119],[222,119,192,186,118,186],[48,186,0,124,0,0]];
+let bp='M'+P(T[0][0],-T[0][1]);for(let i=1;i<T.length;i++){const t=T[i];bp+=' C'+P(t[0],-t[1])+' '+P(t[2],-t[3])+' '+P(t[4],-t[5])}
+for(let i=T.length-1;i>=1;i--){const t=T[i],pv=T[i-1],px=i>1?pv[4]:pv[0],py=i>1?pv[5]:pv[1];bp+=' C'+P(t[2],t[3])+' '+P(t[0],t[1])+' '+P(px,py)}bp+='Z';
 o+='<clipPath id="cvbc"><path d="'+bp+'"/></clipPath></defs>';
-o+='<path d="'+bp+'" fill="url(#cvced)" filter="url(#cvsh)"/>';
-o+='<g clip-path="url(#cvbc)">';for(let i=0;i<34;i++){const y=cy-270+i*16+(i*7%5);o+='<line x1="-40" x2="620" y1="'+y+'" y2="'+(y+((i%3)-1)*2)+'" stroke="#5a2a0c" stroke-opacity="'+(.05+(i%4)*.025)+'" stroke-width="'+(1+(i%3))+'"/>'}
-o+='<rect x="-40" y="0" width="660" height="520" fill="url(#cvglow)"/></g>';
-o+='<path d="'+bp+'" fill="none" stroke="#3b1a07" stroke-width="7"/><path d="'+bp+'" fill="none" stroke="#e7b77e" stroke-opacity=".55" stroke-width="1.6" transform="translate(0 0)"/>';
-/* boca com roseta */
-o+='<circle cx="'+SH+'" cy="'+cy+'" r="100" fill="#5a2c10"/><circle cx="'+SH+'" cy="'+cy+'" r="96" fill="none" stroke="#2a1306" stroke-width="3"/>';
-o+='<circle cx="'+SH+'" cy="'+cy+'" r="88" fill="none" stroke="#c98a4a" stroke-width="10" stroke-dasharray="3 2.4"/><circle cx="'+SH+'" cy="'+cy+'" r="88" fill="none" stroke="#2f6b4f" stroke-width="3.5" stroke-dasharray="1.6 4.2" stroke-opacity=".9"/>';
-o+='<circle cx="'+SH+'" cy="'+cy+'" r="80" fill="none" stroke="#2a1306" stroke-width="3"/><circle cx="'+SH+'" cy="'+cy+'" r="76" fill="#0d0805"/><circle cx="'+(SH+8)+'" cy="'+(cy-4)+'" r="64" fill="#060403"/>';
+o+='<path d="'+bp+'" fill="url(#cvced)" filter="url(#cvsh)"/><g clip-path="url(#cvbc)">';
+for(let i=0;i<56;i++){const y=-196+i*7+(i*5%3);o+='<line x1="0" x2="'+J+'" y1="'+y+'" y2="'+(y+((i%3)-1)*1.5)+'" stroke="#5a2a0c" stroke-opacity="'+(.04+(i%4)*.022)+'" stroke-width="'+(.8+(i%3)*.7)+'"/>'}
+o+='<rect x="0" y="-200" width="'+J+'" height="400" fill="url(#cvglow)"/>';
+o+='<path d="'+bp+'" fill="none" stroke="#2a1306" stroke-width="18"/><path d="'+bp+'" fill="none" stroke="#e2b57c" stroke-width="15"/><path d="'+bp+'" fill="none" stroke="#3b1a07" stroke-width="10"/></g>';
+/* boca e roseta */
+o+='<circle cx="'+SHX+'" cy="0" r="63" fill="none" stroke="#2a1306" stroke-width="1.6"/><circle cx="'+SHX+'" cy="0" r="56" fill="none" stroke="#b9834a" stroke-width="9" stroke-dasharray="2.2 1.6"/><circle cx="'+SHX+'" cy="0" r="56" fill="none" stroke="#2f6b4f" stroke-width="3" stroke-dasharray="1.2 3"/><circle cx="'+SHX+'" cy="0" r="50" fill="none" stroke="#2a1306" stroke-width="1.6"/>';
+o+='<circle cx="'+SHX+'" cy="0" r="43" fill="#0b0705"/><circle cx="'+(SHX+5)+'" cy="-3" r="36" fill="#050302"/>';
 /* cavalete */
-o+='<rect x="34" y="'+(cy-122)+'" width="72" height="244" rx="7" fill="#24130a" stroke="#120904" stroke-width="2"/><rect x="'+(BR-3)+'" y="'+(cy-100)+'" width="6" height="200" rx="2" fill="#efe6d0"/>';
+o+='<rect x="138" y="-94" width="37" height="188" rx="5" fill="#24130a" stroke="#120904" stroke-width="1.5" filter="url(#cvsh)"/><rect x="'+(S-1.5)+'" y="-74" width="3.5" height="148" rx="1.5" fill="#efe6d0"/>';
 /* braço e escala */
-o+='<path d="M'+(NUT+2)+' '+(cy-edge(NUT)-3)+' L560 '+(cy-edge(560)-3)+' L560 '+(cy+edge(560)+3)+' L'+(NUT+2)+' '+(cy+edge(NUT)+3)+'Z" fill="#9a4f1f"/>';
-o+='<path d="M'+NUT+' '+(cy-edge(NUT))+' L'+fbEnd+' '+(cy-edge(fbEnd))+' L'+fbEnd+' '+(cy+edge(fbEnd))+' L'+NUT+' '+(cy+edge(NUT))+'Z" fill="url(#cvfb)" filter="url(#cvsh)"/>';
+o+='<path d="M'+P(NUT+2,-nw(NUT)-1.5)+' L'+P(J,-nw(J)-1.5)+' L'+P(J,nw(J)+1.5)+' L'+P(NUT+2,nw(NUT)+1.5)+'Z" fill="url(#cvmah)"/>';
+o+='<path d="M'+P(NUT,-nw(NUT))+' L'+P(FB,-nw(FB))+' L'+P(FB,nw(FB))+' L'+P(NUT,nw(NUT))+'Z" fill="url(#cvfb)" filter="url(#cvsh)"/>';
 const RN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-for(let n=1;n<=12;n++){const x=X(n);o+='<line x1="'+x+'" x2="'+x+'" y1="'+(cy-edge(x)+1)+'" y2="'+(cy+edge(x)-1)+'" stroke="#d6d6d6" stroke-width="3"/><line x1="'+(x+1.2)+'" x2="'+(x+1.2)+'" y1="'+(cy-edge(x)+1)+'" y2="'+(cy+edge(x)-1)+'" stroke="#fff" stroke-opacity=".6" stroke-width="1"/>';
-const xm=(X(n-1)+x)/2,used=c.fr.some(f=>f===n);o+='<text x="'+xm+'" y="'+(cy+edge(x)+32)+'" text-anchor="middle" font-size="17" font-weight="800" fill="'+(used?'#ff7b84':'#b9b9b9')+'" stroke="#000" stroke-opacity=".55" stroke-width="3" paint-order="stroke">'+RN[n]+'</text>'}
-/* mão (cabeça) à direita, com fendas, roletes e tarraxas */
-const hw=x=>edge(NUT)+2+(x-NUT)/(1520-NUT)*14;
-o+='<path d="M'+(NUT+6)+' '+(cy-hw(NUT))+' L1520 '+(cy-hw(1520))+' Q1548 '+(cy-hw(1520)-2)+' 1562 '+(cy-72)+' Q1588 '+(cy-36)+' 1588 '+cy+' Q1588 '+(cy+36)+' 1562 '+(cy+72)+' Q1548 '+(cy+hw(1520)+2)+' 1520 '+(cy+hw(1520))+' L'+(NUT+6)+' '+(cy+hw(NUT))+'Z" fill="#a4521f" stroke="#3b1a07" stroke-width="3" filter="url(#cvsh)"/>';
-o+='<circle cx="1556" cy="'+cy+'" r="9" fill="none" stroke="#e7c48d" stroke-width="2"/><circle cx="1556" cy="'+cy+'" r="3" fill="#e7c48d"/>';
-const RX=[1485,1435,1385];
-[-1,1].forEach(sg=>{const y0=cy+sg*27,y1=cy+sg*57;o+='<rect x="1360" y="'+Math.min(y0,y1)+'" width="152" height="30" rx="15" fill="#120a05"/>';
-o+='<rect x="1360" y="'+(sg<0?cy-hw(1435)-1:cy+hw(1435)-6)+'" width="150" height="7" rx="2" fill="url(#cvgold)"/>';
-RX.forEach(x=>{o+='<rect x="'+(x-5)+'" y="'+Math.min(y0,y1)+'" width="10" height="30" fill="#f0e7d1"/>';const e=cy+sg*hw(x),by=cy+sg*(hw(x)+26);o+='<line x1="'+x+'" x2="'+x+'" y1="'+e+'" y2="'+by+'" stroke="url(#cvgold)" stroke-width="5"/><ellipse cx="'+x+'" cy="'+(by+sg*13)+'" rx="12" ry="15" fill="#f3ead4" stroke="#b9a77d" stroke-width="1.5"/>'})});
-o+='<rect x="'+NUT+'" y="'+(cy-edge(NUT)-1)+'" width="9" height="'+(2*edge(NUT)+2)+'" rx="2" fill="#f1ead8"/>';
+for(let n=1;n<=19;n++){const x=X(n);if(x<FB+3)break;o+='<line x1="'+x+'" x2="'+x+'" y1="'+(-nw(x)+.6)+'" y2="'+(nw(x)-.6)+'" stroke="#d4d4d4" stroke-width="2"/>';
+if(n<=12){const xm=(X(n-1)+x)/2,used=c.fr.some(f=>f===n);o+='<text x="'+xm+'" y="'+(nw(x)+17)+'" text-anchor="middle" font-size="11" font-weight="800" fill="'+(used?'#ff7b84':'#b9b9b9')+'" stroke="#000" stroke-opacity=".55" stroke-width="2.4" paint-order="stroke">'+RN[n]+'</text>'}}
+/* mão (cabeça) à direita com fendas, roletes e tarraxas */
+const H1=950;o+='<path d="M'+P(NUT+3,-hw(NUT))+' L'+P(H1,-hw(H1))+' Q'+P(972,-hw(H1)-1)+' '+P(984,-36)+' Q'+P(1001,-16)+' '+P(1001,0)+' Q'+P(1001,16)+' '+P(984,36)+' Q'+P(972,hw(H1)+1)+' '+P(H1,hw(H1))+' L'+P(NUT+3,hw(NUT))+'Z" fill="url(#cvmah)" stroke="#2a1306" stroke-width="1.6" filter="url(#cvsh)"/>';
+const RX=[925,890,855],RK=[0,1,2,2,1,0];
+[-1,1].forEach(sg=>{o+='<rect x="840" y="'+(sg<0?-34:16)+'" width="104" height="18" rx="9" fill="#110904"/><rect x="843" y="'+(sg<0?-hw(890)+.5:hw(890)-4.5)+'" width="98" height="4" rx="1" fill="url(#cvgold)"/>';
+RX.forEach(x=>{o+='<rect x="'+(x-3)+'" y="'+(sg<0?-34:16)+'" width="6" height="18" fill="#f0e7d1"/>';const e=sg*hw(x),b=sg*(hw(x)+15);o+='<line x1="'+x+'" x2="'+x+'" y1="'+e+'" y2="'+b+'" stroke="url(#cvgold)" stroke-width="3.5"/><ellipse cx="'+x+'" cy="'+(b+sg*8)+'" rx="7.5" ry="9.5" fill="#f3ead4" stroke="#b9a77d" stroke-width="1"/>'})});
+o+='<rect x="'+NUT+'" y="'+(-nw(NUT)-.5)+'" width="5" height="'+(2*nw(NUT)+1)+'" rx="1.2" fill="#f1ead8"/>';
 /* cordas: 3 bordões revestidos + 3 primas de nylon; 6ª em cima */
-const SW=[3.4,2.9,2.4,2.3,1.9,1.6],RK=[0,1,2,2,1,0];
-const sy=(k,x)=>{const rx=RX[RK[k]],ry=k<3?cy-42:cy+42,y0=Y(k,NUT+9);return y0+(ry-y0)*((x-NUT-9)/(rx-NUT-9))};
-for(let k=0;k<6;k++){const rx=RX[RK[k]];o+='<path d="M60 '+(cy+(k-2.5)*20)+' L'+BR+' '+Y(k,BR)+' L'+(NUT+9)+' '+Y(k,NUT+9)+' L'+rx+' '+sy(k,rx)+'" fill="none" stroke="'+(k<3?'url(#cvwound)':'#f3ecd9')+'" stroke-width="'+SW[k]+'" stroke-linejoin="round" stroke-opacity="'+(k<3?1:.93)+'"/>'}
+const SW=[2.2,1.9,1.6,1.5,1.25,1.05],ry=k=>k<3?-25:25;
+for(let k=0;k<6;k++){const rx=RX[RK[k]];o+='<path d="M146 '+((k-2.5)*17).toFixed(1)+' L'+P(S,Y(k,S))+' L'+P(NUT+5,Y(k,NUT+5))+' L'+P(rx,ry(k))+'" fill="none" stroke="'+(k<3?'url(#cvwound)':'#f3ecd9')+'" stroke-width="'+SW[k]+'" stroke-linejoin="round" stroke-opacity="'+(k<3?1:.93)+'"/>'}
 /* pestana e dedos */
 const fx=f=>{const a=X(f-1),b=X(f);return b+(a-b)*.4};
-if(c.barre){const x=fx(c.barre.f);o+='<rect x="'+(x-15)+'" y="'+(Y(c.barre.a,x)-17)+'" width="30" height="'+(Y(c.barre.b,x)-Y(c.barre.a,x)+34)+'" rx="15" fill="rgba(239,230,218,.24)" stroke="rgba(239,230,218,.6)"/>'}
-c.fr.forEach((fr,k)=>{const mx=NUT+32,my=Y(k,NUT);
-if(fr===null){o+='<circle cx="'+mx+'" cy="'+my+'" r="11" fill="#120c08"/><text x="'+mx+'" y="'+(my+7)+'" text-anchor="middle" font-size="20" font-weight="800" fill="#ff8a8a">×</text>';return}
-if(fr===0){const ro=(c.root||[]).includes(k);o+='<circle cx="'+mx+'" cy="'+my+'" r="11" fill="#120c08"/><circle cx="'+mx+'" cy="'+my+'" r="7.5" fill="none" stroke="'+(ro?'#ff6f79':'#f2f2f2')+'" stroke-width="2.6"/>'+(ro?'<circle cx="'+mx+'" cy="'+my+'" r="3" fill="#ff6f79"/>':'');return}
+if(c.barre){const x=fx(c.barre.f);o+='<rect x="'+(x-8.5)+'" y="'+(Y(c.barre.a,x)-9.5)+'" width="17" height="'+(Y(c.barre.b,x)-Y(c.barre.a,x)+19)+'" rx="8.5" fill="rgba(239,230,218,.24)" stroke="rgba(239,230,218,.6)" stroke-width=".8"/>'}
+c.fr.forEach((fr,k)=>{const mx=NUT+15,my=Y(k,NUT);
+if(fr===null){o+='<circle cx="'+mx+'" cy="'+my+'" r="6.4" fill="#120c08"/><text x="'+mx+'" y="'+(my+4)+'" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ff8a8a">×</text>';return}
+if(fr===0){const ro=(c.root||[]).includes(k);o+='<circle cx="'+mx+'" cy="'+my+'" r="6.4" fill="#120c08"/><circle cx="'+mx+'" cy="'+my+'" r="4.3" fill="none" stroke="'+(ro?'#ff6f79':'#f2f2f2')+'" stroke-width="1.6"/>'+(ro?'<circle cx="'+mx+'" cy="'+my+'" r="1.8" fill="#ff6f79"/>':'');return}
 const fg=c.fg[k];if(fg===''||fg==null)return;const x=fx(fr),y=Y(k,x),rt=(c.root||[]).includes(k),sv=(c.sev||[]).includes(k);
-o+='<circle cx="'+x+'" cy="'+y+'" r="17" fill="'+(rt?'#b3343e':sv?'#dcc49c':'#f2f2f2')+'" stroke="rgba(0,0,0,.45)" stroke-width="1.5" filter="url(#cvsh)"/><text x="'+x+'" y="'+(y+6.5)+'" text-anchor="middle" font-size="18" font-weight="800" fill="'+(rt?'#fff':'#141414')+'">'+fg+'</text>'});
+o+='<circle cx="'+x+'" cy="'+y+'" r="8.6" fill="'+(rt?'#b3343e':sv?'#dcc49c':'#f2f2f2')+'" stroke="rgba(0,0,0,.45)" stroke-width="1" filter="url(#cvsh)"/><text x="'+x+'" y="'+(y+3.8)+'" text-anchor="middle" font-size="10.5" font-weight="800" fill="'+(rt?'#fff':'#141414')+'">'+fg+'</text>'});
 return o}
 let cvList=[],cvI=0;
 function cvStrum(){const c=cvList[cvI].c;audio();ac.resume();let t=ac.currentTime+.02,k=0;c.fr.forEach((fr,i)=>{if(fr===null)return;pluck(OPEN[i]+fr,t+k*.035,.14,1.8);k++})}
 function cvArp(){const c=cvList[cvI].c;audio();ac.resume();let t=ac.currentTime+.02;const ord=c.bass!=null&&c.ima?[c.bass,...c.ima,...c.ima.slice(0,-1).reverse()]:c.fr.map((f,i)=>i).filter(i=>c.fr[i]!==null);ord.forEach((i,j)=>{if(c.fr[i]!==null)pluck(OPEN[i]+c.fr[i],t+j*.22,.16,1.4)})}
-function cvRender(){const it=cvList[cvI];$('#cvname').textContent=it.n;$('#cvfull').textContent=it.full||'';$('#cvsvg').setAttribute('viewBox','0 0 1600 520');$('#cvsvg').innerHTML=hnk(it.c);$('#cvpos').textContent=(cvI+1)+' de '+cvList.length;const nk=document.querySelector('.cvneck');requestAnimationFrame(()=>{nk.scrollLeft=nk.scrollWidth})}
-function cvOpen(list,i){cvList=list;cvI=i;$('#cview').hidden=false;document.body.style.overflow='hidden';cvRender();cvStrum()}
-function cvClose(){$('#cview').hidden=true;document.body.style.overflow=''}
-function cvGo(d){cvI=(cvI+d+cvList.length)%cvList.length;cvRender();cvStrum()}
+function cvRender(){const it=cvList[cvI];$('#cvname').textContent=it.n;$('#cvfull').textContent=it.full||'';$('#cvsvg').setAttribute('viewBox','-6 -200 1012 400');$('#cvsvg').innerHTML=hnk(it.c);$('#cvpos').textContent=(cvI+1)+' de '+cvList.length;const nk=document.querySelector('.cvneck');requestAnimationFrame(()=>{nk.scrollLeft=nk.scrollWidth})}
+function cvOpen(list,i){cvList=list;cvI=i;$('#cvprac').hidden=true;$('#cvpr').setAttribute('aria-expanded','false');$('#cview').hidden=false;document.body.style.overflow='hidden';cvRender();cvStrum()}
+function cvClose(){cvpStop();$('#cview').hidden=true;document.body.style.overflow=''}
+function cvGo(d){const was=cvp.on;cvpStop();cvI=(cvI+d+cvList.length)%cvList.length;cvRender();cvChart();if(was)$('#cvpplay').click();else cvStrum()}
 $('#cvclose').onclick=cvClose;$('#cvprev').onclick=()=>cvGo(-1);$('#cvnext').onclick=()=>cvGo(1);$('#cvplay').onclick=cvStrum;$('#cvarp').onclick=cvArp;
 document.addEventListener('keydown',e=>{if($('#cview').hidden)return;if(e.key==='Escape')cvClose();if(e.key==='ArrowLeft')cvGo(-1);if(e.key==='ArrowRight')cvGo(1)});
+
+/* ---------- praticar o acorde ampliado ---------- */
+const SIMW='<svg viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#fff"/><circle cx="31" cy="30" r="4.2" fill="#fff"/><path d="M6 37L30 3h6L12 37z" fill="#fff"/></svg>';
+let cvp={on:false,bpm:store.get('cvbpm',60),click:store.get('cvclick',true),str:store.get('cvstr',false),beat:0,t:0,tm:0,raf:0,q:[]};
+function cvChart(){const it=cvList[cvI];if(!it)return;let o='<div class="cvph"><span>Exercício · '+esc(it.full||'')+'</span><b>4 compassos</b></div><div class="cvrow"><div class="cvts">4<i></i>4</div>';
+for(let b=0;b<4;b++)o+='<div class="cvbar" data-pb="'+b+'">'+(b===0?chordHTML(it.n):SIMW)+'</div>';
+o+='<div class="cvend"><svg viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M4 2l12 10v76L4 98" fill="none" stroke="#e0533f" stroke-width="3.5"/><circle cx="9" cy="42" r="3.2" fill="#e0533f"/><circle cx="9" cy="56" r="3.2" fill="#e0533f"/></svg></div></div>';$('#cvchart').innerHTML=o}
+function cvpBpm(v){cvp.bpm=v;store.set('cvbpm',v);$('#cvobpm').textContent=v;$('#cvrbpm').value=v;document.querySelectorAll('#cvspeeds button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===v))}
+function cvpChord(t,acc){const c=cvList[cvI].c;let k=0;c.fr.forEach((fr,i)=>{if(fr===null)return;pluck(OPEN[i]+fr,t+k*(acc?.03:.018),acc?.14:.09,acc?1.6:.9);k++})}
+function cvpSched(){while(cvp.t<ac.currentTime+.12){const b=cvp.beat%4;if(cvp.click)click(cvp.t,b===0);if(b===0||cvp.str)cvpChord(cvp.t,b===0);cvp.q.push([cvp.t,cvp.beat]);cvp.t+=60/cvp.bpm;cvp.beat++}}
+function cvpDraw(){const now=ac.currentTime;let last=null;while(cvp.q.length&&cvp.q[0][0]<=now)last=cvp.q.shift();if(last){const bt=last[1],bar=Math.floor(bt/4)%4,b=bt%4;document.querySelectorAll('#cvchart .cvbar').forEach(x=>x.classList.toggle('on',+x.dataset.pb===bar));[...$('#cvbeats').children].forEach((d,i)=>d.classList.toggle('on',i<=b))}cvp.raf=requestAnimationFrame(cvpDraw)}
+function cvpStop(){if(!cvp.on)return;cvp.on=false;clearInterval(cvp.tm);cancelAnimationFrame(cvp.raf);$('#cvpicon').setAttribute('d','M6 3.5l11 6.5-11 6.5z');document.querySelectorAll('#cvchart .cvbar').forEach(x=>x.classList.remove('on'));[...$('#cvbeats').children].forEach(d=>d.classList.remove('on'))}
+$('#cvpplay').onclick=()=>{if(cvp.on)return cvpStop();audio();ac.resume();cvp.on=true;cvp.beat=0;cvp.q=[];cvp.t=ac.currentTime+.1;cvp.tm=setInterval(cvpSched,25);cvpSched();cvpDraw();$('#cvpicon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z')};
+$('#cvpr').onclick=()=>{const o=$('#cvprac').hidden;$('#cvprac').hidden=!o;$('#cvpr').setAttribute('aria-expanded',o);if(o){cvChart();cvpBpm(cvp.bpm);$('#cvprac').scrollIntoView({behavior:'smooth',block:'start'})}else cvpStop()};
+$('#cvspeeds').onclick=e=>{const b=e.target.closest('[data-b]');if(b)cvpBpm(+b.dataset.b)};$('#cvrbpm').oninput=e=>cvpBpm(+e.target.value);
+$('#cvclick').setAttribute('aria-pressed',cvp.click);$('#cvclick').onclick=()=>{cvp.click=!cvp.click;store.set('cvclick',cvp.click);$('#cvclick').setAttribute('aria-pressed',cvp.click)};
+$('#cvstr').setAttribute('aria-pressed',cvp.str);$('#cvstr').onclick=()=>{cvp.str=!cvp.str;store.set('cvstr',cvp.str);$('#cvstr').setAttribute('aria-pressed',cvp.str)};
 $('#v-acordes').addEventListener('click',e=>{const b=e.target.closest('.shape[data-g]');if(!b)return;const g=b.dataset.g,L=(g==='1'?CL1:g==='2'?CL2:g==='3'?CL3:c7list());cvOpen(L.map(c=>({c,n:c.n,full:c.full})),+b.dataset.i)});
 let bfret=store.get('bfret',1),bform=store.get('bform','todas');
 $('#sfret').innerHTML=Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'"'+(i+1===bfret?' selected':'')+'>'+(i+1)+'ª casa</option>').join('');
