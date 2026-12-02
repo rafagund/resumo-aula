@@ -337,7 +337,7 @@ main.content{padding-bottom:110px!important}
 html[data-ui=light]{filter:invert(1) hue-rotate(180deg);background:#050505}
 html[data-ui=light] img,html[data-ui=light] video,html[data-ui=light] iframe,html[data-ui=light] .hm-photo,html[data-ui=light] .cvneck svg,html[data-ui=light] .wheel,html[data-ui=light] .brand svg{filter:invert(1) hue-rotate(180deg)}
 @media (max-width:900px){.side{position:relative}.gearbtn{position:absolute;top:12px;right:max(14px,env(safe-area-inset-right,0px));margin:0;padding:8px;border-radius:50%}.gearbtn .tl{display:none}}
-</style>
+#dchart,#mchart{background:none;box-shadow:none;padding:0;border-radius:0;color:#fff;display:grid;gap:clamp(10px,1.4vw,18px)}#dchart .cvph,#mchart .cvph{margin-bottom:2px}#dchart .cvts0,#mchart .cvts0{color:transparent}#dchart .cvts0 i,#mchart .cvts0 i{background:transparent}#dchart .cvbar.cvle,#mchart .cvbar.cvle{border-right:0}#mchart{margin-bottom:14px}#dchart .cvbar.two,#mchart .cvbar.two{font-size:clamp(30px,4vw,54px)}</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
@@ -440,7 +440,7 @@ html[data-ui=light] img,html[data-ui=light] video,html[data-ui=light] iframe,htm
 <h3>Estudo de mudanças</h3>
 <div class="chips" id="dpre"></div>
 <div class="drill">
-<div class="now"><div class="big" id="dbig"></div><div class="chartcol"><div class="chart" id="dchart"></div><p class="next" id="dnext"></p></div></div>
+<div class="now"><div class="big" id="dbig"></div><div class="chartcol"><div class="chart pchart" id="dchart"></div><p class="next" id="dnext"></p></div></div>
 <div class="beats" id="dbeats"></div>
 <div class="controls" style="justify-content:center">
 <button class="play" id="dplay" hidden><svg viewBox="0 0 20 20"><path id="dicon" d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span id="dtxt">Começar</span></button>
@@ -491,7 +491,7 @@ html[data-ui=light] img,html[data-ui=light] video,html[data-ui=light] iframe,htm
 <div class="study-in">
 <div class="sthead"><div><h2>Estudo de mudanças</h2><p class="muted" id="msub"></p></div><button class="stclose" id="mclose" aria-label="Fechar">×</button></div>
 <div class="chips stchips" id="mpre"></div>
-<div class="mgrid"><div class="big" id="mbig"></div><div class="chart" id="mchart"></div></div>
+<div class="mgrid"><div class="big" id="mbig"></div><div class="chart pchart" id="mchart"></div></div>
 <div class="beats" id="mbeats"></div>
 <div class="stctrl">
 <div id="mtb"></div><div class="speeds" id="mspeeds" hidden><button data-b="60"><b>Lento</b><small>60</small></button><button data-b="80"><b>Estudo</b><small>80</small></button><button data-b="110"><b>Performance</b><small>110</small></button></div>
@@ -831,7 +831,7 @@ const CL2=[
 {n:'A7',full:'Lá Maior com 7ª',fr:[null,0,2,0,2,0],fg:['','',2,'',3,''],bass:1,ima:[3,4,5],root:[1]},
 {n:'D7',full:'Ré Maior com 7ª',fr:[null,null,0,2,1,2],fg:['','','',2,1,3],bass:2,ima:[3,4,5],root:[2]},
 {n:'C9',full:'Dó com 9ª',fr:[null,3,2,0,3,3],fg:['',2,1,'',3,4],bass:1,ima:[3,4,5],root:[1]},
-{n:'D9',full:'Ré com 9ª',fr:[null,null,0,2,3,0],fg:['','','',1,3,''],bass:2,ima:[3,4,5],root:[2]},
+{n:'F',full:'Fá Maior',fr:[null,null,3,2,1,0],fg:['','',3,2,1,''],bass:2,ima:[3,4,5],root:[2]},
 {n:'Bm',full:'Si menor',fr:[0,2,0,2,0,2],fg:['',1,'',2,'',3],bass:1,ima:[3,4,5],root:[1]}];
 const CL3=[
 {n:'Dm',full:'Ré menor',fr:[null,null,0,2,3,1],fg:['','','',2,3,1],bass:2,ima:[3,4,5],root:[2]},
@@ -961,14 +961,14 @@ function chordHTML(c){const m=String(c).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!
 const SIM='<svg class="sim" viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#111"/><circle cx="31" cy="30" r="4.2" fill="#111"/><path d="M6 37L30 3h6L12 37z" fill="#111"/></svg>';
 function drillBars(){const p=PRE[dpre]||PRE[0],per=+$('#dper').value,total=PCc().length*per,nb=Math.ceil(total/4),bars=[];
 for(let k=0;k<nb;k++){const ch=[];for(let t=4*k;t<4*k+4&&t<total;t++)if(t%per===0){const [id,n]=PCc()[t/per];ch.push(cname(SH.find(s=>s.id===id),n))}bars.push(ch)}return bars}
-function renderChart(){const bars=drillBars(),rows=[];for(let i=0;i<bars.length;i+=4)rows.push(bars.slice(i,i+4));
-let o='<div class="ch-top"><div class="ch-col">Fundamentos do Violão</div><div class="ch-sty">('+(STYLE[dpre]||'Rock')+')</div><div class="ch-tit">Exercício de Mudança - '+(dpre+1)+'</div><div class="ch-aut">Rafael Fagundes</div></div><div class="rows">';
-rows.forEach((r,ri)=>{o+='<div class="row">'+(ri===0?'<div class="ts">4<i></i>4</div>':'<div></div>');
-for(let j=0;j<4;j++){const bi=ri*4+j,ch=r[j];if(!ch){o+='<div class="bar" style="border-left-color:transparent"></div>';continue}
-o+='<div class="bar'+(ch.length>1?' two':'')+'" data-bar="'+bi+'">'+(ch.length?ch.map(chordHTML).join('<span style="width:.3em"></span>'):SIM)+'</div>'}
-o+=ri===rows.length-1?'<div class="rep end"><svg viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M4 2l12 10v76L4 98" fill="none" stroke="#e0533f" stroke-width="3.5"/><circle cx="9" cy="42" r="3.2" fill="#e0533f"/><circle cx="9" cy="56" r="3.2" fill="#e0533f"/></svg></div>':'<div class="end"></div>';o+='</div>'});
-$('#dchart').innerHTML=$('#mchart').innerHTML=o+'</div>'}
-function markBar(i){document.querySelectorAll('#dchart .bar[data-bar],#mchart .bar[data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===i))}
+function renderChart(){const bars=drillBars(),rows=[];for(let i=0;i<bars.length;i+=4)rows.push(bars.slice(i,i+4));const SW='<svg viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#fff"/><circle cx="31" cy="30" r="4.2" fill="#fff"/><path d="M6 37L30 3h6L12 37z" fill="#fff"/></svg>';
+let o='<div class="cvph"><span>Exercício de Mudança '+(dpre+1)+' · '+esc(STYLE[dpre]||'Rock')+'</span><b>'+bars.length+' compassos</b></div>';
+rows.forEach((r,ri)=>{const last=ri===rows.length-1;o+='<div class="cvrow">'+(ri===0?'<div class="cvts">4<i></i>4</div>':'<div class="cvts cvts0"></div>');
+for(let j=0;j<4;j++){const bi=ri*4+j,ch=r[j],le=j===3&&last;if(!ch){o+='<div class="cvbar'+(le?' cvle':'')+'"></div>';continue}
+o+='<div class="cvbar'+(ch.length>1?' two':'')+(le?' cvle':'')+'" data-bar="'+bi+'">'+(ch.length?ch.map(chordHTML).join('<span style="width:.3em"></span>'):SW)+'</div>'}
+o+=last?'<div class="cvend"><svg viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M4 2l12 10v76L4 98" fill="none" stroke="#e0533f" stroke-width="3.5"/><circle cx="9" cy="42" r="3.2" fill="#e0533f"/><circle cx="9" cy="56" r="3.2" fill="#e0533f"/></svg></div>':'<div></div>';o+='</div>'});
+$('#dchart').innerHTML=$('#mchart').innerHTML=o}
+function markBar(i){document.querySelectorAll('#dchart [data-bar],#mchart [data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===i))}
 function renderDrill(ci){const p=PRE[dpre]||PRE[0],per=+$('#dper').value;ci=ci||0;dLastCi=ci;const [id,n]=PCc()[ci%p.c.length],sh=SH.find(s=>s.id===id),[nid,nn]=PCc()[(ci+1)%p.c.length],nsh=SH.find(s=>s.id===nid);
 const chips=PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dpre)+'">'+x.l+'</button>').join('');$('#dpre').innerHTML=chips;$('#mpre').innerHTML=chips;$('#msub').textContent=(dOff?[...new Set(drillBars().flat())].join(' · '):p.l)+' · '+per+' tempos por acorde';
 $('#dbig').innerHTML=$('#mbig').innerHTML=diagram(sh,n);if(!dplaying||!$('#dchart').firstChild)renderChart();$('#dnext').innerHTML='Agora: <b>'+cname(sh,n)+'</b> · Próximo: <b>'+cname(nsh,nn)+'</b> · forma de '+nsh.f+', '+nn+'ª casa';
