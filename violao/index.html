@@ -788,7 +788,7 @@ if(fg===''||fg==null)return;
 s+='<circle cx="'+x+'" cy="'+y+'" r="9.6" fill="'+(rt?'#b3343e':sv?'#dcc49c':'#f2f2f2')+'"/>';
 s+='<text x="'+x+'" y="'+(y+4.8)+'" text-anchor="middle" font-size="13.5" font-weight="800" fill="'+(rt?'#fff':'#141414')+'">'+fg+'</text>'});
 const ym=y1+12;
-c.fr.forEach((fr,k)=>{const x=X(k);if(fr===null)s+='<text x="'+x+'" y="'+(ym+5.5)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#e08a90">×</text>';else if(k===c.bass)s+='<circle cx="'+x+'" cy="'+ym+'" r="6.5" fill="none" stroke="#eeeeee" stroke-width="2"/>';else if((c.ima||[]).includes(k))s+='<circle cx="'+x+'" cy="'+ym+'" r="6.5" fill="#eeeeee"/>';
+c.fr.forEach((fr,k)=>{const x=X(k);if(fr===null)s+='<text x="'+x+'" y="'+(ym+5.5)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#e08a90">×</text>';else{const ro=fr===0&&(c.root||[]).includes(k);if(k===c.bass)s+=ro?'<circle cx="'+x+'" cy="'+ym+'" r="6.5" fill="none" stroke="#e0646c" stroke-width="2.6"/><circle cx="'+x+'" cy="'+ym+'" r="2.6" fill="#e0646c"/>':'<circle cx="'+x+'" cy="'+ym+'" r="6.5" fill="none" stroke="#eeeeee" stroke-width="2"/>';else if((c.ima||[]).includes(k))s+='<circle cx="'+x+'" cy="'+ym+'" r="6.5" fill="'+(ro?'#b3343e':'#eeeeee')+'"/>';}
 s+='<text x="'+x+'" y="'+(ym+22)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#8a8a8a">'+(6-k)+'</text>'});
 const L=['I','M','A'];if(c.bass!=null)s+='<text x="'+X(c.bass)+'" y="'+(ym+44)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#eeeeee">P</text>';
 (c.ima||[]).forEach((k,i)=>s+='<text x="'+X(k)+'" y="'+(ym+44)+'" text-anchor="middle" font-size="17" font-weight="700" fill="#eeeeee">'+L[i]+'</text>');
@@ -876,7 +876,7 @@ const fx=f=>{const a=X(f-1),b=X(f);return b+(a-b)*.4};
 if(c.barre){const x=fx(c.barre.f);o+='<rect x="'+(x-15)+'" y="'+(Y(c.barre.a,x)-17)+'" width="30" height="'+(Y(c.barre.b,x)-Y(c.barre.a,x)+34)+'" rx="15" fill="rgba(239,230,218,.24)" stroke="rgba(239,230,218,.6)"/>'}
 c.fr.forEach((fr,k)=>{const mx=NUT+32,my=Y(k,NUT);
 if(fr===null){o+='<circle cx="'+mx+'" cy="'+my+'" r="11" fill="#120c08"/><text x="'+mx+'" y="'+(my+7)+'" text-anchor="middle" font-size="20" font-weight="800" fill="#ff8a8a">×</text>';return}
-if(fr===0){o+='<circle cx="'+mx+'" cy="'+my+'" r="11" fill="#120c08"/><circle cx="'+mx+'" cy="'+my+'" r="7.5" fill="none" stroke="#f2f2f2" stroke-width="2.6"/>';return}
+if(fr===0){const ro=(c.root||[]).includes(k);o+='<circle cx="'+mx+'" cy="'+my+'" r="11" fill="#120c08"/><circle cx="'+mx+'" cy="'+my+'" r="7.5" fill="none" stroke="'+(ro?'#ff6f79':'#f2f2f2')+'" stroke-width="2.6"/>'+(ro?'<circle cx="'+mx+'" cy="'+my+'" r="3" fill="#ff6f79"/>':'');return}
 const fg=c.fg[k];if(fg===''||fg==null)return;const x=fx(fr),y=Y(k,x),rt=(c.root||[]).includes(k),sv=(c.sev||[]).includes(k);
 o+='<circle cx="'+x+'" cy="'+y+'" r="17" fill="'+(rt?'#b3343e':sv?'#dcc49c':'#f2f2f2')+'" stroke="rgba(0,0,0,.45)" stroke-width="1.5" filter="url(#cvsh)"/><text x="'+x+'" y="'+(y+6.5)+'" text-anchor="middle" font-size="18" font-weight="800" fill="'+(rt?'#fff':'#141414')+'">'+fg+'</text>'});
 return o}
