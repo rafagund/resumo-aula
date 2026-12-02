@@ -337,7 +337,7 @@ main.content{padding-bottom:110px!important}
 html[data-ui=light]{filter:invert(1) hue-rotate(180deg);background:#050505}
 html[data-ui=light] img,html[data-ui=light] video,html[data-ui=light] iframe,html[data-ui=light] .hm-photo,html[data-ui=light] .cvneck svg,html[data-ui=light] .wheel,html[data-ui=light] .brand svg{filter:invert(1) hue-rotate(180deg)}
 @media (max-width:900px){.side{position:relative}.gearbtn{position:absolute;top:12px;right:max(14px,env(safe-area-inset-right,0px));margin:0;padding:8px;border-radius:50%}.gearbtn .tl{display:none}}
-#dchart,#mchart{background:none;box-shadow:none;padding:0;border-radius:0;color:#fff;display:grid;gap:clamp(10px,1.4vw,18px)}#dchart .cvph,#mchart .cvph{margin-bottom:2px}#dchart .cvts0,#mchart .cvts0{color:transparent}#dchart .cvts0 i,#mchart .cvts0 i{background:transparent}#dchart .cvbar.cvle,#mchart .cvbar.cvle{border-right:0}#mchart{margin-bottom:14px}#dchart .cvbar.two,#mchart .cvbar.two{font-size:clamp(30px,4vw,54px)}</style>
+#dchart,#mchart{background:none;box-shadow:none;padding:0;border-radius:0;color:#fff;display:grid;gap:clamp(10px,1.4vw,18px)}#dchart .cvph,#mchart .cvph{margin-bottom:2px}#dchart .cvts0,#mchart .cvts0{color:transparent}#dchart .cvts0 i,#mchart .cvts0 i{background:transparent}#dchart .cvbar.cvle,#mchart .cvbar.cvle{border-right:0}#mchart{margin-bottom:14px}#dchart .cvbar.two,#mchart .cvbar.two{font-size:clamp(30px,4vw,54px)}.c7h{grid-column:1/-1;font:700 15px "Source Sans 3",sans-serif;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:14px 2px 2px}.c7h:first-child{margin-top:0}@media (min-width:1001px){#c7list{grid-template-columns:repeat(5,minmax(0,1fr))}}</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
@@ -839,14 +839,26 @@ const CL3=[
 {n:'E7',full:'Mi Maior com 7ª',fr:[0,2,0,1,0,0],fg:['',2,'',1,'',''],bass:0,ima:[2,3,4],root:[0]},
 {n:'B7',full:'Si Maior com 7ª',fr:[null,2,1,2,0,2],fg:['',2,1,3,'',4],bass:1,ima:[3,4,5],root:[1]}];
 const C7S=[
-{q:'7M',full:'Sétima maior · baixo na 6ª corda',s6:true,rel:[0,null,1,1,0,null],fg:[1,'',3,4,2,''],root:[0],sev:[2],bass:0,ima:[2,3,4]},
-{q:'7',full:'Sétima menor · baixo na 6ª corda',s6:true,rel:[0,null,0,1,0,null],fg:[1,'',2,4,3,''],root:[0],sev:[2],bass:0,ima:[2,3,4]},
-{q:'7M',full:'Sétima maior · baixo na 5ª corda',s6:false,rel:[null,0,2,1,2,null],fg:['',1,3,2,4,''],root:[1],sev:[3],bass:1,ima:[2,3,4]}];
+{q:'7M',full:'Sétima maior',rs:6,rel:[0,null,1,1,0,null],fg:[1,'',3,4,2,''],root:[0],sev:[2],bass:0,ima:[2,3,4]},
+{q:'m7',full:'Menor com sétima',rs:6,rel:[0,null,0,0,0,null],fg:[1,'',3,3,3,''],root:[0],sev:[2],bass:0,ima:[2,3,4]},
+{q:'7',full:'Sétima (dominante)',rs:6,rel:[0,null,0,1,0,null],fg:[1,'',2,4,3,''],root:[0],sev:[2],bass:0,ima:[2,3,4]},
+{q:'m7(b5)',full:'Meio-diminuto',rs:6,rel:[0,null,0,0,-1,null],fg:[2,'',3,4,1,''],root:[0],sev:[2],bass:0,ima:[2,3,4]},
+{q:'°',full:'Diminuto',rs:6,rel:[0,null,-1,0,-1,null],fg:[2,'',1,3,1,''],root:[0],sev:[2],bass:0,ima:[2,3,4]},
+{q:'7M',full:'Sétima maior',rs:5,rel:[null,0,2,1,2,null],fg:['',1,3,2,4,''],root:[1],sev:[3],bass:1,ima:[2,3,4]},
+{q:'m7',full:'Menor com sétima',rs:5,rel:[null,0,2,0,1,null],fg:['',1,3,1,2,''],root:[1],sev:[3],bass:1,ima:[2,3,4]},
+{q:'7',full:'Sétima (dominante)',rs:5,rel:[null,0,2,0,2,null],fg:['',1,3,1,4,''],root:[1],sev:[3],bass:1,ima:[2,3,4]},
+{q:'m7(b5)',full:'Meio-diminuto',rs:5,rel:[null,0,1,0,1,null],fg:['',1,3,2,4,''],root:[1],sev:[3],bass:1,ima:[2,3,4]},
+{q:'°',full:'Diminuto',rs:5,rel:[null,0,1,-1,1,null],fg:['',2,3,1,4,''],root:[1],sev:[3],bass:1,ima:[2,3,4]},
+{q:'7M',full:'Sétima maior',rs:4,rel:[null,null,0,2,2,2],fg:['','',1,3,3,3],root:[2],sev:[4],bass:2,ima:[3,4,5]},
+{q:'m7',full:'Menor com sétima',rs:4,rel:[null,null,0,2,1,1],fg:['','',1,3,2,2],root:[2],sev:[4],bass:2,ima:[3,4,5]},
+{q:'7',full:'Sétima (dominante)',rs:4,rel:[null,null,0,2,1,2],fg:['','',1,3,2,4],root:[2],sev:[4],bass:2,ima:[3,4,5]},
+{q:'m7(b5)',full:'Meio-diminuto',rs:4,rel:[null,null,0,1,1,1],fg:['','',1,2,2,2],root:[2],sev:[4],bass:2,ima:[3,4,5]},
+{q:'°',full:'Diminuto',rs:4,rel:[null,null,0,1,0,1],fg:['','',1,3,2,4],root:[2],sev:[4],bass:2,ima:[3,4,5]}];
 let c7r=store.get('c7r',7);
 $('#c7root').innerHTML=PS.map((p,i)=>'<option value="'+i+'"'+(i===c7r?' selected':'')+'>'+p+' ('+nm(i,FLATK.has(i))+')</option>').join('');
 const card=(c,i,g)=>'<button class="shape" data-g="'+g+'" data-i="'+i+'"><b>'+c.n+'</b>'+chd(c,c.n)+'<small class="full">'+c.full+'</small></button>';
-function c7list(){return C7S.map(t=>{const base=t.s6?4:9,r=((c7r-base)%12+12)%12||12;return Object.assign({},t,{n:nm(c7r,FLATK.has(c7r))+t.q,fr:t.rel.map(x=>x===null?null:r+x),start:r})})}
-function renderChords(){$('#clist1').innerHTML=CL1.map((c,i)=>card(c,i,1)).join('');$('#clist2').innerHTML=CL2.map((c,i)=>card(c,i,2)).join('');$('#clist3').innerHTML=CL3.map((c,i)=>card(c,i,3)).join('');$('#c7list').innerHTML=c7list().map((c,i)=>card(c,i,7)).join('');
+function c7list(){return C7S.map(t=>{const base={6:4,5:9,4:2}[t.rs],r=((c7r-base)%12+12)%12||12;return Object.assign({},t,{n:nm(c7r,FLATK.has(c7r))+t.q,fr:t.rel.map(x=>x===null?null:r+x),start:Math.max(1,Math.min(...t.rel.filter(x=>x!==null).map(x=>r+x)))})})}
+function renderChords(){$('#clist1').innerHTML=CL1.map((c,i)=>card(c,i,1)).join('');$('#clist2').innerHTML=CL2.map((c,i)=>card(c,i,2)).join('');$('#clist3').innerHTML=CL3.map((c,i)=>card(c,i,3)).join('');$('#c7list').innerHTML=c7list().map((c,i)=>(i%5===0?'<div class="c7h">Tônica na '+c.rs+'ª corda</div>':'')+card(c,i,7)).join('');
 $('#chowto').innerHTML=chd(CL2[2],'Am')}
 $('#c7root').onchange=e=>{c7r=+e.target.value;store.set('c7r',c7r);renderChords()};
 
