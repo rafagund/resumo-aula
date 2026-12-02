@@ -814,7 +814,7 @@ const C7S=[
 {q:'7M',full:'Sétima maior · baixo na 5ª corda',s6:false,rel:[null,0,2,1,2,null],fg:['',1,3,2,4,''],root:[1],sev:[3],bass:1,ima:[2,3,4]}];
 let c7r=store.get('c7r',7);
 $('#c7root').innerHTML=PS.map((p,i)=>'<option value="'+i+'"'+(i===c7r?' selected':'')+'>'+p+' ('+nm(i,FLATK.has(i))+')</option>').join('');
-const card=(c,i,g)=>'<button class="shape" data-g="'+g+'" data-i="'+i+'">'+chd(c,c.n)+'<b>'+c.n+'</b><small class="full">'+c.full+'</small></button>';
+const card=(c,i,g)=>'<button class="shape" data-g="'+g+'" data-i="'+i+'"><b>'+c.n+'</b>'+chd(c,c.n)+'<small class="full">'+c.full+'</small></button>';
 function c7list(){return C7S.map(t=>{const base=t.s6?4:9,r=((c7r-base)%12+12)%12||12;return Object.assign({},t,{n:nm(c7r,FLATK.has(c7r))+t.q,fr:t.rel.map(x=>x===null?null:r+x),start:r})})}
 function renderChords(){$('#clist1').innerHTML=CL1.map((c,i)=>card(c,i,1)).join('');$('#clist2').innerHTML=CL2.map((c,i)=>card(c,i,2)).join('');$('#clist3').innerHTML=CL3.map((c,i)=>card(c,i,3)).join('');$('#c7list').innerHTML=c7list().map((c,i)=>card(c,i,7)).join('');
 $('#chowto').innerHTML=chd(CL2[2],'Am')}
@@ -823,7 +823,7 @@ $('#v-acordes').addEventListener('click',e=>{const b=e.target.closest('.shape[da
 let bfret=store.get('bfret',1),bform=store.get('bform','todas');
 $('#sfret').innerHTML=Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'"'+(i+1===bfret?' selected':'')+'>'+(i+1)+'ª casa</option>').join('');
 function renderShapes(){$('#sform').innerHTML=[['todas','Todas'],['Mi','Forma de Mi'],['Lá','Forma de Lá']].map(([v,l])=>'<button class="chip" data-v="'+v+'" aria-pressed="'+(bform===v)+'">'+l+'</button>').join('');
-$('#shapes').innerHTML=SH.filter(s=>bform==='todas'||s.f===bform).map(s=>'<button class="shape" data-id="'+s.id+'">'+diagram(s,bfret)+'<b>'+cname(s,bfret)+'</b><small>Forma de '+s.f+' · '+s.lab+'</small></button>').join('')}
+$('#shapes').innerHTML=SH.filter(s=>bform==='todas'||s.f===bform).map(s=>'<button class="shape" data-id="'+s.id+'"><b>'+cname(s,bfret)+'</b>'+diagram(s,bfret)+'<small>Forma de '+s.f+' · '+s.lab+'</small></button>').join('')}
 $('#sfret').onchange=e=>{bfret=+e.target.value;store.set('bfret',bfret);renderShapes()};
 $('#sform').onclick=e=>{const b=e.target.closest('[data-v]');if(b){bform=b.dataset.v;store.set('bform',bform);renderShapes()}};
 $('#shapes').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;audio();ac.resume();playChord(SH.find(s=>s.id===b.dataset.id),bfret)};
