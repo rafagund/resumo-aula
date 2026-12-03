@@ -762,6 +762,9 @@ html:not([data-dock=bottom]) .dockgrip{margin-bottom:16px}
 .tb-edit svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 .tb-edit[aria-pressed=true]{color:#f5c542}.tb-edit[aria-pressed=true] small{color:#f5c542}
 .tb-edit:hover{background:rgba(255,255,255,.06)}
+
+/* Editar só na prática (botão da página escondido, lógica mantida) */
+#editbtns{display:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1950,7 +1953,7 @@ const tm=bar.querySelector('.tb-time');const b=document.createElement('button');
 b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><small>Editar</small>';
 if(tm){tm.style.display='none';tm.after(b)}else bar.appendChild(b);
 const sync=()=>{b.hidden=!eb||eb.hidden;const on=be.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'Concluir':'Editar'};
-b.onclick=()=>{be.click();sync()};
+b.onclick=()=>{be.click();sync()};const rc=document.getElementById('rclose');if(rc)rc.addEventListener('click',()=>{if(be.getAttribute('aria-pressed')==='true')be.click()},true);
 new MutationObserver(sync).observe(be,{attributes:true,attributeFilter:['aria-pressed']});if(eb)new MutationObserver(sync).observe(eb,{attributes:true,attributeFilter:['hidden']});sync()})();
 
 }
