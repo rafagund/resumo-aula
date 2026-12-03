@@ -1756,7 +1756,7 @@ function info(){const it=cvList[cvI];if(!it)return;const c=cvC(),nm=trName(it.n,
  const ord=[0,...iv.filter(x=>x)].map(x=>(x+root)%12);
  let ty='Acorde';if(has(4)&&has(10))ty='Dominante com sétima';else if(has(4)&&has(11))ty='Maior com sétima';else if(has(3)&&has(6)&&has(10))ty='Meio-diminuto';else if(has(3)&&has(6)&&has(9))ty='Diminuto com sétima';else if(has(3)&&has(10))ty='Menor com sétima';else if(has(3)&&has(6))ty='Tríade diminuta';else if(has(4)&&has(8))ty='Tríade aumentada';else if(has(4))ty='Tríade maior';else if(has(3))ty='Tríade menor';else if(has(5))ty='Suspenso (sus4)';else if(has(2))ty='Suspenso (sus2)';else if(has(7))ty='Quinta (power chord)';
  const low=snd.findIndex(m=>m!==null),bass=low<0?'':N[snd[low]%12];
- const big=c.fr.some(f=>f!==null&&f>9),dig=c.fr.map(f=>f===null?'x':f).join(big?'-':'');
+ const big=c.fr.some(f=>f!==null&&f>9),dig=(c.fg&&c.fg.length===6)?c.fr.map((f,i)=>f===null?'x':f===0?'0':(c.fg[i]===''||c.fg[i]==null||c.fg[i]===0?(c.barre&&f===c.barre.f?1:'–'):c.fg[i])).join(' '):c.fr.map(f=>f===null?'x':f).join(big?'-':'');
  const fr=c.fr.filter(f=>f!==null&&f>0),span=fr.length?Math.max(...fr)-Math.min(...fr):0;
  const dif=c.barre?((c.barre.b-c.barre.a)>=5?3:2):(span>=3||fr.length>=4?2:1);
  const muted=c.fr.map((f,i)=>f===null?(6-i)+'ª':null).filter(Boolean),opens=c.fr.filter(f=>f===0).length;
