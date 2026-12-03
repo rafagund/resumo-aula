@@ -826,7 +826,7 @@ document.documentElement.style.setProperty('--maple-h','url("data:image/svg+xml,
 /* Batidas: D ↓  U ↑  x abafado  - pausa (mão continua)  > acento
    Dedilhado: p polegar  i m a dedos  T baixo  F dedos juntos  B baixo+dedos */
 const R=[
-{id:'country',name:'COUNTRY',lvl:'i',beats:2,bars:1,sub:2,bpm:90,p:'T D> T D>',
+{id:'country',name:'COUNTRY',ce:1,lvl:'i',beats:2,bars:1,sub:2,bpm:90,p:'T D> T D>',
 tip:'Polegar (P) no baixo no tempo, ↓ acentuada no "e". Alterne o baixo entre a tônica e a quinta do acorde. Conte "1 e 2 e".',
 songs:[],bases:[]},
 {id:'valsa',name:'VALSA',lvl:'i',beats:3,bars:1,sub:1,bpm:90,p:'T D D',
@@ -906,7 +906,7 @@ const lab={T:'P',F:'IMA',p:'P',i:'I',m:'M',a:'A'}[t.s]||t.s;
 return '<span class="fing'+(t.s==='p'||t.s==='T'?' bass':'')+'">'+lab+'</span>';
 }
 function autoSil(t){const w={T:'Pum',B:'Pum',D:'tum',U:'ta',F:'ta',x:'TÁ'}[t.s]||'';return t.a&&w?w.toUpperCase():w}
-function count(r,i){if(r.g==='arp')return [String(i%(r.beats*r.sub)+1),true];const per=r.sub,k=i%per,b=Math.floor(i/per)%r.beats+1;if(k===0)return [String(b),true];return ['',false];}
+function count(r,i){if(r.g==='arp')return [String(i%(r.beats*r.sub)+1),true];const per=r.sub,k=i%per,b=Math.floor(i/per)%r.beats+1;if(k===0)return [String(b),true];if(r.ce&&per===2&&k===1)return ['e',false];return ['',false];}
 function renderList(){
 renderSide();
 $('#mpick').innerHTML=R.filter(inG).map(r=>'<button class="chip" data-id="'+r.id+'" aria-pressed="'+(r===cur)+'">'+esc(r.name)+'</button>').join('');
