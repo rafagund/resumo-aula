@@ -547,6 +547,15 @@ html[data-dock=right] .study{right:var(--sw)}
 .app:not(.rail) .tabs button[role=tab][aria-selected=true] svg{color:var(--acc)!important}
 .app:not(.rail) .tabs button[role=tab]:not([aria-selected=true]):hover{background:rgba(255,255,255,.05)!important}
 }
+
+.tmbtn{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.tmbtn:hover{background:rgba(255,255,255,.04);color:#fff}
+.tmbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tmbtn b{margin-left:auto;font-weight:500;color:#cfcfca;font-size:13px}
+.tmbtn i{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-135deg) translate(-1px,-1px);transition:transform .15s;flex:none}
+.tmbtn[aria-expanded=false] i{transform:rotate(45deg) translate(-2px,-2px)}
+.tmbtn[aria-expanded=true]{color:#fff}
+.app:not(.rail) .tmbox{gap:6px!important;padding:14px 0 0!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1450,9 +1459,10 @@ const cap=t=>{const d=document.createElement('div');d.className='ncap';d.textCon
 [cap('Seu espaço'),B('inicio'),cap('Aprender'),B('acordes'),B('pestanas'),B('escalas'),cap('Mão direita'),B('ritmos'),B('arpejo')].forEach(n=>nav.appendChild(n));
 renderSide();
 const tm=document.createElement('div');tm.className='tmbox';
-tm.innerHTML='<div class="ncap">Timbre</div><div class="tmseg" role="group" aria-label="Timbre do violão">'+[['taylor','Taylor','Taylor 814ce'],['martin','D-18','Martin D-18'],['om28','OM-28','Martin OM-28'],['synth','Synth','Sintetizado']].map(([k,l,f])=>'<button data-tm="'+k+'" title="'+f+'" aria-pressed="false">'+l+'</button>').join('')+'</div>';
+tm.innerHTML='<button class="tmbtn" aria-expanded="false" aria-controls="tmseg"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Timbre</span><b id="tmcur"></b><i></i></button><div class="tmseg" id="tmseg" hidden role="group" aria-label="Timbre do violão">'+[['taylor','Taylor','Taylor 814ce'],['martin','D-18','Martin D-18'],['om28','OM-28','Martin OM-28'],['synth','Synth','Sintetizado']].map(([k,l,f])=>'<button data-tm="'+k+'" title="'+f+'" aria-pressed="false">'+l+'</button>').join('')+'</div>';
 $('#gearbtn').before(tm);
-const tmSync=()=>tm.querySelectorAll('[data-tm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm===timbre));
+const tmSync=()=>{tm.querySelectorAll('[data-tm]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tm===timbre);if(b.dataset.tm===timbre)$('#tmcur').textContent=b.textContent})};
+const tmb=tm.querySelector('.tmbtn');tmb.onclick=()=>{const o=$('#tmseg').hidden;$('#tmseg').hidden=!o;tmb.setAttribute('aria-expanded',o)};
 const st0=setTimbre;setTimbre=k=>{st0(k);tmSync()};tmSync();
 tm.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;setTimbre(b.dataset.tm);audio();ac.resume();const t=ac.currentTime+.03;[40,47,52,56,59,64].forEach((m,i)=>pluck(m,t+i*.025,.2,1.6))});
 /* fechar telas de estudo ao trocar de seção pela barra lateral */
