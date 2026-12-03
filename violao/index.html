@@ -459,8 +459,8 @@ html[data-dock=right] .topbar{flex-direction:row}
 .view>.head>div{gap:10px!important}
 .mobile-pick,.app.rail .mobile-pick{display:flex!important;flex-wrap:wrap;gap:8px}
 /* telas de estudo dentro da área de conteúdo, com a barra lateral visível */
-html:not([data-dock=right]):not([data-dock=bottom]) .study{left:var(--sw)}
-html[data-dock=right] .study{right:var(--sw)}
+html:not([data-dock=right]):not([data-dock=bottom]) #cview:not([data-mode=prac]){left:var(--sw)}
+html[data-dock=right] #cview:not([data-mode=prac]){right:var(--sw)}
 }
 @media (max-width:900px){.eyb{display:block;font:600 11px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}}
 /* início */
@@ -524,6 +524,7 @@ html[data-dock=right] .study{right:var(--sw)}
 #cview[data-mode=diag] .cvwrap{display:none}
 #cview:not([data-mode=diag]) .cvdiag{display:none}
 #cview[data-mode=prac] .cvinfo{display:none}
+#cview[data-mode=prac] .cvmainp{border:0;padding:0;border-radius:0}
 #cview[data-mode=prac] .cvlay{grid-template-columns:minmax(0,1fr)}
 #cview .cvprow{display:none!important}
 @media (max-width:900px){.cvlay{grid-template-columns:minmax(0,1fr)}.cvmainp{padding:12px}#cview .sthead #cvfull{display:block;margin:6px 0 0}.hx{gap:30px}.hx .shapes.ch{grid-template-columns:repeat(2,minmax(0,1fr))}}
