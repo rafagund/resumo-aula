@@ -598,7 +598,7 @@ html[data-dock=right] .app.peek main.content{grid-column:1;grid-row:1}
 html[data-dock=right] .app.peek .side{animation:none}
 }
 
-.cvph b{display:none!important}
+.cvph b{display:none!important}#mper{display:none!important}
 
 .cvtabs{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 </style>
@@ -1269,7 +1269,7 @@ o+=last?'<div class="cvend"><svg viewBox="0 0 22 100" preserveAspectRatio="none"
 $('#dchart').innerHTML=$('#mchart').innerHTML=o}
 function markBar(i){document.querySelectorAll('#dchart [data-bar],#mchart [data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===i))}
 function renderDrill(ci){const p=PRE[dpre]||PRE[0],per=+$('#dper').value;ci=ci||0;dLastCi=ci;const [id,n]=PCc()[ci%p.c.length],sh=SH.find(s=>s.id===id),[nid,nn]=PCc()[(ci+1)%p.c.length],nsh=SH.find(s=>s.id===nid);
-const chips=PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dpre)+'">'+x.l+'</button>').join('');$('#dpre').innerHTML=chips;$('#mpre').innerHTML=chips;$('#msub').textContent=(dOff?[...new Set(drillBars().flat())].join(' · '):p.l)+' · '+per+' tempos por acorde';
+const chips=PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dpre)+'">'+x.l+'</button>').join('');$('#dpre').innerHTML=chips;$('#mpre').innerHTML=chips;$('#msub').textContent=(dOff?[...new Set(drillBars().flat())].join(' · '):p.l);
 $('#dbig').innerHTML=$('#mbig').innerHTML=diagram(sh,n);if(!dplaying||!$('#dchart').firstChild)renderChart();$('#dnext').innerHTML='Agora: <b>'+cname(sh,n)+'</b> · Próximo: <b>'+cname(nsh,nn)+'</b> · forma de '+nsh.f+', '+nn+'ª casa';
 $('#dbeats').innerHTML=$('#mbeats').innerHTML=Array.from({length:per},()=>'<i></i>').join('');document.querySelectorAll('#mper button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===per))}
 $('#mpre').onclick=$('#dpre').onclick=e=>{const b=e.target.closest('[data-i]');if(b){dpre=+b.dataset.i;store.set('dpre',dpre);dstop();renderDrill(0)}};
