@@ -614,6 +614,10 @@ html[data-dock=right] .app.peek .side{animation:none}
 #bar .slot{outline:1px dashed rgba(255,255,255,.16);outline-offset:-3px}
 #rstudy #bar .slot{padding:clamp(10px,2vh,24px) 0}
 @media(max-width:640px){#rstudy .slot .sil{font-size:13px;min-height:18px}#rstudy .slot .sym{height:clamp(80px,14vh,130px)}}
+/* bossa nova: dedos empilhados na vertical */
+.vstk{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:1px}
+.vstk .fing{font-size:clamp(13px,1.5vw,17px)!important;line-height:1.05}
+#rstudy .vstk .fing{font-size:clamp(20px,4.2vh,40px)!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -819,7 +823,7 @@ bases:[['Balada 55 BPM','160CeFXiv5GW4QVDGQWNwEXhx5PXRdKRJ'],['Balada 60 BPM','1
 tip:'O ✕ é o abafado: bata a lateral da mão direita nas cordas nos tempos 2 e 4, como a caixa da bateria. O resto é ↓↑ contínuo.',
 songs:['Dias Melhores','Creep','Unintended'],
 bases:[['Rock 100 BPM','1Fc78iGy_c7G75vZLyY-nWtA9peddZqX2'],['Rock 115 BPM','1mehtSLeqsOHUhxjqV3i6wi0eNo2hzfxA']]},
-{id:'funk',name:'Funk',lvl:'a',beats:4,bars:1,sub:2,bpm:90,p:'D - D - U U> D -',sil:['','','','','','','',''],
+{id:'funk',name:'Funk',lvl:'a',beats:4,bars:1,sub:2,bpm:90,p:'D - D - U U D -',sil:['','','','','','','',''],
 tip:'Funk americano: mão em semicolcheias constantes (↓↑↓↑ em cada tempo), mesmo nas pausas. Solte a pressão da mão esquerda entre os golpes para o som seco e percussivo.',
 songs:['Superstition','Get Lucky','Le Freak'],
 bases:[['75 BPM','1X9WBwm5tHPoXV-EMUiEBsMUMev79jvld'],['85 BPM','1kXxQDGcjYDtx34hW8BvwSFmZH3Q_NNuP'],['95 BPM','16ArD3qCaC3-DgkXTyqim4VDuYtRWSyHv'],['100 BPM','184IKxnIGNoyiU8FvzKBjhYaI2-Cacr1w'],['Pasta','F:1m-jXuYznhY-lmDpyOaI0iaqOqkeh44Gn']]},
@@ -840,7 +844,7 @@ songs:[],bases:[]},
 tip:'É a célula do zabumba: polegar no baixo no tempo 1, ↑ na última semicolcheia e ↓ ↓ no tempo 2. Conte "1 · · a 2 · e ·".',
 songs:['Asa Branca','Xote das Meninas','Paraíba'],
 bases:[['60 BPM','16Y4VPDCo7s7p0UVwgomVuQ4K9EZaAUFQ'],['75 BPM','1zpOAANYMB0aebPFJSXfMDqdbpuydn6ra'],['90 BPM','1QMGkeN8nTaemrnUvj6-NviBOK-rf3KZB'],['105 BPM','1L6vzh_wGOsWLJkEtCERmBeUEGG7QC7w2'],['Pasta','F:1TchyGmyRnEvkbB1vbSAX2ZpOXFevL1sR']]},
-{id:'bossa',name:'Bossa nova',lvl:'a',beats:2,bars:2,sub:4,bpm:70,p:'B - - F T - F - T - F - T F - -',
+{id:'bossa',name:'Bossa nova',lvl:'a',beats:4,bars:1,sub:2,bpm:70,p:'B - F - T F - -',sil:['','','','','','','',''],
 tip:'O polegar marca o baixo em todos os tempos, sem parar (tônica e quinta). Os dedos i, m e a pinçam juntos as três cordas agudas nas síncopes. Use acordes com sétima: Am7, Dm7, G7, C7M.',
 songs:['Garota de Ipanema','Chega de Saudade','Corcovado'],
 bases:[['60 BPM','1KTq43wOGAeGHJbDGyKjEGsLs8ftnq-9T'],['70 BPM','1WV0xK0kbjj2tcRsf-c2cBuzO2p-w0L_L'],['80 BPM','1v2x0EHmYImyuG5SjUHefsz1CTv9ItHV7'],['90 BPM','1PGoSx2MwenRUGIrMAiTiIGi5wZ7CJOXX'],['Pasta','F:1A-s6NHas3CFrfNmS5bP7roy9g8GehdAo']]},
@@ -873,7 +877,8 @@ if(t.s==='D')return '<svg viewBox="0 0 24 60"><use href="#dn"/></svg>';
 if(t.s==='U')return '<svg viewBox="0 0 24 60"><use href="#up"/></svg>';
 if(t.s==='x')return '<svg viewBox="0 0 24 60"><use href="#mx"/></svg>';
 if(t.s==='-')return '<svg viewBox="0 0 24 60"><use href="#rs"/></svg>';
-if(t.s==='B')return '<span class="stack"><span class="fing">IMA</span><span class="fing bass">P</span></span>';
+if(t.s==='B')return '<span class="vstk"><span class="fing bass">P</span><span class="fing">I</span><span class="fing">M</span><span class="fing">A</span></span>';
+if(t.s==='F')return '<span class="vstk"><span class="fing">I</span><span class="fing">M</span><span class="fing">A</span></span>';
 const lab={T:'P',F:'IMA',p:'P',i:'I',m:'M',a:'A'}[t.s]||t.s;
 return '<span class="fing'+(t.s==='p'||t.s==='T'?' bass':'')+'">'+lab+'</span>';
 }
