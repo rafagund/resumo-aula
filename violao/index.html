@@ -838,6 +838,7 @@ html:not([data-dock=bottom]) .dockgrip{margin-bottom:16px}
 #v-repertorio .rp-hint{color:#e08a90;margin:0;font-size:14px}#v-repertorio .rp-hint:empty{display:none}
 #v-repertorio .rp-fbtns{display:flex;gap:10px;align-items:center}
 @media (max-width:900px){#v-repertorio .rp-grid{grid-template-columns:minmax(0,1fr)}#v-repertorio .rp-main{display:contents}#v-repertorio .rp-video{order:1}#v-repertorio .rp-side{order:2;position:static;max-height:none;overflow:visible}#v-repertorio .rp-capo{order:3}#v-repertorio .rp-cifra{order:4}#v-repertorio .rp-chords{display:flex!important;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}#v-repertorio .rp-ch.rp-dg{flex:0 0 88px}#v-repertorio .rp-row{grid-template-columns:minmax(0,1fr)}#v-repertorio .rp-item{grid-template-columns:1fr auto;gap:10px}#v-repertorio .rp-item .rp-lv{display:none}}
+#v-repertorio .rp-yt{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;color:#fff;text-decoration:none;background:#0b0b0b}#v-repertorio .rp-yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}#v-repertorio .rp-yt .rp-play,#v-repertorio .rp-yt b{position:relative}#v-repertorio .rp-yt .rp-play{width:76px;height:76px;border-radius:50%;background:var(--acc);display:grid;place-items:center}#v-repertorio .rp-yt .rp-play svg{width:34px;height:34px;fill:#1d140a;margin-left:4px}#v-repertorio .rp-yt b{font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.8)}#v-repertorio .rp-yt:hover .rp-play{transform:scale(1.05)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2102,6 +2103,7 @@ function cifraHTML(txt,st,flat){const used=[];const out=String(txt||'').replace(
  let o='',col=0;const re=/\S+/g;let m;while((m=re.exec(l))){let tok=m[0];const isC=!SKIP.test(tok)&&CHR.test(tok);const nt=isC?trCh(tok,st,flat):tok;const at=Math.max(m.index,col+(col>0?1:0));o+=' '.repeat(Math.max(0,at-col));
   if(isC){const wr=nt[0]==='('&&nt.endsWith(')'),core=wr?nt.slice(1,-1):nt.replace(/^\(/,'');if(!used.includes(core))used.push(core);o+=(nt[0]==='('?'(':'')+'<button type="button" class="rp-ch" data-c="'+esc(core)+'">'+esc(core)+'</button>'+(wr?')':'')}else o+=esc(nt);col=at+nt.length}
  return '<span class="rp-cl">'+o+'</span>'}).join('\n');return {html:out,used}}
+const EMB=!window.claude&&!/claude|anthropic/i.test(location.hostname);
 const ytId=u=>{u=String(u||'').trim();const m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:'')};
 /* ---------- lista ---------- */
 const LV=['','Iniciante','Intermediário','Avançado'];let lv=0,q='';
@@ -2128,7 +2130,8 @@ function renderSong(s,keepVideo){const k=keyOf(s),yt=ytId(s.yt),canMod=s.src==='
  '<div class="rp-step"><span class="rp-sl">Letra</span><button type="button" data-k="fs" data-d="-1" aria-label="Diminuir letra">A−</button><button type="button" data-k="fs" data-d="1" aria-label="Aumentar letra">A+</button></div>'+
  '<button type="button" class="rp-scr" id="rp-scroll" aria-pressed="false">Rolagem</button></div>'+
  '<div class="rp-chords" id="rp-chords"></div></div></div>';
- const vb=el.querySelector('.rp-video');if(vb){if(oldV&&oldV.dataset.yt===yt)vb.replaceWith(oldV);else vb.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?rel=0&playsinline=1" title="Vídeo: '+esc(s.t)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}
+ const vb=el.querySelector('.rp-video');if(vb){if(oldV&&oldV.dataset.yt===yt)vb.replaceWith(oldV);else if(EMB)vb.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yt+'?rel=0&playsinline=1" title="Vídeo: '+esc(s.t)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+  else vb.innerHTML='<a class="rp-yt" href="https://www.youtube.com/watch?v='+yt+'" target="_blank" rel="noopener"><img alt="" src="https://i.ytimg.com/vi/'+yt+'/hqdefault.jpg" onerror="this.remove()"><span class="rp-play"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><b>Assistir no YouTube</b></a>'}
  drawCifra(s);
  el.querySelector('#rp-back').onclick=showHome;
  el.querySelector('.rp-tools').onclick=e=>{const x=e.target.closest('[data-k]');if(x){const d=+x.dataset.d;if(x.dataset.k==='st'){st=((st+d+17)%12)-5}else if(x.dataset.k==='capo'){capo=Math.max(0,Math.min(9,capo+d))}else{fs=Math.max(12,Math.min(28,fs+d*1.5));store.set('rp_fs',fs)}drawCifra(s);return}
