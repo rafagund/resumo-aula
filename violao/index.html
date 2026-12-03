@@ -757,6 +757,11 @@ html:not([data-dock=bottom]) .dockgrip{margin-bottom:16px}
 
 /* Configurações escondido por enquanto (lógica mantida; apagar esta linha para voltar) */
 #gearbtn{display:none!important}
+
+.tb-edit{background:none;border:0;color:#e9eef3;cursor:pointer;padding:4px 8px;border-radius:10px;font:inherit}
+.tb-edit svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.tb-edit[aria-pressed=true]{color:#f5c542}.tb-edit[aria-pressed=true] small{color:#f5c542}
+.tb-edit:hover{background:rgba(255,255,255,.06)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1938,6 +1943,15 @@ const t1=tab;tab=t=>{if(TK.includes(t)){try{stop();dstop();estop()}catch(e){}if(
 const t2=tab;tab=t=>{t2(t);if(innerWidth<=900){const sb=nav.querySelector('[aria-selected=true]');if(sb)nav.scrollLeft=Math.max(0,sb.offsetLeft-nav.clientWidth/2+sb.offsetWidth/2)}};
 if(TK.includes(store.get('tab','')))tab(store.get('tab'));
 })();
+
+/* prática: botão Editar no lugar do timer */
+(function(){const bar=document.querySelector('#rtb .tbar'),be=document.getElementById('bedit'),eb=document.getElementById('editbtns');if(!bar||!be)return;
+const tm=bar.querySelector('.tb-time');const b=document.createElement('button');b.type='button';b.className='tb-c tb-edit';b.hidden=true;
+b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg><small>Editar</small>';
+if(tm){tm.style.display='none';tm.after(b)}else bar.appendChild(b);
+const sync=()=>{b.hidden=!eb||eb.hidden;const on=be.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'Concluir':'Editar'};
+b.onclick=()=>{be.click();sync()};
+new MutationObserver(sync).observe(be,{attributes:true,attributeFilter:['aria-pressed']});if(eb)new MutationObserver(sync).observe(eb,{attributes:true,attributeFilter:['hidden']});sync()})();
 
 }
 </script>
