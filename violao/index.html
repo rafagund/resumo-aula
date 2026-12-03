@@ -633,6 +633,17 @@ html[data-dock=right] .app.peek .side{animation:none}
 #v-inicio .hx > .head{display:none!important}
 /* sem a linha de categoria acima dos títulos (ex.: MÃO DIREITA · RITMOS) */
 .eyb{display:none!important}
+/* vídeo do professor alinhado com a sequência rítmica */
+#v-ritmos .cols{display:contents!important}
+#v-ritmos > .head{order:1}#v-ritmos > #mpick{order:2}
+#v-ritmos .cols > .panel:first-child{order:3;width:var(--barw,560px);max-width:100%;justify-self:center;margin:0 auto}
+#v-ritmos > #stage{order:4}
+#v-ritmos .cols > .panel:nth-child(2){order:5}
+
+/* ritmos: todos os botões numa linha só */
+@media (min-width:901px){#v-ritmos #mpick{flex-wrap:nowrap!important;gap:6px;width:100%}
+#v-ritmos #mpick .chip{flex:1 1 auto!important;min-width:0;padding:0 clamp(6px,.8vw,16px);font-size:clamp(11px,.85vw,15px);white-space:nowrap;letter-spacing:.01em}}
+@media (max-width:900px){#v-ritmos #mpick{flex-wrap:nowrap!important;overflow-x:auto}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -855,7 +866,7 @@ bases:[['75 BPM','1X9WBwm5tHPoXV-EMUiEBsMUMev79jvld'],['85 BPM','1kXxQDGcjYDtx34
 tip:'↓↑ contínuo, com acento forte nos tempos 2 e 4. Fale "Ca-ra-ME-lo Bri-ga-DEI-ro" junto: as sílabas fortes caem no 2 e no 4. Alivie a mão esquerda logo depois do acento para o som ficar curto.',
 songs:['Um Anjo do Céu','Is This Love','Sorri, Sou Rei'],
 bases:[['65 BPM','1WtYVrlDwcM15agMUY1w7lCqEnGyQR2nX'],['75 BPM','1SpvTeiXFlii7wV8GWFv0ZO5sjASUvS01'],['85 BPM','1bihk9O9iCZaMp3LKBi_K5TTwYXplZjAw'],['100 BPM','1Pk4XXQVpV5NSdqkI_uGsymppqz1W7Qq2'],['Pasta','F:1b5unjn1IsLwN-3FVCf3eKCq_K8xnL6Ad']]},
-{id:'baiao',name:'BAIÃO',lvl:'m',beats:2,bars:1,sub:4,bpm:85,p:'T - - D D - - -',sil:['','','','','','','',''],
+{id:'baiao',name:'BAIÃO',lvl:'m',beats:2,bars:1,sub:4,bpm:85,p:'T> - - D D - - -',sil:['','','','','','','',''],
 tip:'Ritmo binário, na célula do zabumba: polegar (P) no 1, ↓ logo antes do 2 e ↓ no 2. Pense em "Me-ni-na".',
 songs:['Asa Branca','Xote das Meninas','Paraíba'],
 bases:[['60 BPM','16Y4VPDCo7s7p0UVwgomVuQ4K9EZaAUFQ'],['75 BPM','1zpOAANYMB0aebPFJSXfMDqdbpuydn6ra'],['90 BPM','1QMGkeN8nTaemrnUvj6-NviBOK-rf3KZB'],['105 BPM','1L6vzh_wGOsWLJkEtCERmBeUEGG7QC7w2'],['Pasta','F:1TchyGmyRnEvkbB1vbSAX2ZpOXFevL1sR']]},
@@ -1667,6 +1678,12 @@ setAuto(auto)})();
 (()=>{const cv=$('#cview'),t=cv.querySelector('.cvtabs');if(!t)return;
 const place=()=>{const on=cv.dataset.mode==='prac'&&!cv.hidden,par=t.parentElement;t.style.transform=on?'translateX('+Math.max(0,(par.clientWidth-t.offsetWidth)/2)+'px)':''};
 new MutationObserver(place).observe(cv,{attributes:true,attributeFilter:['data-mode','hidden']});addEventListener('resize',place)})();
+
+/* largura do vídeo = largura da sequência rítmica */
+(function(){const bar=document.getElementById('bar'),v=document.getElementById('v-ritmos');if(!bar||!v)return;
+const fit=()=>{const sl=bar.querySelectorAll('.slot');if(!sl.length)return;const a=sl[0].getBoundingClientRect(),z=sl[sl.length-1].getBoundingClientRect();const w=Math.round(z.right-a.left);if(w>0)v.style.setProperty('--barw',Math.max(w,480)+'px')};
+new MutationObserver(()=>requestAnimationFrame(fit)).observe(bar,{childList:true});addEventListener('resize',fit);
+const t0=tab;tab=t=>{t0(t);requestAnimationFrame(fit)};fit()})();
 
 }
 </script>
