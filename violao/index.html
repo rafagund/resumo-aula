@@ -601,6 +601,16 @@ html[data-dock=right] .app.peek .side{animation:none}
 .cvph b{display:none!important}#mper{display:none!important}
 
 .cvtabs{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+/* prática de ritmo: setas grandes */
+#rstudy .rsbody{max-width:1400px!important}
+#rstudy #bar{grid-template-columns:repeat(var(--n),minmax(0,140px));margin:auto!important;width:100%}
+#rstudy .slot .sym{height:clamp(96px,22vh,220px)}
+#rstudy .slot .sym svg{max-width:92%}
+#rstudy .slot .cnt{font-size:clamp(24px,3.2vw,42px);min-height:46px}
+#rstudy .slot .sil{font-size:clamp(18px,2.4vw,30px);min-height:32px}
+#rstudy .slot .acc{font-size:22px;height:26px}
+#rstudy .slot .fing{font-size:clamp(30px,4.4vw,56px)}
+@media(max-width:640px){#rstudy .slot .sil{font-size:13px;min-height:18px}#rstudy .slot .sym{height:clamp(80px,14vh,130px)}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -798,7 +808,7 @@ const R=[
 tip:'↓ no 1, ↓ no 2, ↑ no "e" do 2, ↑ no "e" do 3, ↓ no 4 e ↑ no "e" do 4. A mão segue o movimento contínuo ↓↑ e passa no ar onde há ponto. Conte "1 e 2 e 3 e 4 e".',
 songs:['Era um Garoto que Como Eu','Tempo Perdido','Revolution'],
 bases:[['80 BPM','1dr4jQ0wqRVQ1xigDBXa4Us_AqR7KpCad'],['100 BPM','1Fc78iGy_c7G75vZLyY-nWtA9peddZqX2'],['115 BPM','1mehtSLeqsOHUhxjqV3i6wi0eNo2hzfxA']]},
-{id:'pop',name:'Pop',lvl:'i',beats:4,bars:1,sub:2,bpm:90,p:'D - D U - U D -',sil:['Bom','','xi','Bom','','xi','Bom',''],
+{id:'pop',name:'Pop',lvl:'i',beats:4,bars:1,sub:2,bpm:90,p:'D - D U - U D -',sil:['','','','','','','',''],
 tip:'A mão nunca para: desce nos tempos e sobe nos contratempos. Os pontos são movimentos no ar, sem tocar as cordas.',
 songs:['O Sol','Trem Bala','Chamego Meu'],
 bases:[['Balada 55 BPM','160CeFXiv5GW4QVDGQWNwEXhx5PXRdKRJ'],['Balada 60 BPM','1Yvih0FW95NY3asWpy9RKORe9YhsqWjNF'],['Balada 70 BPM','1-pKbou_vbxlnyFOryCLc9f7WRwtGJ28v'],['Balada 75 BPM','12VFuRvGFH3LhDqlADxaqVppwZF0f7RQh']]},
