@@ -986,12 +986,11 @@ const PRE=[
 {l:'F · B♭ · C',c:[['E',1],['A',1],['A',3],['E',1]]},
 {l:'Bm · G · D · A',c:[['Am',2],['E',3],['A',5],['E',5]]},
 {l:'F#m · D · A · E',c:[['Em',2],['A',5],['E',5],['A',7]]},
-{l:'Escada na 6ª',c:[['E',1],['E',3],['E',5],['E',7]]},
 {l:'C#m · A · E · B',c:[['Am',4],['E',5],['A',7],['E',7]]}];
 let dOff=store.get('doff',0),dLastCi=0;const dBase=()=>{const p=PRE[dpre]||PRE[0],[id,n]=p.c[0],sh=SH.find(x=>x.id===id);return OPEN[sh.rel[0]===null?1:0]+n};const PCc=()=>(PRE[dpre]||PRE[0]).c.map(([id,n])=>[id,((n-1+dOff)%12+12)%12+1]);
 let dpre=store.get('dpre',0),dplaying=false,dtimer=0,dbeat=0,dnextT=0,dq=[],draf=0,dbpm=store.get('dbpm',60);
 $('#drbpm').value=dbpm;$('#dobpm').textContent=dbpm;
-const STYLE={0:'Rock',1:'Pop',2:'Pop',3:'Rock',4:'Rock'};
+const STYLE={0:'Rock',1:'Pop',2:'Pop',3:'Rock'};if(!(dpre<PRE.length))dpre=0;
 function chordHTML(c){const m=String(c).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!m)return esc(c);const acc=m[2]==='#'||m[2]==='♯'?'♯':m[2]?'♭':'';return '<span class="cs">'+m[1]+(acc?'<sup>'+acc+'</sup>':'')+(m[3]?'<sub>'+esc(m[3])+'</sub>':'')+'</span>'}
 const SIM='<svg class="sim" viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#111"/><circle cx="31" cy="30" r="4.2" fill="#111"/><path d="M6 37L30 3h6L12 37z" fill="#111"/></svg>';
 function drillBars(){const p=PRE[dpre]||PRE[0],per=+$('#dper').value,total=PCc().length*per,nb=Math.ceil(total/4),bars=[];
