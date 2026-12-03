@@ -556,6 +556,27 @@ html[data-dock=right] .study{right:var(--sw)}
 .tmbtn[aria-expanded=false] i{transform:rotate(45deg) translate(-2px,-2px)}
 .tmbtn[aria-expanded=true]{color:#fff}
 .app:not(.rail) .tmbox{gap:6px!important;padding:14px 0 0!important}
+
+/* interruptor de tema (lua / sol) */
+.gearrow{display:flex;align-items:center;gap:8px;margin-top:auto;flex:none}
+.gearrow .gearbtn{flex:1;margin-top:0!important;min-width:0}
+.app:not(.rail) .tmbox+.gearrow{margin-top:6px}
+.thsw{display:grid;justify-items:center;gap:5px;padding:4px 6px;border:0;background:transparent;cursor:pointer;color:#cfcfca;flex:none}
+.thsw svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.45;transition:opacity .2s}
+.thsw .thm{fill:currentColor;stroke:none}
+.thsw .trk{position:relative;width:20px;height:34px;border-radius:999px;background:#2a2a2a;border:1px solid #3a3a3a;transition:background .2s}
+.thsw .trk i{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#f4f4f2;box-shadow:0 1px 3px rgba(0,0,0,.5);transition:top .2s ease}
+.thsw[aria-checked=true] .trk i{top:16px}
+.thsw[aria-checked=false] .thm,.thsw[aria-checked=true] .ths{opacity:1}
+.thsw:hover .trk{border-color:#555}
+.app.rail .gearrow{flex-direction:column;gap:10px}
+.app.rail .gearrow .gearbtn{width:100%}
+html[data-dock=bottom] .gearrow,html[data-dock=bottom] .app.rail .gearrow{margin:0!important;flex-direction:row!important;gap:6px}html[data-dock=bottom] .gearrow .gearbtn{width:auto!important;flex:none}
+html[data-dock=bottom] .thsw{grid-auto-flow:column;align-items:center}
+html[data-dock=bottom] .thsw .trk{width:34px;height:20px}
+html[data-dock=bottom] .thsw .trk i{top:2px!important;left:2px}
+html[data-dock=bottom] .thsw[aria-checked=true] .trk i{left:16px}
+@media (max-width:900px){.side .brand{padding-right:118px}.side .brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:17px!important;letter-spacing:-.02em}.side .brand{padding-right:112px!important}.gearrow .gearbtn{padding:6px!important}.side .brand div{min-width:0}.gearrow{position:absolute;top:8px;right:max(14px,env(safe-area-inset-right,0px));margin:0;gap:4px}.gearrow .gearbtn{position:static!important;flex:none}.thsw{grid-auto-flow:column;align-items:center;gap:5px;padding:6px}.thsw .trk{width:32px;height:18px}.thsw .trk i{top:1px!important;left:2px;width:14px;height:14px}.thsw[aria-checked=true] .trk i{left:14px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1415,7 +1436,12 @@ $('#bprac').onclick=openR;$('#rclose').onclick=closeR;document.addEventListener(
 /* ---------- configurações (engrenagem) ---------- */
 (()=>{const TH=[['system','Usar tema do dispositivo'],['dark','Tema escuro'],['light','Tema claro']],TB=[['taylor','Taylor 814ce'],['martin','Martin D-18'],['om28','Martin OM-28'],['synth','Sintetizado']];
 let theme=store.get('theme','dark');const mq=matchMedia('(prefers-color-scheme: light)');
-const apply=()=>{const t=theme==='system'?(mq.matches?'light':'dark'):theme;document.documentElement.dataset.ui=t};apply();mq.addEventListener&&mq.addEventListener('change',apply);
+const apply=()=>{const t=theme==='system'?(mq.matches?'light':'dark'):theme;document.documentElement.dataset.ui=t;const w=document.querySelector('.thsw');if(w){w.setAttribute('aria-checked',t==='light');w.title=t==='light'?'Tema claro (clique para escuro)':'Tema escuro (clique para claro)'}};
+(()=>{const w=document.createElement('button');w.className='thsw';w.setAttribute('role','switch');w.setAttribute('aria-label','Tema claro');
+w.innerHTML='<svg class="thm" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="trk"><i></i></span><svg class="ths" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>';
+const row=document.createElement('div');row.className='gearrow';const g0=$('#gearbtn');g0.before(row);row.append(g0,w);
+w.onclick=()=>{theme=document.documentElement.dataset.ui==='light'?'dark':'light';store.set('theme',theme);apply();if(typeof P!=='undefined'&&P)draw()}})();
+apply();mq.addEventListener&&mq.addEventListener('change',apply);
 const g=$('#gearbtn');let P=null;
 const close=()=>{if(!P)return;P.remove();P=null;g.setAttribute('aria-expanded','false');document.removeEventListener('pointerdown',out,true)};
 const out=e=>{if(P&&!P.contains(e.target)&&!g.contains(e.target))close()};
@@ -1460,7 +1486,7 @@ const cap=t=>{const d=document.createElement('div');d.className='ncap';d.textCon
 renderSide();
 const tm=document.createElement('div');tm.className='tmbox';
 tm.innerHTML='<button class="tmbtn" aria-expanded="false" aria-controls="tmseg"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Timbre</span><b id="tmcur"></b><i></i></button><div class="tmseg" id="tmseg" hidden role="group" aria-label="Timbre do violão">'+[['taylor','Taylor','Taylor 814ce'],['martin','D-18','Martin D-18'],['om28','OM-28','Martin OM-28'],['synth','Synth','Sintetizado']].map(([k,l,f])=>'<button data-tm="'+k+'" title="'+f+'" aria-pressed="false">'+l+'</button>').join('')+'</div>';
-$('#gearbtn').before(tm);
+(document.querySelector('.gearrow')||$('#gearbtn')).before(tm);
 const tmSync=()=>{tm.querySelectorAll('[data-tm]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tm===timbre);if(b.dataset.tm===timbre)$('#tmcur').textContent=b.textContent})};
 const tmb=tm.querySelector('.tmbtn');tmb.onclick=()=>{const o=$('#tmseg').hidden;$('#tmseg').hidden=!o;tmb.setAttribute('aria-expanded',o)};
 const st0=setTimbre;setTimbre=k=>{st0(k);tmSync()};tmSync();
