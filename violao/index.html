@@ -775,10 +775,23 @@ html:not([data-dock=bottom]) .dockgrip{margin-bottom:16px}
 @media(max-width:480px){#stpos{gap:6px}#stpos .chip b{font-size:13px}#stpos .chip small{font-size:10.5px}}
 
 /* estudo de mudanças: diagrama e vídeo lado a lado, alinhados */
-#v-pestanas .drill .now{display:flex!important;justify-content:center;align-items:stretch;gap:clamp(24px,4vw,64px);width:100%;max-width:980px;margin:0 auto}
+#v-pestanas .drill .now{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,460px)!important;align-items:stretch;gap:clamp(24px,4vw,64px);width:100%;max-width:none;margin:0}
+#v-pestanas .drill .now > #dbig,#v-pestanas .drill .now > .dbig{grid-column:1;justify-self:center;align-self:center;margin:0!important;width:300px;max-width:100%}
+#v-pestanas .drill .now > .acvid{grid-column:2;grid-row:1}
 #v-pestanas .drill .now > .dbig{flex:0 0 auto}
 #v-pestanas .drill .now > .acvid{flex:0 1 460px;width:460px!important;max-width:100%!important;min-width:0;margin:0!important;align-self:stretch;justify-content:center}
-@media(max-width:760px){#v-pestanas .drill .now{flex-direction:column;align-items:center}#v-pestanas .drill .now > .acvid{flex:none;width:100%}}
+@media(max-width:760px){#v-pestanas .drill .now{grid-template-columns:1fr!important}#v-pestanas .drill .now > .acvid{grid-column:1;grid-row:auto;width:100%!important}}
+
+/* repertório */
+#v-repertorio .rp-bar{margin:4px 0 18px}
+#v-repertorio .rp-list{display:grid;gap:8px}
+#v-repertorio .rp-item{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:14px 18px;border:1px solid var(--line-2);border-radius:14px}
+#v-repertorio .rp-item b{display:block;font-size:17px}#v-repertorio .rp-item small{color:var(--muted)}
+#v-repertorio .rp-ac{color:var(--muted);font-weight:600}#v-repertorio .rp-lv{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2)}
+#v-repertorio .rp-empty{display:grid;justify-items:center;gap:8px;text-align:center;padding:clamp(40px,8vh,90px) 20px;border:1px dashed var(--line-2);border-radius:16px;color:var(--muted)}
+#v-repertorio .rp-empty[hidden]{display:none}
+#v-repertorio .rp-empty svg{width:40px;height:40px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#v-repertorio .rp-empty b{color:var(--fg);font-size:18px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1969,6 +1982,31 @@ if(tm){tm.style.display='none';tm.after(b)}else bar.appendChild(b);
 const sync=()=>{b.hidden=!eb||eb.hidden;const on=be.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'Concluir':'Editar'};
 b.onclick=()=>{be.click();sync()};const rc=document.getElementById('rclose');if(rc)rc.addEventListener('click',()=>{if(be.getAttribute('aria-pressed')==='true')be.click()},true);
 new MutationObserver(sync).observe(be,{attributes:true,attributeFilter:['aria-pressed']});if(eb)new MutationObserver(sync).observe(eb,{attributes:true,attributeFilter:['hidden']});sync()})();
+
+/* REPERTÓRIO */
+(function(){const nav=document.querySelector('.tabs'),main=document.querySelector('main.content'),ini=nav&&nav.querySelector('[data-tab=inicio]');if(!nav||!main||!ini)return;
+const b=document.createElement('button');b.setAttribute('role','tab');b.dataset.tab='repertorio';b.title='Repertório';b.setAttribute('aria-selected','false');
+b.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M11 6.5v5"/><circle cx="9.6" cy="11.4" r="1.4" fill="currentColor"/><path d="M11 6.5l2.6.8"/></svg><span class="tl">Repertório</span>';
+ini.after(b);
+const v=document.createElement('section');v.className='view tlv';v.id='v-repertorio';v.hidden=true;
+v.innerHTML='<div class="head"><div style="display:grid;gap:8px"><h2>Repertório</h2><p class="hdesc">Músicas para aplicar os acordes, ritmos e dedilhados do curso.</p></div></div>'+
+'<div class="rp-bar"><div class="chips" id="rp-lv">'+['Todas','Iniciante','Intermediário','Avançado'].map((l,i)=>'<button class="chip" data-l="'+i+'" aria-pressed="'+(i===0)+'">'+l+'</button>').join('')+'</div></div>'+
+'<div class="rp-list" id="rp-list"></div>'+
+'<div class="rp-empty" id="rp-empty"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><b>O repertório está chegando</b><span>As músicas do curso vão aparecer aqui, com cifra, ritmo e vídeo.</span></div>';
+main.appendChild(v);
+/* lista de músicas: preencha aqui {t:'Título',a:'Artista',lv:1..3,ac:'C G Am F',r:'pop'} */
+const MUS=[];
+const LV=['','Iniciante','Intermediário','Avançado'];let lv=0;
+function render(){const L=MUS.filter(m=>!lv||m.lv===lv);document.getElementById('rp-empty').hidden=L.length>0;
+ document.getElementById('rp-list').innerHTML=L.map(m=>'<div class="rp-item"><div><b>'+esc(m.t)+'</b><small>'+esc(m.a||'')+'</small></div><span class="rp-ac">'+esc(m.ac||'')+'</span><span class="rp-lv">'+LV[m.lv||0]+'</span></div>').join('')}
+v.querySelector('#rp-lv').onclick=e=>{const x=e.target.closest('[data-l]');if(!x)return;lv=+x.dataset.l;v.querySelectorAll('#rp-lv .chip').forEach(c=>c.setAttribute('aria-pressed',c===x));render()};
+render();
+const t1=tab;tab=t=>{if(t==='repertorio'){try{stop();dstop();estop()}catch(e){}
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===t));
+ document.querySelectorAll('main.content > .view').forEach(x=>x.hidden=x.id!=='v-repertorio');store.set('tab',t);curTab=t;if(innerWidth<=900){scrollTo(0,0);nav.scrollLeft=Math.max(0,b.offsetLeft-nav.clientWidth/2)}return}
+ v.hidden=true;t1(t)};
+if(store.get('tab','')==='repertorio')tab('repertorio');
+})();
 
 }
 </script>
