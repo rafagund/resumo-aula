@@ -773,6 +773,12 @@ html:not([data-dock=bottom]) .dockgrip{margin-bottom:16px}
 #stpos .chip b{font-weight:600;font-size:15px;white-space:nowrap}
 #stpos .chip small{font-size:12px;opacity:.7;white-space:nowrap}
 @media(max-width:480px){#stpos{gap:6px}#stpos .chip b{font-size:13px}#stpos .chip small{font-size:10.5px}}
+
+/* estudo de mudanças: diagrama e vídeo lado a lado, alinhados */
+#v-pestanas .drill .now{display:flex!important;justify-content:center;align-items:stretch;gap:clamp(24px,4vw,64px);width:100%;max-width:980px;margin:0 auto}
+#v-pestanas .drill .now > .dbig{flex:0 0 auto}
+#v-pestanas .drill .now > .acvid{flex:0 1 460px;width:460px!important;max-width:100%!important;min-width:0;margin:0!important;align-self:stretch;justify-content:center}
+@media(max-width:760px){#v-pestanas .drill .now{flex-direction:column;align-items:center}#v-pestanas .drill .now > .acvid{flex:none;width:100%}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
