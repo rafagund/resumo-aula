@@ -1602,6 +1602,7 @@ hx.innerHTML='<div class="head"><div style="display:grid;gap:10px"><div class="e
 vi.prepend(hx);
 {const sc=[...hx.querySelectorAll('.hx-sec')].find(x=>(x.querySelector('h3')||{}).textContent==='Seções do curso');const h0=hx.querySelector('.head');if(sc&&h0)h0.after(sc)}
 const prof=vi.querySelector('.hm-two');if(prof){const w=document.createElement('section');w.className='hx-sec hx-prof';w.innerHTML='<div class="hx-h"><div><h3>Seu professor</h3></div></div>';w.appendChild(prof);hx.appendChild(w)}
+[...hx.querySelectorAll(':scope > .hx-sec')].forEach(x=>{const h=x.querySelector('.hx-h h3');if(!h)return;if(h.textContent==='Seções do curso')h.textContent='SEÇÕES DO CURSO';else if(h.textContent==='Seu professor')h.textContent='SOBRE O PROFESSOR';else x.remove()});
 hx.addEventListener('click',e=>{const s=e.target.closest('.shape[data-g]');if(s){const o=$('#v-acordes .shape[data-g="'+s.dataset.g+'"][data-i="'+s.dataset.i+'"]');if(o)o.click();return}
  const g=e.target.closest('[data-go]');if(g){subOpen=true;tab(g.dataset.go);window.scrollTo(0,0);return}
  const r=e.target.closest('[data-r]');if(r){subOpen=true;tab('ritmos');select(r.dataset.r);window.scrollTo(0,0);return}
