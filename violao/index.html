@@ -577,7 +577,26 @@ html[data-dock=bottom] .thsw{grid-auto-flow:column;align-items:center}
 html[data-dock=bottom] .thsw .trk{width:34px;height:20px}
 html[data-dock=bottom] .thsw .trk i{top:2px!important;left:2px}
 html[data-dock=bottom] .thsw[aria-checked=true] .trk i{left:16px}
-@media (max-width:900px){.side .brand{padding-right:118px}.side .brand b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:17px!important;letter-spacing:-.02em}.side .brand{padding-right:112px!important}.gearrow .gearbtn{padding:6px!important}.side .brand div{min-width:0}.gearrow{position:absolute;top:8px;right:max(14px,env(safe-area-inset-right,0px));margin:0;gap:4px}.gearrow .gearbtn{position:static!important;flex:none}.thsw{grid-auto-flow:column;align-items:center;gap:5px;padding:6px}.thsw .trk{width:32px;height:18px}.thsw .trk i{top:1px!important;left:2px;width:14px;height:14px}.thsw[aria-checked=true] .trk i{left:14px}}
+@media (max-width:900px){.side .brand div{min-width:0}.gearrow{position:absolute;top:8px;right:max(14px,env(safe-area-inset-right,0px));margin:0;gap:4px}.gearrow .gearbtn{position:static!important;flex:none}.thsw{grid-auto-flow:column;align-items:center;gap:5px;padding:6px}.thsw .trk{width:32px;height:18px}.thsw .trk i{top:1px!important;left:2px;width:14px;height:14px}.thsw[aria-checked=true] .trk i{left:14px}}
+
+/* interruptor de tema fixo no canto inferior direito */
+.thsw{position:fixed!important;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:45;grid-auto-flow:row!important;padding:8px 6px!important;gap:5px!important;background:rgba(10,10,10,.82)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line)!important;border-radius:999px}
+.thsw .trk{width:20px!important;height:34px!important}
+.thsw .trk i{left:2px!important;top:2px!important;width:14px!important;height:14px!important}
+.thsw[aria-checked=true] .trk i{top:16px!important}
+@media (max-width:900px){.thsw{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+html[data-dock=bottom] .thsw{bottom:14px}
+
+/* menu automático */
+@media (min-width:901px){
+.app.peek{--sw:72px!important}
+html:not([data-dock=bottom]) .app.peek .side{position:fixed!important;top:0;left:0;width:248px;height:100vh;z-index:48;box-shadow:16px 0 48px rgba(0,0,0,.55);animation:peekin .16s ease}
+html[data-dock=right] .app.peek .side{left:auto;right:0;box-shadow:-16px 0 48px rgba(0,0,0,.55)}
+html:not([data-dock=right]):not([data-dock=bottom]) .app.peek main.content{grid-column:2;grid-row:1}
+html[data-dock=right] .app.peek main.content{grid-column:1;grid-row:1}
+@keyframes peekin{from{opacity:.6;clip-path:inset(0 70% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+html[data-dock=right] .app.peek .side{animation:none}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1440,7 +1459,7 @@ let theme=store.get('theme','dark');const mq=matchMedia('(prefers-color-scheme: 
 const apply=()=>{const t=theme==='system'?(mq.matches?'light':'dark'):theme;document.documentElement.dataset.ui=t;const w=document.querySelector('.thsw');if(w){w.setAttribute('aria-checked',t==='light');w.title=t==='light'?'Tema claro (clique para escuro)':'Tema escuro (clique para claro)'}};
 (()=>{const w=document.createElement('button');w.className='thsw';w.setAttribute('role','switch');w.setAttribute('aria-label','Tema claro');
 w.innerHTML='<svg class="thm" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="trk"><i></i></span><svg class="ths" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>';
-const row=document.createElement('div');row.className='gearrow';const g0=$('#gearbtn');g0.before(row);row.append(g0,w);
+const row=document.createElement('div');row.className='gearrow';const g0=$('#gearbtn');g0.before(row);row.append(g0);document.body.appendChild(w);
 w.onclick=()=>{theme=document.documentElement.dataset.ui==='light'?'dark':'light';store.set('theme',theme);apply();if(typeof P!=='undefined'&&P)draw()}})();
 apply();mq.addEventListener&&mq.addEventListener('change',apply);
 const g=$('#gearbtn');let P=null;
@@ -1581,6 +1600,21 @@ const r0=cvRender;cvRender=function(){r0.apply(this,arguments);info()};
 const o0=cvOpen;cvOpen=function(){o0.apply(this,arguments);setMode(mode)};
 $('#cvpr').addEventListener('click',()=>{const pr=!$('#cvprac').hidden;cv.dataset.mode=pr?'prac':mode;if(pr)setTimeout(()=>cv.scrollTo({top:Math.max(0,tabs.offsetTop-16),behavior:'smooth'}),60);tabs.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===cv.dataset.mode))});
 })();
+
+/* menu que se retrai sozinho: só ícones; abre ao passar o mouse */
+(()=>{const side=document.querySelector('.side'),H=document.documentElement;let auto=store.get('menuauto',true),tm=0;
+const desk=()=>innerWidth>900&&H.dataset.dock!=='bottom';
+const setAuto=a=>{auto=a;store.set('menuauto',a);appEl.classList.remove('peek');appEl.classList.toggle('rail',a);store.set('rail3',a);appEl.classList.toggle('automenu',a);setTimeout(()=>{try{if(!$('#v-escalas').hidden)drawNeck()}catch(e){}},260)};
+const open=()=>{clearTimeout(tm);if(!auto||!desk()||appEl.classList.contains('peek'))return;appEl.classList.add('peek');appEl.classList.remove('rail')};
+const shut=()=>{clearTimeout(tm);tm=setTimeout(function f(){if(!appEl.classList.contains('peek'))return;if(document.querySelector('.setp')||side.matches(':hover')){tm=setTimeout(f,400);return}appEl.classList.remove('peek');appEl.classList.add('rail')},220)};
+side.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open()});
+side.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')shut()});
+side.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&auto&&desk()&&!appEl.classList.contains('peek')&&!e.target.closest('[role=tab]'))open()});
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&appEl.classList.contains('peek')&&!side.contains(e.target))shut()});
+side.addEventListener('click',e=>{if(e.target.closest('[role=tab]')&&appEl.classList.contains('peek')&&!side.matches(':hover'))shut()});
+$('#railtg').onclick=()=>setAuto(!auto);
+document.querySelector('.tbtg').title='Fixar ou recolher o menu';
+setAuto(auto)})();
 
 }
 </script>
