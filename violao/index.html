@@ -618,6 +618,10 @@ html[data-dock=right] .app.peek .side{animation:none}
 .vstk{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:1px}
 .vstk .fing{font-size:clamp(13px,1.5vw,17px)!important;line-height:1.05}
 #rstudy .vstk .fing{font-size:clamp(20px,4.2vh,40px)!important}
+/* setas acentuadas: um pouco maiores e mais largas */
+.slot.accd .sym svg{transform:scale(1.4,1.12);transform-origin:center}
+.slot.accd .acc{margin-bottom:clamp(6px,1.4vh,14px)}
+.slot.accd .sym .fing{transform:scale(1.2);display:inline-block}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -891,7 +895,7 @@ $('#mpick').innerHTML=R.filter(inG).map(r=>'<button class="chip" data-id="'+r.id
 function renderBar(){
 const r=cur,n=r.pat.length,bar=$('#bar');
 bar.style.setProperty('--n',n);bar.classList.toggle('n16',n===16);bar.classList.toggle('editing',editing);
-bar.innerHTML=r.pat.map((t,i)=>{const [c,b]=count(r,i);const cls=['slot'];if(i%r.sub===0)cls.push('beat');if(i%(r.sub*r.beats)===0)cls.push('bar1');if(t.s==='-')cls.push('rest');
+bar.innerHTML=r.pat.map((t,i)=>{const [c,b]=count(r,i);const cls=['slot'];if(i%r.sub===0)cls.push('beat');if(i%(r.sub*r.beats)===0)cls.push('bar1');if(t.s==='-')cls.push('rest');if(t.a)cls.push('accd');
 return '<button class="'+cls.join(' ')+'" data-i="'+i+'" tabindex="'+(editing?0:-1)+'" aria-label="'+t.s+'"><span class="acc">'+(t.a?'&gt;':'')+'</span><span class="sym">'+symHTML(t)+'</span>'+(r.g!=='arp'?'<span class="sil'+(t.a?' b':'')+'">'+esc(r.sil?(r.sil[i]||''):autoSil(t))+'</span>':'')+'<span class="cnt'+(b?' b':'')+'">'+c+'</span></button>'}).join('');
 const fing=r.pat.some(t=>FINGER.has(t.s)),strum=r.pat.some(t=>'DUx'.includes(t.s)),hasT=r.pat.some(t=>t.s==='T');
 $('#legend').innerHTML=(strum&&hasT?'<span><b style="color:#e08a90">P</b> polegar no baixo</span>':'')+(fing&&!strum?
