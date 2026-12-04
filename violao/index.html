@@ -1026,9 +1026,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 <section class="view" id="v-acordes" hidden>
 <div class="head"><div style="display:grid;gap:8px"><h2>Acordes</h2></div></div>
 <div class="mobile-pick secpick" id="sp-acordes"></div>
-<div class="panel sub acp"><h3>Lista de acordes I</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist1"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l1" data-vname="Lista de acordes I"></div></aside></div></div>
-<div class="panel sub acp"><h3>Lista de acordes II</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist2"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l2" data-vname="Lista de acordes II"></div></aside></div></div>
-<div class="panel sub acp"><h3>Lista de acordes III</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist3"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l3" data-vname="Lista de acordes III"></div></aside></div></div>
+<div class="panel sub acp"><h3>Lista de acordes I</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist1"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l1" data-vname="Lista de acordes I"></div></aside></div><div class="prrow"><button class="practice" id="l1pract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div></div>
+<div class="panel sub acp"><h3>Lista de acordes II</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist2"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l2" data-vname="Lista de acordes II"></div></aside></div><div class="prrow"><button class="practice" id="l2pract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div></div>
+<div class="panel sub acp"><h3>Lista de acordes III</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist3"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l3" data-vname="Lista de acordes III"></div></aside></div><div class="prrow"><button class="practice" id="l3pract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div></div>
 <div class="panel sub acp"><h3 style="display:none">Acordes com sétima</h3><div class="acgrid"><div class="acmain"><div class="controls"><label class="f">Tônica<select id="c7root"></select></label><div class="f"><span>Tônica na corda</span><div class="chips" id="c7rsel"></div></div></div><div class="shapes ch" id="c7list"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-7" data-vname="Acordes com sétima"></div></aside></div><div class="prrow"><button class="practice" id="c7pract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div></div>
 </section>
 <section class="view" id="v-pestanas" hidden>
@@ -2500,6 +2500,9 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
 
 /* Escalas: braço acompanha a altura da lista de desenhos */
 (()=>{const pl=$('#plist');if(!pl||!window.ResizeObserver)return;let lh=0;new ResizeObserver(()=>{const h=pl.offsetHeight;if(h&&h!==lh){lh=h;drawNeck()}}).observe(pl)})();
+
+/* Praticar nas Listas de acordes I, II e III */
+(()=>{[[1,'I',CL1],[2,'II',CL2],[3,'III',CL3]].forEach(([i,r,L])=>{const b=$('#l'+i+'pract');if(b)b.addEventListener('click',()=>window.rvListPractice&&window.rvListPractice('Lista de acordes '+r,'Lista de acordes '+r,L.map(c=>({n:c.n,c}))))})})();
 
 }
 </script>
