@@ -2373,6 +2373,13 @@ document.head.appendChild(st);
 setLang(lang);
 })();
 
+/* barra superior se recolhe ao rolar para baixo e volta ao rolar para cima */
+(function(){const tb=document.querySelector('.topbar');if(!tb)return;let ly=scrollY,tk=false;
+addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=scrollY,d=y-ly;if(Math.abs(d)<6)return;
+ const busy=document.activeElement&&document.activeElement.id==='qsrch'||(document.getElementById('qres')&&!document.getElementById('qres').hidden);
+ if(d>0&&y>90&&!busy)tb.classList.add('tbhide');else if(d<0)tb.classList.remove('tbhide');ly=y})},{passive:true});
+const st=document.createElement('style');st.textContent='.topbar{transition:transform .28s ease}.topbar.tbhide{transform:translateY(-110%)}';document.head.appendChild(st)})();
+
 }
 </script>
 </body></html>
