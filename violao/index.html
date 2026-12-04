@@ -880,6 +880,12 @@ html[data-ui=light] #v-repertorio .rp-card{background-color:#000}
 .tb-n select.tb-bv{appearance:none;-webkit-appearance:none;background:none;border:0;color:#3d9bff;font:500 clamp(22px,2.2vw,28px) "Source Sans 3",sans-serif;text-align:right;text-align-last:right;cursor:pointer;padding:0 2px;min-width:2.2em}
 .tb-n select.tb-bv option{color:#111}
 main select.tb-bv,.study select.tb-bv{background:none!important;border:0!important;border-radius:0!important}
+
+/* menus de escolha: mesma identidade do menu de Estilo */
+.tbmenu.tbm-grid{min-width:0}
+.tbmenu.tbm-grid button{text-align:center;padding:9px 12px;font-variant-numeric:tabular-nums}
+.tbmenu.tbm-grid button[aria-checked=true]::after{content:''}
+.tbmenu.tbm-grid button[aria-checked=true]{box-shadow:inset 0 0 0 1px rgba(236,220,188,.5)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1715,13 +1721,14 @@ function tbHTML(){return '<div class="tbar"><button class="tb-c tb-sty" aria-lab
 '<div class="tb-c tb-n"><span class="tb-v tb-rv">1</span><span class="tb-ud"><button data-k="rep" data-d="1" aria-label="Mais repetições">'+UPI+'</button><button data-k="rep" data-d="-1" aria-label="Menos repetições">'+DNI+'</button></span><small>Repetições</small></div>'+
 '<div class="tb-c tb-n"><select class="tb-v tb-bv" aria-label="Andamento">'+tbBpmOpts(60)+'</select><span class="tb-ud"><button data-k="bpm" data-d="1" aria-label="Mais rápido">'+UPI+'</button><button data-k="bpm" data-d="-1" aria-label="Mais devagar">'+DNI+'</button></span><small>Andamento</small></div>'+
 '<label class="tb-c tb-key"><select class="tb-ks" aria-label="Tonalidade">'+Array.from({length:12},(_,i)=>'<option value="'+i+'">'+kname(i)+'</option>').join('')+'</select><small>Tom</small></label></div>'}
-function tbMenuClose(){const m=document.getElementById('tbmenu');if(m)m.remove();document.removeEventListener('pointerdown',tbMenuOut,true);window.removeEventListener('scroll',tbMenuClose,true);window.removeEventListener('resize',tbMenuClose)}
-function tbMenuOut(e){const m=document.getElementById('tbmenu');if(m&&!m.contains(e.target)&&!e.target.closest('.tb-sty'))tbMenuClose()}
-function tbMenu(btn,names,cur,pick){if(document.getElementById('tbmenu')){tbMenuClose();return}const m=document.createElement('div');m.id='tbmenu';m.className='tbmenu';m.setAttribute('role','menu');
+function tbMenuClose(){const m=document.getElementById('tbmenu');if(m)m.remove();document.removeEventListener('pointerdown',tbMenuOut,true);window.removeEventListener('scroll',tbMenuScroll,true);window.removeEventListener('resize',tbMenuClose)}
+function tbMenuOut(e){const m=document.getElementById('tbmenu');if(m&&!m.contains(e.target)&&!e.target.closest('.tb-sty,.ui-pick'))tbMenuClose()}
+function tbMenu(btn,names,cur,pick,cols){if(document.getElementById('tbmenu')){tbMenuClose();return}const m=document.createElement('div');m.id='tbmenu';m.className='tbmenu'+(cols?' tbm-grid':'');if(cols)m.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';m.setAttribute('role','menu');
 m.innerHTML=names.map((n,i)=>'<button role="menuitemradio" aria-checked="'+(i===cur)+'" data-i="'+i+'">'+esc(niceName(n))+'</button>').join('');document.body.appendChild(m);
-const r=btn.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;let x=Math.max(8,Math.min(innerWidth-mw-8,r.left+r.width/2-mw/2)),y=r.bottom+6;if(y+mh>innerHeight-8)y=Math.max(8,r.top-mh-6);m.style.left=x+'px';m.style.top=y+'px';
+const r=btn.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;let x=Math.max(8,Math.min(innerWidth-mw-8,r.left+r.width/2-mw/2)),y=r.bottom+6;if(y+mh>innerHeight-8)y=Math.max(8,r.top-mh-6);m.style.left=x+'px';m.style.top=y+'px';const ck=m.querySelector('[aria-checked=true]');if(ck&&m.scrollHeight>m.clientHeight)m.scrollTop=ck.offsetTop-m.clientHeight/2+ck.offsetHeight/2;
 m.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;tbMenuClose();pick(+b.dataset.i)};
-setTimeout(()=>{document.addEventListener('pointerdown',tbMenuOut,true);window.addEventListener('scroll',tbMenuClose,true);window.addEventListener('resize',tbMenuClose)},0)}
+setTimeout(()=>{document.addEventListener('pointerdown',tbMenuOut,true);window.addEventListener('scroll',tbMenuScroll,true);window.addEventListener('resize',tbMenuClose)},0)}
+function tbMenuScroll(e){const t=e.target;if(t&&t.closest&&t.closest('#tbmenu'))return;tbMenuClose()}
 function makeTB(sel,cfg){const roots=[...document.querySelectorAll(sel)];roots.forEach(r=>r.innerHTML=tbHTML());
 const T={reps:1,acc:0,t0:0,iv:0,ending:false},all=q=>roots.flatMap(r=>[...r.querySelectorAll(q)]);
 const fmt=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -2169,6 +2176,15 @@ syncBtns()})();
 /* cada prática sempre começa com 1 repetição */
 (function(){const TBS=()=>[window.RTB,window.DTB,window.STB,window.CTB].filter(Boolean);
 document.querySelectorAll('.study,#cvprac').forEach(el=>{let was=el.hidden;new MutationObserver(()=>{if(was&&!el.hidden)TBS().forEach(T=>{if(!T.ending&&!(document.querySelector('.tb-play.on'))){T.reps=1;T.sync()}});was=el.hidden}).observe(el,{attributes:true,attributeFilter:['hidden']})})})();
+
+/* todas as listas de escolha (Tom, Andamento, Timbre, Escala...) abrem no mesmo menu escuro do Estilo */
+(function(){function open(sel){const o=[...sel.options].filter(x=>!x.hidden&&!x.disabled);if(!o.length)return;const cur=o.findIndex(x=>x.value===sel.value);
+ const cols=sel.classList.contains('tb-ks')?4:sel.classList.contains('tb-bv')?4:0;
+ tbMenu(sel,o.map(x=>x.textContent),cur,i=>{if(sel.value!==o[i].value){sel.value=o[i].value;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}},cols)}
+const blk=e=>{const sel=e.target.closest&&e.target.closest('select');if(!sel||sel.multiple||sel.size>1)return null;return sel};
+document.addEventListener('mousedown',e=>{const sel=blk(e);if(!sel||e.button!==0)return;e.preventDefault();sel.classList.add('ui-pick');open(sel)},true);
+document.addEventListener('touchstart',e=>{const sel=blk(e);if(!sel)return;e.preventDefault();sel.classList.add('ui-pick');open(sel)},{capture:true,passive:false});
+document.addEventListener('keydown',e=>{const sel=blk(e);if(!sel)return;if(e.key===' '||e.key==='Enter'||(e.altKey&&e.key==='ArrowDown')){e.preventDefault();sel.classList.add('ui-pick');open(sel)}},true)})();
 
 }
 </script>
