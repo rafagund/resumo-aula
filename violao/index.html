@@ -1723,7 +1723,7 @@ const r=btn.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;let x=Mat
 m.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;tbMenuClose();pick(+b.dataset.i)};
 setTimeout(()=>{document.addEventListener('pointerdown',tbMenuOut,true);window.addEventListener('scroll',tbMenuClose,true);window.addEventListener('resize',tbMenuClose)},0)}
 function makeTB(sel,cfg){const roots=[...document.querySelectorAll(sel)];roots.forEach(r=>r.innerHTML=tbHTML());
-const T={reps:store.get('reps_'+cfg.id,0),acc:0,t0:0,iv:0,ending:false},all=q=>roots.flatMap(r=>[...r.querySelectorAll(q)]);
+const T={reps:1,acc:0,t0:0,iv:0,ending:false},all=q=>roots.flatMap(r=>[...r.querySelectorAll(q)]);
 const fmt=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 T.tick=()=>{const s=T.acc+(T.t0?(performance.now()-T.t0)/1000:0);all('.tb-time').forEach(e=>e.textContent=fmt(s))};
 T.sync=()=>{const on=cfg.playing();all('.tb-sv').forEach(e=>e.textContent=niceName(cfg.style()));all('.tb-rv').forEach(e=>e.textContent=T.reps?T.reps:'∞');all('.tb-bv').forEach(e=>{const v=cfg.bpm();if(![...e.options].some(o=>+o.value===v))e.innerHTML=tbBpmOpts(v);e.value=String(v)});all('.tb-ks').forEach(s=>s.value=String((cfg.key()%12+12)%12));
@@ -2165,6 +2165,10 @@ pkC.addEventListener('click',e=>{const b=e.target.closest('[data-k]'),it=cvList[
 function sync(){syncBtns();markM();pickM();if(selM)showM(false);markC()}
 $('#mclose').addEventListener('click',()=>{edit=false;selM=null;sync()});$('#cvclose').addEventListener('click',()=>{edit=false;selC=false;sync()});
 syncBtns()})();
+
+/* cada prática sempre começa com 1 repetição */
+(function(){const TBS=()=>[window.RTB,window.DTB,window.STB,window.CTB].filter(Boolean);
+document.querySelectorAll('.study,#cvprac').forEach(el=>{let was=el.hidden;new MutationObserver(()=>{if(was&&!el.hidden)TBS().forEach(T=>{if(!T.ending&&!(document.querySelector('.tb-play.on'))){T.reps=1;T.sync()}});was=el.hidden}).observe(el,{attributes:true,attributeFilter:['hidden']})})})();
 
 }
 </script>
