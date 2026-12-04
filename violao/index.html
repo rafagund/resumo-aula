@@ -2447,6 +2447,9 @@ const up=()=>{raf=0;let h=0;for(const x of [innerWidth/2,innerWidth/3]){for(cons
  document.documentElement.style.setProperty('--dockh',h+'px')};
 const q=()=>{if(!raf)raf=requestAnimationFrame(up)};up();addEventListener('resize',q);addEventListener('scroll',q,{passive:true});document.addEventListener('click',()=>setTimeout(q,350));setTimeout(up,600)})();
 
+/* na prática de escala o primeiro item é a Escala, não o Estilo */
+(()=>{const l=document.querySelector('#sttb .tb-sty small');if(l)l.textContent='Escala'})();
+
 }
 </script>
 </body></html>
