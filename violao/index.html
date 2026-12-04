@@ -903,6 +903,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 /* campo harmônico */
 #v-quintas .ch-modes{justify-content:center;margin:0 auto 6px}
 #v-quintas .cq-field button b{white-space:nowrap;font-size:15px}
+
+#v-quintas .ch-prac{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+#v-quintas .ch-prac .practice{margin:0}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1415,7 +1418,19 @@ function shapeToC(sh,n){const rk=sh.rel[0]===null?1:0,fr=sh.rel.map(r=>r===null?
 return {fr,fg:sh.fg.map((g,k)=>sh.rel[k]===null||(g===1&&k!==rk)?'':g),start:n,barre:{f:n,a:rk,b:5},root:[rk],bass:rk,ima:[3,4,5]}}
 function diagram(sh,n){return chd(shapeToC(sh,n),cname(sh,n))}
 /* formas alternativas do mesmo acorde (aberto / pestana forma de Mi / forma de Lá), escolha salva por acorde */
-function chParse(n){const m=String(n).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!m)return null;return{pc:(({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[m[1]]+(m[2]==='#'||m[2]==='♯'?1:m[2]?-1:0)+12)%12,q:m[3]}}
+function chParse(n){const m=String(n).match(/^([A-G])([#b♭♯]*)(.*)$/);if(!m)return null;let a=0;for(const x of m[2])a+=(x==='#'||x==='♯')?1:-1;return{pc:(({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[m[1]]+a+24)%12,q:m[3]}}
+/* sequência genérica (campo harmônico) para o estudo de mudanças */
+function vName(nm,base){const k=chOv('m',nm);if(!k)return base;const a=chAlts(nm,base).find(x=>x.k===k);return a?a.c:base}
+function voiceFor(nm){const p=chParse(nm);if(!p)return shapeToC(SH[0],1);
+ const o=[...CL1,...CL3,...CL2.filter(x=>x.n!=='F'&&x.n!=='Bm')].find(x=>{const q=chParse(x.n);return q&&q.pc===p.pc&&q.q===p.q});if(o)return o;
+ const V={'':[0,[0,2,2,1,0,0],[1,3,4,2,1,1],1],'m':[0,[0,2,2,0,0,0],[1,3,4,1,1,1],1],'7':[0,[0,2,0,1,0,0],[1,3,1,2,1,1],1],'m7':[0,[0,2,0,0,0,0],[1,3,1,1,1,1],1],'7M':[0,[0,null,1,1,0,null],[1,'',3,4,2,''],0],'m7(♭5)':[0,[0,null,0,0,-1,null],[2,'',3,4,1,''],0],'°7':[0,[0,null,-1,0,-1,null],[2,'',1,3,1,''],0],'m(7M)':[0,[0,null,1,0,0,null],[1,'',3,2,2,''],0],'7M(♯5)':[0,[0,null,1,1,1,null],[1,'',2,3,4,''],0],'°':[1,[null,0,1,2,1,null],['',1,2,4,3,''],0],'+':[1,[null,0,-1,-2,-2,null],['',4,3,1,1,''],0]};
+ const v=V[p.q]||V[p.q.replace('b','♭').replace('#','♯')]||V[''],rs=v[0];let r=((p.pc-OPEN[rs])%12+12)%12;const mn=Math.min(...v[1].filter(x=>x!==null));while(r+mn<1)r+=12;
+ const fr=v[1].map(x=>x===null?null:r+x),st=Math.min(...fr.filter(x=>x));
+ return {fr,fg:v[2].map((g,k)=>v[3]&&g===1&&k!==rs?'':g),start:st,barre:v[3]?{f:r,a:rs,b:5}:null,root:[rs],bass:rs,ima:[3,4,5]}}
+function dItems(){if(dCust)return dCust.names.map(n=>{const nm=trName(n,dOff),base=voiceFor(nm);return{n:nm,base,c:vName(nm,base)}});
+ return PCc().map(([id,n])=>{const sh=SH.find(s=>s.id===id),nm=cname(sh,n),base=shapeToC(sh,n);return{n:nm,base,c:vName(nm,base),sh,f:n}})}
+function dLabel(){return dCust?trName(dCust.ton,dOff)+' '+dCust.mode:''}
+
 function chAlts(name,base){const p=chParse(name),L=[];if(base)L.push({k:'base',lab:'Padrão',c:base});if(!p)return L;
 [...CL1,...CL2,...CL3].forEach(o=>{const q=chParse(o.n);if(q&&q.pc===p.pc&&q.q===p.q)L.push({k:'o:'+o.n,lab:'Aberto',c:o})});
 SH.forEach(sh=>{if(sh.q!==p.q)return;const n=((p.pc-sh.base)%12+12)%12;if(n<1)return;L.push({k:'sh:'+sh.id,lab:'Pestana em '+ROM[n]+' · forma de '+sh.f,c:shapeToC(sh,n)})});
@@ -1573,25 +1588,26 @@ const PRE=[
 {l:'Bm · G · D · A',c:[['Am',2],['E',3],['A',5],['E',5]]},
 {l:'F#m · D · A · E',c:[['Em',2],['A',5],['E',5],['A',7]]},
 {l:'C#m · A · E · B',c:[['Am',4],['E',5],['A',7],['E',7]]}];
-let dOff=store.get('doff',0),dLastCi=0;const dBase=()=>{const p=PRE[dpre]||PRE[0],[id,n]=p.c[0],sh=SH.find(x=>x.id===id);return OPEN[sh.rel[0]===null?1:0]+n};const PCc=()=>(PRE[dpre]||PRE[0]).c.map(([id,n])=>[id,((n-1+dOff)%12+12)%12+1]);
+let dCust=null,dOff=store.get('doff',0),dLastCi=0;const dBase=()=>{if(dCust)return 48+chParse(dCust.ton).pc;const p=PRE[dpre]||PRE[0],[id,n]=p.c[0],sh=SH.find(x=>x.id===id);return OPEN[sh.rel[0]===null?1:0]+n};const PCc=()=>(PRE[dpre]||PRE[0]).c.map(([id,n])=>[id,((n-1+dOff)%12+12)%12+1]);
 let dpre=store.get('dpre',0),dplaying=false,dtimer=0,dbeat=0,dnextT=0,dq=[],draf=0,dbpm=store.get('dbpm',60);
 $('#drbpm').value=dbpm;$('#dobpm').textContent=dbpm;
 const STYLE={0:'Rock',1:'Pop',2:'Pop',3:'Rock'};if(!(dpre<PRE.length))dpre=0;
 function chordHTML(c){const m=String(c).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!m)return esc(c);const acc=m[2]==='#'||m[2]==='♯'?'♯':m[2]?'♭':'';return '<span class="cs" data-ch="'+esc(c)+'">'+m[1]+(acc?'<sup>'+acc+'</sup>':'')+(m[3]?'<sub>'+esc(m[3])+'</sub>':'')+'</span>'}
 const SIM='<svg class="sim" viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#111"/><circle cx="31" cy="30" r="4.2" fill="#111"/><path d="M6 37L30 3h6L12 37z" fill="#111"/></svg>';
-function drillBars(){const p=PRE[dpre]||PRE[0],per=+$('#dper').value,total=PCc().length*per,nb=Math.ceil(total/4),bars=[];
-for(let k=0;k<nb;k++){const ch=[];for(let t=4*k;t<4*k+4&&t<total;t++)if(t%per===0){const [id,n]=PCc()[t/per];ch.push(cname(SH.find(s=>s.id===id),n))}bars.push(ch)}return bars}
+function drillBars(){const p=PRE[dpre]||PRE[0],per=+$('#dper').value,L=dItems(),total=L.length*per,nb=Math.ceil(total/4),bars=[];
+for(let k=0;k<nb;k++){const ch=[];for(let t=4*k;t<4*k+4&&t<total;t++)if(t%per===0){ch.push(L[t/per].n)}bars.push(ch)}return bars}
 function renderChart(){const bars=drillBars(),rows=[];for(let i=0;i<bars.length;i+=4)rows.push(bars.slice(i,i+4));const SW='<svg viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#fff"/><circle cx="31" cy="30" r="4.2" fill="#fff"/><path d="M6 37L30 3h6L12 37z" fill="#fff"/></svg>';
-let o='<div class="cvph"><span>Exercício de Mudança '+(dpre+1)+' · '+esc(STYLE[dpre]||'Rock')+'</span><b>'+bars.length+' compassos</b></div>';
+let o='<div class="cvph"><span>'+(dCust?'Campo harmônico · '+esc(dLabel()):'Exercício de Mudança '+(dpre+1)+' · '+esc(STYLE[dpre]||'Rock'))+'</span><b>'+bars.length+' compassos</b></div>';
 rows.forEach((r,ri)=>{const last=ri===rows.length-1;o+='<div class="cvrow">'+(ri===0?'<div class="cvts">4<i></i>4</div>':'<div class="cvts cvts0"></div>');
 for(let j=0;j<4;j++){const bi=ri*4+j,ch=r[j],le=j===3&&last;if(!ch){o+='<div class="cvbar'+(le?' cvle':'')+'"></div>';continue}
 o+='<div class="cvbar'+(ch.length>1?' two':'')+(le?' cvle':'')+'" data-bar="'+bi+'">'+(ch.length?ch.map(chordHTML).join('<span style="width:.3em"></span>'):SW)+'</div>'}
 o+=last?'<div class="cvend"><svg viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M4 2l12 10v76L4 98" fill="none" stroke="#e0533f" stroke-width="3.5"/><circle cx="9" cy="42" r="3.2" fill="#e0533f"/><circle cx="9" cy="56" r="3.2" fill="#e0533f"/></svg></div>':'<div></div>';o+='</div>'});
 $('#dchart').innerHTML=$('#mchart').innerHTML=o}
 function markBar(i){document.querySelectorAll('#dchart [data-bar],#mchart [data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===i))}
-function renderDrill(ci){const p=PRE[dpre]||PRE[0],per=+$('#dper').value;ci=ci||0;dLastCi=ci;const [id,n]=PCc()[ci%p.c.length],sh=SH.find(s=>s.id===id),[nid,nn]=PCc()[(ci+1)%p.c.length],nsh=SH.find(s=>s.id===nid);
-const chips=PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dpre)+'">'+x.l+'</button>').join('');$('#dpre').innerHTML=chips;$('#mpre').innerHTML=chips;$('#msub').textContent=(dOff?[...new Set(drillBars().flat())].join(' · '):p.l);
-$('#dbig').innerHTML=$('#mbig').innerHTML=chd(vOf(sh,n),cname(sh,n));if(!dplaying||!$('#dchart').firstChild)renderChart();$('#dnext').innerHTML='Agora: <b>'+cname(sh,n)+'</b> · Próximo: <b>'+cname(nsh,nn)+'</b> · forma de '+nsh.f+', '+nn+'ª casa';
+function renderDrill(ci){const p=PRE[dpre]||PRE[0],per=+$('#dper').value,L=dItems();ci=ci||0;dLastCi=ci;const it=L[ci%L.length],nx=L[(ci+1)%L.length];
+if(!dCust){const chips=PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dpre)+'">'+x.l+'</button>').join('');$('#dpre').innerHTML=chips;$('#mpre').innerHTML=chips;$('#msub').textContent=(dOff?[...new Set(drillBars().flat())].join(' · '):p.l)}
+else{$('#mpre').innerHTML='';$('#msub').textContent=dLabel()+' · '+L.map(x=>x.n).join(' · ')}
+$('#dbig').innerHTML=$('#mbig').innerHTML=chd(it.c,it.n);if(!dplaying||!$('#dchart').firstChild)renderChart();$('#dnext').innerHTML='Agora: <b>'+it.n+'</b> · Próximo: <b>'+nx.n+'</b>';
 $('#dbeats').innerHTML=$('#mbeats').innerHTML=Array.from({length:per},()=>'<i></i>').join('');document.querySelectorAll('#mper button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===per))}
 $('#mpre').onclick=$('#dpre').onclick=e=>{const b=e.target.closest('[data-i]');if(b){dpre=+b.dataset.i;store.set('dpre',dpre);dstop();renderDrill(0)}};
 $('#dper').onchange=()=>{dstop();renderDrill(0)};
@@ -1604,8 +1620,8 @@ $('#mplay').onclick=()=>$('#dplay').click();
 function openM(){$('#mstudy').hidden=false;document.body.style.overflow='hidden';setDbpm(dbpm);renderDrill(0)}
 function closeM(){dstop();$('#mstudy').hidden=true;document.body.style.overflow=''}
 $('#dpract').onclick=openM;$('#mclose').onclick=closeM;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mstudy').hidden)closeM()});
-function dsched(){const per=+$('#dper').value,p=PRE[dpre];if(DTB.ending)return;const tot=p.c.length*per;while(dnextT<ac.currentTime+.12){const b=dbeat%per,ci=Math.floor(dbeat/per);if(dbeat>0&&dbeat%tot===0&&DTB.done(dbeat/tot)){DTB.end(dnextT,dstop);return}if(dclick)click(dnextT,b===0);if(b===0){const [id,n]=PCc()[ci%p.c.length];playC(vOf(SH.find(s=>s.id===id),n),dnextT)}dq.push([dnextT,b,ci,dbeat]);dnextT+=60/dbpm;dbeat++}}
-function ddraw(){const now=ac.currentTime;let last=null;while(dq.length&&dq[0][0]<=now)last=dq.shift();if(last){const [,b,ci,bt]=last;if(b===0)renderDrill(ci);const per=+$('#dper').value,tot=PRE[dpre].c.length*per;markBar(Math.floor((bt%tot)/4));for(const el of [$('#dbeats'),$('#mbeats')]){const dots=el.children;for(let i=0;i<dots.length;i++)dots[i].classList.toggle('on',i<=b)}}draf=requestAnimationFrame(ddraw)}
+function dsched(){const per=+$('#dper').value,L=dItems();if(DTB.ending)return;const tot=L.length*per;while(dnextT<ac.currentTime+.12){const b=dbeat%per,ci=Math.floor(dbeat/per);if(dbeat>0&&dbeat%tot===0&&DTB.done(dbeat/tot)){DTB.end(dnextT,dstop);return}if(dclick)click(dnextT,b===0);if(b===0){playC(L[ci%L.length].c,dnextT)}dq.push([dnextT,b,ci,dbeat]);dnextT+=60/dbpm;dbeat++}}
+function ddraw(){const now=ac.currentTime;let last=null;while(dq.length&&dq[0][0]<=now)last=dq.shift();if(last){const [,b,ci,bt]=last;if(b===0)renderDrill(ci);const per=+$('#dper').value,tot=dItems().length*per;markBar(Math.floor((bt%tot)/4));for(const el of [$('#dbeats'),$('#mbeats')]){const dots=el.children;for(let i=0;i<dots.length;i++)dots[i].classList.toggle('on',i<=b)}}draf=requestAnimationFrame(ddraw)}
 function dstop(){DTB.ending=false;if(!dplaying)return;dplaying=false;DTB.paused();markBar(-1);clearInterval(dtimer);cancelAnimationFrame(draf);$('#dtxt').textContent='Começar';$('#dicon').setAttribute('d','M5 3l12 7-12 7z');$('#micon').setAttribute('d','M6 3.5l11 6.5-11 6.5z')}
 $('#dplay').onclick=()=>{if(dplaying)return dstop();audio();ac.resume();dplaying=true;DTB.started();dbeat=0;dq=[];dnextT=ac.currentTime+.1;dtimer=setInterval(dsched,25);dsched();ddraw();$('#dtxt').textContent='Parar';$('#dicon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z');$('#micon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z')};
 
@@ -2075,7 +2091,7 @@ sv+='<text class="ctr" x="'+C+'" y="'+(C-14)+'">TONALIDADE</text><text class="ct
 const vq=mk('quintas','Campo Harmônico','Escolha o tom no ciclo e o campo: maior ou menor nos três modos (natural, harmônico e melódico). Toque num acorde para ouvir.',
 '<div class="chips ch-modes" id="ch-modes">'+[['M','Maior'],['mn','Menor natural'],['mh','Menor harmônico'],['mm','Menor melódico']].map(x=>'<button class="chip" data-m="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>').join('')+'</div>'+
 '<div class="cq-grid"><svg id="cq-svg" viewBox="0 0 520 520" role="group" aria-label="Ciclo das quintas: escolha o tom">'+sv+'</svg><div class="cq-info" id="cq-info"></div></div>');
-const $q=s=>vq.querySelector(s);let qi=+store.get('cq_i',0)||0,qm=store.get('ch_m','');if(!['M','mn','mh','mm'].includes(qm))qm=store.get('cq_q','M')==='m'?'mn':'M';
+const $q=s=>vq.querySelector(s);let chK=store.get('ch_k',3)===4?4:3,qi=+store.get('cq_i',0)||0,qm=store.get('ch_m','');if(!['M','mn','mh','mm'].includes(qm))qm=store.get('cq_q','M')==='m'?'mn':'M';
 /* campos: intervalos, tríades e tétrades (qualidade → intervalos) */
 const CF={M:{n:'maior',iv:[0,2,4,5,7,9,11],t:['','m','m','','','m','°'],t4:['7M','m7','m7','7M','7','m7','m7(♭5)'],rn:['I','ii','iii','IV','V','vi','vii°']},
 mn:{n:'menor natural',iv:[0,2,3,5,7,8,10],t:['m','°','','m','m','',''],t4:['m7','m7(♭5)','7M','m7','m7','7M','7'],rn:['i','ii°','III','iv','v','VI','VII']},
@@ -2091,11 +2107,19 @@ function qRender(){const ring=qm==='M'?'M':'m',f=CF[qm],ton=ring==='M'?MAJ[qi]:M
  const row=(L,lab)=>'<div style="display:grid;gap:8px"><span class="tllab">'+lab+'</span><div class="cq-field">'+sc.map((n,k)=>'<button data-r="'+n+'" data-q="'+L[k]+'"><b>'+n+L[k]+'</b><small>'+f.rn[k]+'</small></button>').join('')+'</div></div>';
  $q('#cq-info').innerHTML='<div><span class="tllab">Campo harmônico</span><h3>'+ton+' '+f.n+'</h3></div><dl class="cq-kv"><dt>Armadura</dt><dd>'+sig(qi)+(qi?' ('+sigList(qi)+')':'')+'</dd><dt>Relativa</dt><dd>'+rel+'</dd>'+(alt?'<dt>Enarmônica</dt><dd>'+alt+(ring==='M'?' maior':' menor')+'</dd>':'')+'</dl>'+
  '<div style="display:grid;gap:8px"><span class="tllab">Escala</span><div class="cq-scale">'+sc.map(n=>'<span>'+n+'</span>').join('')+'</div></div>'+
- row(f.t,'Tríades · toque para ouvir')+row(f.t4,'Tétrades · toque para ouvir');
+ row(f.t,'Tríades · toque para ouvir')+row(f.t4,'Tétrades · toque para ouvir')+
+ '<div class="ch-prac"><div class="chips" id="ch-kind"><button class="chip" data-k="3" aria-pressed="'+(chK===3)+'">Tríades</button><button class="chip" data-k="4" aria-pressed="'+(chK===4)+'">Tétrades</button></div><button class="practice" id="ch-pract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div>';
  store.set('cq_i',qi);store.set('ch_m',qm)}
 $q('#ch-modes').addEventListener('click',e=>{const c=e.target.closest('[data-m]');if(!c)return;qm=c.dataset.m;qRender()});
 $q('#cq-svg').addEventListener('click',e=>{const g=e.target.closest('.sg');if(!g)return;qi=+g.dataset.i;if(g.dataset.q==='M')qm='M';else if(qm==='M')qm='mn';qRender();const ton=qm==='M'?MAJ[qi]:MIN[qi];playQ(ton,qm==='M'?'':'m')});
-$q('#cq-info').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)playQ(b.dataset.r,b.dataset.q,b)});
+$q('#cq-info').addEventListener('click',e=>{const k=e.target.closest('#ch-kind [data-k]');if(k){chK=+k.dataset.k;store.set('ch_k',chK);qRender();return}
+ if(e.target.closest('#ch-pract')){chPractice();return}const b=e.target.closest('[data-r]');if(b)playQ(b.dataset.r,b.dataset.q,b)});
+/* Praticar: usa a mesma tela do Estudo de mudanças com a sequência do campo */
+let chSave=null;
+function chPractice(){const ring=qm==='M'?'M':'m',f=CF[qm],ton=ring==='M'?MAJ[qi]:MIN[qi],sc=spell(ton,f.iv),L=chK===4?f.t4:f.t;
+ try{dstop()}catch(e){}chSave={off:dOff,per:$('#dper').value};dOff=0;dCust={ton,mode:f.n,names:sc.map((n,k)=>n+L[k])};$('#dper').value='4';
+ const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Campo harmônico';openM()}
+$('#mclose').addEventListener('click',()=>{if(!chSave)return;dCust=null;dOff=chSave.off;store.set('doff',dOff);$('#dper').value=chSave.per;chSave=null;const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Estudo de mudanças';renderDrill(0)});
 qRender();
 
 /* ---------- navegação ---------- */
@@ -2179,14 +2203,14 @@ const EB=[];document.querySelectorAll('#mtb .tbar,#dtb .tbar,#cvtb .tbar').forEa
  const pl=bar.querySelector('.tb-time')||bar.querySelector('.tb-play');pl.after(b);EB.push(b);b.onclick=()=>{edit=!edit;if(edit){if(bar.closest('#cvtb'))selC=true;else if(!selM){const f=$('#mchart .cs[data-ch]');if(f)selM=f.dataset.ch}}sync()}});
 function syncBtns(){EB.forEach(b=>{b.setAttribute('aria-pressed',edit);b.querySelector('small').textContent=edit?'Concluir':'Editar'})}
 /* mudanças */
-function mItem(name){for(const [id,n] of PCc()){const sh=SH.find(s=>s.id===id);if(cname(sh,n)===name)return{sh,n}}return null}
+function mItem(name){return dItems().find(x=>x.n===name)||null}
 function markM(){if(selM&&!mItem(selM))selM=null;document.querySelectorAll('#mchart .cs[data-ch],#dchart .cs[data-ch]').forEach(x=>x.classList.toggle('sel',x.dataset.ch===selM));document.querySelectorAll('#mchart .cvbar,#dchart .cvbar').forEach(x=>x.classList.toggle('sel',!!(selM&&x.querySelector('.cs.sel'))))}
 function pickHTML(name,list,cur){return '<div class="shpk-h"><b>Formas de '+chordHTML(name)+'</b><small>Escolha como fazer este acorde. A escolha fica salva neste aparelho.</small></div><div class="shpk-l">'+list.map(a=>'<button type="button" data-k="'+esc(a.k)+'" aria-pressed="'+(a.k===cur)+'"><span class="shpk-d">'+chd(a.c,name)+'</span><small>'+esc(a.lab)+'</small></button>').join('')+'</div>'}
 function pickM(){if(!edit){pkM.hidden=true;return}if(!selM){pkM.hidden=false;pkM.innerHTML='<p class="shpk-hint">Toque num acorde da cifra para trocar a forma.</p>';return}
- const it=mItem(selM);if(!it){pkM.hidden=true;return}const base=shapeToC(it.sh,it.n),L=chAlts(selM,base);pkM.hidden=false;pkM.innerHTML=pickHTML(selM,L,chOv('m',selM)||'base');placeM()}
+ const it=mItem(selM);if(!it){pkM.hidden=true;return}const base=it.base,L=chAlts(selM,base);pkM.hidden=false;pkM.innerHTML=pickHTML(selM,L,chOv('m',selM)||'base');placeM()}
 function placeM(){const bar=$('#mtb .tbar');if(!bar)return;const r=bar.getBoundingClientRect();if(r.height)pkM.style.bottom=Math.max(8,innerHeight-r.top+8)+'px'}
 addEventListener('resize',()=>{if(!pkM.hidden)placeM()});
-function showM(strum){const it=mItem(selM);if(!it)return;const c=vOf(it.sh,it.n);$('#mbig').innerHTML=$('#dbig').innerHTML=chd(c,selM);if(strum&&!dplaying){audio();ac.resume();playC(c,ac.currentTime+.02)}}
+function showM(strum){const it=mItem(selM);if(!it)return;const c=it.c;$('#mbig').innerHTML=$('#dbig').innerHTML=chd(c,selM);if(strum&&!dplaying){audio();ac.resume();playC(c,ac.currentTime+.02)}}
 ['#mchart','#dchart'].forEach(id=>$(id).addEventListener('click',e=>{const x=e.target.closest('.cs[data-ch]');if(!x)return;selM=x.dataset.ch;markM();showM(true);pickM()}));
 pkM.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!selM)return;chSetOv('m',selM,b.dataset.k);showM(true);pickM()});
 const _rc=renderChart;renderChart=function(){_rc.apply(this,arguments);markM();pickM()};
