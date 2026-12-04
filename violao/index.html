@@ -929,6 +929,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 /* ciclo de tons das Escalas no computador: marrom claro mais elegante */
 @media (min-width:901px){#wheel svg>circle:first-of-type{fill:#c8a576}#wheel .seg path{stroke:rgba(74,48,24,.38)}#wheel .seg text{fill:#4b321c}#wheel .seg[aria-checked=true] path{fill:rgba(62,38,16,.5)}#wheel .seg[aria-checked=true] text{fill:#24160a}}
+
+/* Praticar sempre rente ao rodapé da tela, centralizado no conteúdo, em todas as seções */
+.prrow,.rprow{position:fixed!important;left:var(--mainc,50%);transform:translateX(-50%);width:auto!important;margin:0!important;bottom:calc(var(--dockh,0px) + 14px + env(safe-area-inset-bottom,0px))!important;z-index:30}#dpract,#epract{position:fixed!important;left:var(--mainc,50%);transform:translateX(-50%);margin:0!important;bottom:calc(var(--dockh,0px) + 14px + env(safe-area-inset-bottom,0px))!important;z-index:30}main.content{padding-bottom:calc(var(--dockh,0px) + 96px)!important}body:has(.study:not([hidden])) .prrow,body:has(.study:not([hidden])) .rprow,body:has(.study:not([hidden])) #dpract,body:has(.study:not([hidden])) #epract{visibility:hidden}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2463,6 +2466,10 @@ document.addEventListener('click',e=>{const g=hit(e);if(!g)return;e.stopPropagat
  g.classList.add('hit');setTimeout(()=>g.classList.remove('hit'),180)},true);
 ['pointerdown','mousedown','touchstart'].forEach(t=>document.addEventListener(t,e=>{if(hit(e))e.stopPropagation()},{capture:true,passive:true}));
 })();
+
+/* centro horizontal da área de conteúdo, para o Praticar fixo ficar no meio */
+(()=>{const m=document.querySelector('main.content');if(!m)return;const up=()=>{const r=m.getBoundingClientRect();document.documentElement.style.setProperty('--mainc',Math.round(r.left+r.width/2)+'px')};
+up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.addEventListener('click',()=>setTimeout(up,320));setTimeout(up,600)})();
 
 }
 </script>
