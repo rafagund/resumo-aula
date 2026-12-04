@@ -906,6 +906,7 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 #v-quintas .ch-prac{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
 #v-quintas .ch-prac .practice{margin:0}
+.cvrep{font-family:"DIN Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:min(6vw,84px);line-height:1;color:#fff;opacity:.9;display:block;text-align:center;pointer-events:none}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1600,13 +1601,14 @@ function renderChart(){const bars=drillBars(),rows=[];for(let i=0;i<bars.length;
 let o='<div class="cvph"><span>'+(dCust?'Campo harmônico · '+esc(dLabel()):'Exercício de Mudança '+(dpre+1)+' · '+esc(STYLE[dpre]||'Rock'))+'</span><b>'+bars.length+' compassos</b></div>';
 rows.forEach((r,ri)=>{const last=ri===rows.length-1;o+='<div class="cvrow">'+(ri===0?'<div class="cvts">4<i></i>4</div>':'<div class="cvts cvts0"></div>');
 for(let j=0;j<4;j++){const bi=ri*4+j,ch=r[j],le=j===3&&last;if(!ch){o+='<div class="cvbar'+(le?' cvle':'')+'"></div>';continue}
-o+='<div class="cvbar'+(ch.length>1?' two':'')+(le?' cvle':'')+'" data-bar="'+bi+'">'+(ch.length?ch.map(chordHTML).join('<span style="width:.3em"></span>'):SW)+'</div>'}
+const rp=dCust&&bi>0&&ch.length&&bars[bi-1]&&bars[bi-1].join('|')===ch.join('|');
+o+='<div class="cvbar'+(ch.length>1?' two':'')+(le?' cvle':'')+'" data-bar="'+bi+'">'+(rp?'<span class="cvrep" aria-label="Repete o acorde">%</span>':ch.length?ch.map(chordHTML).join('<span style="width:.3em"></span>'):SW)+'</div>'}
 o+=last?'<div class="cvend"><svg viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M4 2l12 10v76L4 98" fill="none" stroke="#e0533f" stroke-width="3.5"/><circle cx="9" cy="42" r="3.2" fill="#e0533f"/><circle cx="9" cy="56" r="3.2" fill="#e0533f"/></svg></div>':'<div></div>';o+='</div>'});
 $('#dchart').innerHTML=$('#mchart').innerHTML=o}
 function markBar(i){document.querySelectorAll('#dchart [data-bar],#mchart [data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===i))}
 function renderDrill(ci){const p=PRE[dpre]||PRE[0],per=+$('#dper').value,L=dItems();ci=ci||0;dLastCi=ci;const it=L[ci%L.length],nx=L[(ci+1)%L.length];
 if(!dCust){const chips=PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dpre)+'">'+x.l+'</button>').join('');$('#dpre').innerHTML=chips;$('#mpre').innerHTML=chips;$('#msub').textContent=(dOff?[...new Set(drillBars().flat())].join(' · '):p.l)}
-else{$('#mpre').innerHTML='';$('#msub').textContent=dLabel()+' · '+L.map(x=>x.n).join(' · ')}
+else{$('#mpre').innerHTML='';$('#msub').textContent=dLabel()+' · '+[...new Set(L.map(x=>x.n))].join(' · ')}
 $('#dbig').innerHTML=$('#mbig').innerHTML=chd(it.c,it.n);if(!dplaying||!$('#dchart').firstChild)renderChart();$('#dnext').innerHTML='Agora: <b>'+it.n+'</b> · Próximo: <b>'+nx.n+'</b>';
 $('#dbeats').innerHTML=$('#mbeats').innerHTML=Array.from({length:per},()=>'<i></i>').join('');document.querySelectorAll('#mper button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===per))}
 $('#mpre').onclick=$('#dpre').onclick=e=>{const b=e.target.closest('[data-i]');if(b){dpre=+b.dataset.i;store.set('dpre',dpre);dstop();renderDrill(0)}};
@@ -2117,7 +2119,7 @@ $q('#cq-info').addEventListener('click',e=>{const k=e.target.closest('#ch-kind [
 /* Praticar: usa a mesma tela do Estudo de mudanças com a sequência do campo */
 let chSave=null;
 function chPractice(){const ring=qm==='M'?'M':'m',f=CF[qm],ton=ring==='M'?MAJ[qi]:MIN[qi],sc=spell(ton,f.iv),L=chK===4?f.t4:f.t;
- try{dstop()}catch(e){}chSave={off:dOff,per:$('#dper').value};dOff=0;dCust={ton,mode:f.n,names:sc.map((n,k)=>n+L[k])};$('#dper').value='4';
+ try{dstop()}catch(e){}chSave={off:dOff,per:$('#dper').value};dOff=0;dCust={ton,mode:f.n,names:(a=>a.length%2?a.concat(a[a.length-1]):a)(sc.map((n,k)=>n+L[k]))};$('#dper').value='4';
  const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Campo harmônico';openM()}
 $('#mclose').addEventListener('click',()=>{if(!chSave)return;dCust=null;dOff=chSave.off;store.set('doff',dOff);$('#dper').value=chSave.per;chSave=null;const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Estudo de mudanças';renderDrill(0)});
 qRender();
