@@ -2182,6 +2182,11 @@ const t1=tab;tab=t=>{if(t==='repertorio'){try{stop();dstop();estop()}catch(e){}
 if(store.get('tab','')==='repertorio')tab('repertorio');
 })();
 
+/* títulos dos ritmos em grafia normal (os chips seguem em caixa alta) */
+(function(){const NICE={'COUNTRY':'Country','VALSA':'Valsa','GUARÂNIA':'Guarânia','POP':'Pop','BALADA POP':'Balada Pop','ROCK':'Rock','FUNK':'Funk','REGGAE':'Reggae','BAIÃO':'Baião','VANERA':'Vanera','FUNK-SOUL':'Funk-Soul','BOSSA NOVA':'Bossa Nova'};
+const nice=t=>NICE[t]||(t===t.toUpperCase()&&/[A-ZÀ-Ú]/.test(t)?t.toLowerCase().replace(/(^|[\s-])(\S)/g,(m,a,c)=>a+c.toUpperCase()):t);
+['sname','rsttl'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const fix=()=>{const t=el.textContent,n=nice(t);if(n!==t)el.textContent=n};new MutationObserver(fix).observe(el,{childList:true,characterData:true,subtree:true});fix()})})();
+
 }
 </script>
 </body></html>
