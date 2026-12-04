@@ -927,11 +927,12 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 /* bolinha do dedo toca só a nota */
 .fgn{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .12s}.fgn:hover{transform:scale(1.12)}.fgn.hit{transform:scale(1.3)}
 
-/* ciclo de tons das Escalas no computador: marrom claro mais elegante */
-@media (min-width:901px){#wheel svg>circle:first-of-type{fill:#c8a576}#wheel .seg path{stroke:rgba(74,48,24,.38)}#wheel .seg text{fill:#4b321c}#wheel .seg[aria-checked=true] path{fill:rgba(62,38,16,.5)}#wheel .seg[aria-checked=true] text{fill:#24160a}}
 
 /* Praticar sempre rente ao rodapé da tela, centralizado no conteúdo, em todas as seções */
 .prrow,.rprow{position:fixed!important;left:var(--mainc,50%);transform:translateX(-50%);width:auto!important;margin:0!important;bottom:calc(var(--dockh,0px) + 14px + env(safe-area-inset-bottom,0px))!important;z-index:30}#dpract,#epract{position:fixed!important;left:var(--mainc,50%);transform:translateX(-50%);margin:0!important;bottom:calc(var(--dockh,0px) + 14px + env(safe-area-inset-bottom,0px))!important;z-index:30}main.content{padding-bottom:calc(var(--dockh,0px) + 96px)!important}body:has(.study:not([hidden])) .prrow,body:has(.study:not([hidden])) .rprow,body:has(.study:not([hidden])) #dpract,body:has(.study:not([hidden])) #epract{visibility:hidden}
+
+/* ciclo de tons das Escalas no mesmo estilo do ciclo das quintas do Campo Harmônico */
+#wheel svg>circle:first-of-type{fill:var(--bg)!important;filter:none!important}#wheel svg>circle:nth-of-type(2){fill:var(--bg)!important}#wheel svg>circle[fill=none]{stroke:transparent!important}#wheel .seg path{fill:rgba(255,255,255,.05)!important;stroke:var(--bg)!important;stroke-width:3!important;transition:fill .15s}#wheel .seg:hover path{fill:rgba(255,255,255,.12)!important}#wheel .seg.nb path{fill:rgba(220,196,156,.22)!important}#wheel .seg[aria-checked=true] path{fill:var(--acc,#dcc8a6)!important}#wheel .seg text{fill:var(--fg,#f2f2f2)!important}#wheel .seg[aria-checked=true] text{fill:var(--wood-ink,#2a1d10)!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1688,8 +1689,8 @@ function arc(cx,cy,r0,r1,a0,a1){const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a
 return 'M'+x0+' '+y0+'A'+r1+' '+r1+' 0 0 1 '+x1+' '+y1+'L'+x2+' '+y2+'A'+r0+' '+r0+' 0 0 0 '+x3+' '+y3+'Z'}
 function drawWheel(){const C=150,R1=146,R0=92;let o='<svg viewBox="0 0 300 300" role="radiogroup" aria-label="Tom">';
 o+='<circle cx="'+C+'" cy="'+C+'" r="'+R1+'" fill="#dcc196" filter="url(#grainR)"/><circle cx="'+C+'" cy="'+C+'" r="'+R0+'" fill="#000"/>';
-FIFTHS.forEach((pc,i)=>{const a=(-90+i*30-15)*Math.PI/180,b=(-90+i*30+15)*Math.PI/180,m=(-90+i*30)*Math.PI/180,rr=(R0+R1)/2,x=C+rr*Math.cos(m),y=C+rr*Math.sin(m),on=pc===ekey,lab=WL[pc];
-o+='<g class="seg" data-pc="'+pc+'" role="radio" aria-checked="'+on+'" tabindex="0" aria-label="'+lab.join(' / ')+'"><path d="'+arc(C,C,R0,R1,a,b)+'" fill="'+(on?'rgba(70,45,20,.42)':'rgba(0,0,0,0)')+'" stroke="rgba(90,62,34,.35)" stroke-width="1"/>';
+const ki=FIFTHS.indexOf(ekey);FIFTHS.forEach((pc,i)=>{const nb=i===(ki+1)%12||i===(ki+11)%12,a=(-90+i*30-15)*Math.PI/180,b=(-90+i*30+15)*Math.PI/180,m=(-90+i*30)*Math.PI/180,rr=(R0+R1)/2,x=C+rr*Math.cos(m),y=C+rr*Math.sin(m),on=pc===ekey,lab=WL[pc];
+o+='<g class="seg'+(nb?' nb':'')+'" data-pc="'+pc+'" role="radio" aria-checked="'+on+'" tabindex="0" aria-label="'+lab.join(' / ')+'"><path d="'+arc(C,C,R0,R1,a,b)+'" fill="'+(on?'rgba(70,45,20,.42)':'rgba(0,0,0,0)')+'" stroke="rgba(90,62,34,.35)" stroke-width="1"/>';
 if(lab.length===1)o+='<text x="'+x+'" y="'+(y+8)+'" text-anchor="middle" font-size="23" font-weight="700" fill="'+(on?'#2a1a0c':'#5a4128')+'">'+lab[0]+'</text>';
 else o+='<text x="'+x+'" y="'+(y-3)+'" text-anchor="middle" font-size="16" font-weight="700" fill="'+(on?'#2a1a0c':'#5a4128')+'">'+lab[0]+'</text><text x="'+x+'" y="'+(y+15)+'" text-anchor="middle" font-size="16" font-weight="700" fill="'+(on?'#2a1a0c':'#5a4128')+'">'+lab[1]+'</text>';
 o+='</g>'});
