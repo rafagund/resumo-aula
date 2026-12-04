@@ -2157,7 +2157,7 @@ function qRender(){const ring=qm==='M'?'M':'m',f=CF[qm],ton=ring==='M'?MAJ[qi]:M
  const row=(L,lab)=>'<div style="display:grid;gap:8px"><span class="tllab">'+lab+'</span><div class="cq-field">'+sc.map((n,k)=>'<button data-r="'+n+'" data-q="'+L[k]+'"><b>'+n+L[k]+'</b><small>'+f.rn[k]+'</small></button>').join('')+'</div></div>';
  $q('#cq-info').innerHTML='<div><span class="tllab">Campo Harmônico</span><h3>'+ton+' '+f.n+'</h3></div><dl class="cq-kv"><dt>Armadura</dt><dd>'+sig(qi)+(qi?' ('+sigList(qi)+')':'')+'</dd><dt>Relativa</dt><dd>'+rel+'</dd>'+(alt?'<dt>Enarmônica</dt><dd>'+alt+(ring==='M'?' maior':' menor')+'</dd>':'')+'</dl>'+
  '<div style="display:grid;gap:8px"><span class="tllab">Escala</span><div class="cq-scale">'+sc.map(n=>'<span>'+n+'</span>').join('')+'</div></div>'+
- row(f.t,'Tríades · toque para ouvir')+row(f.t4,'Tétrades · toque para ouvir')+
+ (chK===4?row(f.t4,'Tétrades · toque para ouvir'):row(f.t,'Tríades · toque para ouvir'))+
  '<div class="ch-prac"><div class="chips" id="ch-kind"><button class="chip" data-k="3" aria-pressed="'+(chK===3)+'">Tríades</button><button class="chip" data-k="4" aria-pressed="'+(chK===4)+'">Tétrades</button></div></div>';
  store.set('cq_i',qi);store.set('ch_m',qm)}
 $q('#ch-modes').addEventListener('click',e=>{const c=e.target.closest('[data-m]');if(!c)return;qm=c.dataset.m;qRender()});
