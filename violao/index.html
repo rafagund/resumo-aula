@@ -1292,7 +1292,7 @@ else if(tok.s==='B'){pluckK(48,t,.28*a,1.3);[55,60,64].forEach(m=>pluckK(m,t,.16
 /* ---------- sequenciador ---------- */
 let playing=false,timer=null,nextT=0,step=0,queue=[],raf=0,useClick=store.get('click',true);
 $('#bclick').setAttribute('aria-pressed',useClick);
-function schedule(){const sd=60/bpm/cur.sub;if(RTB.ending)return;while(nextT<ac.currentTime+.12){const i=step%cur.pat.length,tok=cur.pat[i];if(i===0&&step>0&&RTB.done(step/cur.pat.length)){RTB.end(nextT,stop);return}if(tok.s!=='-')hit(nextT,tok);if(useClick&&i%cur.sub===0)click(nextT,i===0);queue.push([nextT,i]);nextT+=sd;step++}}
+function schedule(){const sd=60/bpm/cur.sub;if(RTB.ending)return;const n=rBeats(),L=n*cur.sub;while(nextT<ac.currentTime+.12){const i=step%L,pi=i%cur.pat.length,tok=cur.pat[pi];if(i===0&&step>0&&RTB.done(step/L)){RTB.end(nextT,stop);return}if(tok.s!=='-')hit(nextT,tok);if(useClick&&i%cur.sub===0)click(nextT,i===0||(n===6&&i===3*cur.sub));queue.push([nextT,pi]);nextT+=sd;step++}}
 function draw(){const now=ac.currentTime;let idx=-1;while(queue.length&&queue[0][0]<=now){idx=queue.shift()[1]}
 if(idx>=0){const s=$('#bar').children;for(const el of s)el.classList.remove('on');if(s[idx])s[idx].classList.add('on')}raf=requestAnimationFrame(draw)}
 function start(){audio();ac.resume();playing=true;RTB.started();step=0;queue=[];nextT=ac.currentTime+.08;timer=setInterval(schedule,25);schedule();draw();$('#ptxt').textContent='Parar';$('#bplay').classList.add('on');$('#bplay').setAttribute('aria-label','Parar');$('#picon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z')}
@@ -1552,7 +1552,7 @@ const cvBase=()=>{const c=cvList[cvI].c,r=(c.root&&c.root.length)?c.root[0]:(c.b
 const cvC=()=>{const c=cvList[cvI].c;if(!cvOff)return c;return Object.assign({},c,{fr:c.fr.map(f=>f===null?null:f+cvOff),capo:cvOff,barre:c.barre?Object.assign({},c.barre,{f:c.barre.f+cvOff}):null})};
 function cvStrum(){const c=cvC();audio();ac.resume();let t=ac.currentTime+.02,k=0;c.fr.forEach((fr,i)=>{if(fr===null)return;pluck(OPEN[i]+fr,t+k*.035,.14,1.8);k++})}
 function cvArp(){const c=cvC();audio();ac.resume();let t=ac.currentTime+.02;const ord=c.bass!=null&&c.ima?[c.bass,...c.ima,...c.ima.slice(0,-1).reverse()]:c.fr.map((f,i)=>i).filter(i=>c.fr[i]!==null);ord.forEach((i,j)=>{if(c.fr[i]!==null)pluck(OPEN[i]+c.fr[i],t+j*.22,.16,1.4)})}
-function cvRender(){const it=cvList[cvI];$('#cvname').textContent=trName(it.n,cvOff);$('#cvfull').textContent=cvOff?'Forma de '+it.n+' · capo na '+cvOff+'ª casa':(it.full||'');$('#cvsvg').setAttribute('viewBox','270 -138 610 276');$('#cvsvg').innerHTML=hnk(cvC());if(window.__ctb)CTB.sync();const nx=cvList[(cvI+1)%cvList.length];$('#cvpos').innerHTML='<span>'+esc(trName(nx.n,cvOff))+'</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';$('#cvarp').innerHTML=$('#cvpos').innerHTML;const nk=document.querySelector('.cvneck');requestAnimationFrame(()=>{nk.scrollLeft=nk.scrollWidth})}
+function cvRender(){const it=cvList[cvI];$('#cvname').textContent=trName(it.n,cvOff);$('#cvfull').textContent=cvOff?'Forma de '+it.n+' · capo na '+cvOff+'ª casa':(it.full||'');$('#cvsvg').setAttribute('viewBox','225 -138 655 276');$('#cvsvg').innerHTML=hnk(cvC());if(window.__ctb)CTB.sync();const nx=cvList[(cvI+1)%cvList.length];$('#cvpos').innerHTML='<span>'+esc(trName(nx.n,cvOff))+'</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';$('#cvarp').innerHTML=$('#cvpos').innerHTML;const nk=document.querySelector('.cvneck');requestAnimationFrame(()=>{nk.scrollLeft=nk.scrollWidth})}
 function cvOpen(list,i){cvList=list;cvI=i;cvOff=0;$('#cvprac').hidden=true;$('#cvpr').setAttribute('aria-expanded','false');$('#cview').hidden=false;document.body.style.overflow='hidden';cvRender();cvStrum()}
 function cvClose(){cvpStop();$('#cview').hidden=true;document.body.style.overflow=''}
 function cvGo(d){const was=cvp.on;cvpStop();cvI=(cvI+d+cvList.length)%cvList.length;cvRender();cvChart();if(was)$('#cvpplay').click();else cvStrum()}
@@ -1563,9 +1563,9 @@ document.addEventListener('keydown',e=>{if($('#cview').hidden)return;if(e.key===
 const SIMW='<svg viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#fff"/><circle cx="31" cy="30" r="4.2" fill="#fff"/><path d="M6 37L30 3h6L12 37z" fill="#fff"/></svg>';
 const CVS=()=>[{id:'acorde',name:'Acorde'}].concat(R.filter(r=>(r.g||'rit')==='rit'));
 let cvp={sty:store.get('cvsty','acorde'),on:false,bpm:store.get('cvbpm',60),click:store.get('cvclick',true),str:store.get('cvstr',false),beat:0,t:0,tm:0,raf:0,q:[]};
-function cvChart(){const it=cvList[cvI];if(!it)return;let o='<div class="cvph"><span>Exercício · '+esc(it.full||'')+(cvOff?' · capo '+cvOff:'')+'</span><b>4 compassos</b></div><div class="cvrow"><div class="cvts">4<i></i>4</div>';
+function cvChart(){const it=cvList[cvI];if(!it)return;let o='<div class="cvph"><span>Exercício · '+esc(it.full||'')+(cvOff?' · capo '+cvOff:'')+'</span><b>4 compassos</b></div><div class="cvrow"><div class="cvts">'+mNum()+'<i></i>'+mDen()+'</div>';
 for(let b=0;b<4;b++)o+='<div class="cvbar" data-pb="'+b+'">'+(b===0?chordHTML(trName(it.n,cvOff)):SIMW)+'</div>';
-o+='<div class="cvend"><svg viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M4 2l12 10v76L4 98" fill="none" stroke="#e0533f" stroke-width="3.5"/><circle cx="9" cy="42" r="3.2" fill="#e0533f"/><circle cx="9" cy="56" r="3.2" fill="#e0533f"/></svg></div></div>';$('#cvchart').innerHTML=o}
+o+='<div class="cvend"><svg viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M4 2l12 10v76L4 98" fill="none" stroke="#e0533f" stroke-width="3.5"/><circle cx="9" cy="42" r="3.2" fill="#e0533f"/><circle cx="9" cy="56" r="3.2" fill="#e0533f"/></svg></div></div>';$('#cvchart').innerHTML=o;const bd=$('#cvbeats');if(bd&&bd.children.length!==METER)bd.innerHTML='<i></i>'.repeat(METER)}
 function cvpBpm(v){cvp.bpm=v;store.set('cvbpm',v);$('#cvobpm').textContent=v;$('#cvrbpm').value=v;document.querySelectorAll('#cvspeeds button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===v))}
 function cvpChord(t,acc){const c=cvC();let k=0;c.fr.forEach((fr,i)=>{if(fr===null)return;pluck(OPEN[i]+fr,t+k*(acc?.03:.018),acc?.14:.09,acc?1.6:.9);k++})}
 function cvpHit(t,tok){const a=tok.a?1.5:1,c=cvC(),N=[];c.fr.forEach((fr,i)=>{if(fr!==null)N.push(OPEN[i]+fr)});if(!N.length)return;const hi=N.slice(-3);
@@ -1576,9 +1576,9 @@ else if(tok.s==='p'||tok.s==='T')pluck(N[0],t,.26*a,1.3);
 else if(tok.s==='i'||tok.s==='m'||tok.s==='a')pluck(hi[{i:0,m:1,a:2}[tok.s]]??N[N.length-1],t,.22*a,1.3);
 else if(tok.s==='F')hi.forEach(m=>pluck(m,t,.15*a,.6));
 else if(tok.s==='B'){pluck(N[0],t,.26*a,1.3);hi.forEach(m=>pluck(m,t,.15*a,.6))}}
-function cvpRSched(r){const sub=r.sub,sd=60/cvp.bpm/sub;while(cvp.t<ac.currentTime+.12){const s=cvp.s,onB=s%sub===0,bt=Math.floor(s/sub);if(onB){if(bt>0&&bt%16===0&&CTB.done(bt/16)){CTB.end(cvp.t,cvpStop);return}if(cvp.click)click(cvp.t,bt%4===0);cvp.q.push([cvp.t,bt])}const tok=r.pat[s%r.pat.length];if(tok&&tok.s!=='-')cvpHit(cvp.t,tok);cvp.t+=sd;cvp.s++}}
-function cvpSched(){if(CTB.ending)return;const r=cvp.sty!=='acorde'&&R.find(x=>x.id===cvp.sty);if(r)return cvpRSched(r);while(cvp.t<ac.currentTime+.12){const b=cvp.beat%4;if(cvp.beat>0&&cvp.beat%16===0&&CTB.done(cvp.beat/16)){CTB.end(cvp.t,cvpStop);return}if(cvp.click)click(cvp.t,b===0);if(b===0)cvpChord(cvp.t,true);cvp.q.push([cvp.t,cvp.beat]);cvp.t+=60/cvp.bpm;cvp.beat++}}
-function cvpDraw(){const now=ac.currentTime;let last=null;while(cvp.q.length&&cvp.q[0][0]<=now)last=cvp.q.shift();if(last){const bt=last[1],bar=Math.floor(bt/4)%4,b=bt%4;document.querySelectorAll('#cvchart .cvbar').forEach(x=>x.classList.toggle('on',+x.dataset.pb===bar));[...$('#cvbeats').children].forEach((d,i)=>d.classList.toggle('on',i<=b))}cvp.raf=requestAnimationFrame(cvpDraw)}
+function cvpRSched(r){const sub=r.sub,sd=60/cvp.bpm/sub,n=METER;while(cvp.t<ac.currentTime+.12){const s=cvp.s,onB=s%sub===0,bt=Math.floor(s/sub);if(onB){if(bt>0&&bt%(4*n)===0&&CTB.done(bt/(4*n))){CTB.end(cvp.t,cvpStop);return}if(cvp.click)click(cvp.t,bt%n===0);cvp.q.push([cvp.t,bt])}const tok=r.pat[(s%(n*sub))%r.pat.length];if(tok&&tok.s!=='-')cvpHit(cvp.t,tok);cvp.t+=sd;cvp.s++}}
+function cvpSched(){if(CTB.ending)return;const r=cvp.sty!=='acorde'&&R.find(x=>x.id===cvp.sty);if(r)return cvpRSched(r);const n=METER;while(cvp.t<ac.currentTime+.12){const b=cvp.beat%n;if(cvp.beat>0&&cvp.beat%(4*n)===0&&CTB.done(cvp.beat/(4*n))){CTB.end(cvp.t,cvpStop);return}if(cvp.click)click(cvp.t,b===0||(n===6&&b===3));if(b===0)cvpChord(cvp.t,true);cvp.q.push([cvp.t,cvp.beat]);cvp.t+=60/cvp.bpm;cvp.beat++}}
+function cvpDraw(){const now=ac.currentTime;let last=null;while(cvp.q.length&&cvp.q[0][0]<=now)last=cvp.q.shift();if(last){const bt=last[1],bar=Math.floor(bt/METER)%4,b=bt%METER;document.querySelectorAll('#cvchart .cvbar').forEach(x=>x.classList.toggle('on',+x.dataset.pb===bar));[...$('#cvbeats').children].forEach((d,i)=>d.classList.toggle('on',i<=b))}cvp.raf=requestAnimationFrame(cvpDraw)}
 function cvpStop(){CTB.ending=false;if(!cvp.on)return;cvp.on=false;CTB.paused();clearInterval(cvp.tm);cancelAnimationFrame(cvp.raf);$('#cvpicon').setAttribute('d','M6 3.5l11 6.5-11 6.5z');document.querySelectorAll('#cvchart .cvbar').forEach(x=>x.classList.remove('on'));[...$('#cvbeats').children].forEach(d=>d.classList.remove('on'))}
 $('#cvpplay').onclick=()=>{if(cvp.on)return cvpStop();audio();ac.resume();cvp.on=true;CTB.started();cvp.beat=0;cvp.s=0;cvp.q=[];cvp.t=ac.currentTime+.1;cvp.tm=setInterval(cvpSched,25);cvpSched();cvpDraw();$('#cvpicon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z')};
 $('#cvpr').onclick=()=>{const o=$('#cvprac').hidden;$('#cvprac').hidden=!o;$('#cvpr').setAttribute('aria-expanded',o);if(o){cvChart();cvpBpm(cvp.bpm);$('#cvprac').scrollIntoView({behavior:'smooth',block:'start'})}else cvpStop()};
@@ -1605,22 +1605,22 @@ $('#drbpm').value=dbpm;$('#dobpm').textContent=dbpm;
 const STYLE={0:'Rock',1:'Pop',2:'Pop',3:'Rock'};if(!(dpre<PRE.length))dpre=0;
 function chordHTML(c){const m=String(c).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!m)return esc(c);const acc=m[2]==='#'||m[2]==='♯'?'♯':m[2]?'♭':'';return '<span class="cs" data-ch="'+esc(c)+'">'+m[1]+(acc?'<sup>'+acc+'</sup>':'')+(m[3]?'<sub>'+esc(m[3])+'</sub>':'')+'</span>'}
 const SIM='<svg class="sim" viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#111"/><circle cx="31" cy="30" r="4.2" fill="#111"/><path d="M6 37L30 3h6L12 37z" fill="#111"/></svg>';
-function drillBars(){const p=PRE[dpre]||PRE[0],per=+$('#dper').value,L=dItems(),total=L.length*per,nb=Math.ceil(total/4),bars=[];
-for(let k=0;k<nb;k++){const ch=[];for(let t=4*k;t<4*k+4&&t<total;t++)if(t%per===0){ch.push(L[t/per].n)}bars.push(ch)}return bars}
+function drillBars(){const p=PRE[dpre]||PRE[0],per=dPer(),L=dItems(),total=L.length*per,n=METER,nb=Math.ceil(total/n),bars=[];
+for(let k=0;k<nb;k++){const ch=[];for(let t=n*k;t<n*k+n&&t<total;t++)if(t%per===0){ch.push(L[t/per].n)}bars.push(ch)}return bars}
 function renderChart(){const bars=drillBars(),rows=[];for(let i=0;i<bars.length;i+=4)rows.push(bars.slice(i,i+4));const SW='<svg viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#fff"/><circle cx="31" cy="30" r="4.2" fill="#fff"/><path d="M6 37L30 3h6L12 37z" fill="#fff"/></svg>';
 let o='<div class="cvph"><span>'+(dCust?'Campo Harmônico · '+esc(dLabel()):'Exercício de Mudança '+(dpre+1)+' · '+esc(STYLE[dpre]||'Rock'))+'</span><b>'+bars.length+' compassos</b></div>';
-rows.forEach((r,ri)=>{const last=ri===rows.length-1;o+='<div class="cvrow">'+(ri===0?'<div class="cvts">4<i></i>4</div>':'<div class="cvts cvts0"></div>');
+rows.forEach((r,ri)=>{const last=ri===rows.length-1;o+='<div class="cvrow">'+(ri===0?'<div class="cvts">'+mNum()+'<i></i>'+mDen()+'</div>':'<div class="cvts cvts0"></div>');
 for(let j=0;j<4;j++){const bi=ri*4+j,ch=r[j],le=j===3&&last;if(!ch){o+='<div class="cvbar'+(le?' cvle':'')+'"></div>';continue}
 const rp=dCust&&bi>0&&ch.length&&bars[bi-1]&&bars[bi-1].join('|')===ch.join('|');
 o+='<div class="cvbar'+(ch.length>1?' two':'')+(le?' cvle':'')+'" data-bar="'+bi+'">'+(rp?'<span class="cvrep" aria-label="Repete o acorde">%</span>':ch.length?ch.map(chordHTML).join('<span style="width:.3em"></span>'):SW)+'</div>'}
 o+=last?'<div class="cvend"><svg viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M4 2l12 10v76L4 98" fill="none" stroke="#e0533f" stroke-width="3.5"/><circle cx="9" cy="42" r="3.2" fill="#e0533f"/><circle cx="9" cy="56" r="3.2" fill="#e0533f"/></svg></div>':'<div></div>';o+='</div>'});
 $('#dchart').innerHTML=$('#mchart').innerHTML=o}
 function markBar(i){document.querySelectorAll('#dchart [data-bar],#mchart [data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===i))}
-function renderDrill(ci){const p=PRE[dpre]||PRE[0],per=+$('#dper').value,L=dItems();ci=ci||0;dLastCi=ci;const it=L[ci%L.length],nx=L[(ci+1)%L.length];
+function renderDrill(ci){const p=PRE[dpre]||PRE[0],per=dPer(),L=dItems();ci=ci||0;dLastCi=ci;const it=L[ci%L.length],nx=L[(ci+1)%L.length];
 if(!dCust){const chips=PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dpre)+'">'+x.l+'</button>').join('');$('#dpre').innerHTML=chips;$('#mpre').innerHTML=chips;$('#msub').textContent=(dOff?[...new Set(drillBars().flat())].join(' · '):p.l)}
 else{$('#mpre').innerHTML='';$('#msub').textContent=dLabel()+' · '+[...new Set(L.map(x=>x.n))].join(' · ')}
 $('#dbig').innerHTML=$('#mbig').innerHTML=chd(it.c,it.n);if(!dplaying||!$('#dchart').firstChild)renderChart();$('#dnext').innerHTML='Agora: <b>'+it.n+'</b> · Próximo: <b>'+nx.n+'</b>';
-$('#dbeats').innerHTML=$('#mbeats').innerHTML=Array.from({length:per},()=>'<i></i>').join('');document.querySelectorAll('#mper button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===per))}
+$('#dbeats').innerHTML=$('#mbeats').innerHTML=Array.from({length:per},()=>'<i></i>').join('');document.querySelectorAll('#mper button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===$('#dper').value))}
 $('#mpre').onclick=$('#dpre').onclick=e=>{const b=e.target.closest('[data-i]');if(b){dpre=+b.dataset.i;store.set('dpre',dpre);dstop();renderDrill(0)}};
 $('#dper').onchange=()=>{dstop();renderDrill(0)};
 function setDbpm(v){dbpm=v;$('#dobpm').textContent=$('#mobpm').textContent=v;$('#drbpm').value=$('#mrbpm').value=v;store.set('dbpm',v);document.querySelectorAll('#mspeeds button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===v))}
@@ -1632,8 +1632,8 @@ $('#mplay').onclick=()=>$('#dplay').click();
 function openM(){$('#mstudy').hidden=false;document.body.style.overflow='hidden';setDbpm(dbpm);renderDrill(0)}
 function closeM(){dstop();$('#mstudy').hidden=true;document.body.style.overflow=''}
 $('#dpract').onclick=openM;$('#mclose').onclick=closeM;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mstudy').hidden)closeM()});
-function dsched(){const per=+$('#dper').value,L=dItems();if(DTB.ending)return;const tot=L.length*per;while(dnextT<ac.currentTime+.12){const b=dbeat%per,ci=Math.floor(dbeat/per);if(dbeat>0&&dbeat%tot===0&&DTB.done(dbeat/tot)){DTB.end(dnextT,dstop);return}if(dclick)click(dnextT,b===0);if(b===0){playC(L[ci%L.length].c,dnextT)}dq.push([dnextT,b,ci,dbeat]);dnextT+=60/dbpm;dbeat++}}
-function ddraw(){const now=ac.currentTime;let last=null;while(dq.length&&dq[0][0]<=now)last=dq.shift();if(last){const [,b,ci,bt]=last;if(b===0)renderDrill(ci);const per=+$('#dper').value,tot=dItems().length*per;markBar(Math.floor((bt%tot)/4));for(const el of [$('#dbeats'),$('#mbeats')]){const dots=el.children;for(let i=0;i<dots.length;i++)dots[i].classList.toggle('on',i<=b)}}draf=requestAnimationFrame(ddraw)}
+function dsched(){const per=dPer(),L=dItems();if(DTB.ending)return;const tot=L.length*per;while(dnextT<ac.currentTime+.12){const b=dbeat%per,ci=Math.floor(dbeat/per);if(dbeat>0&&dbeat%tot===0&&DTB.done(dbeat/tot)){DTB.end(dnextT,dstop);return}if(dclick)click(dnextT,dbeat%METER===0);if(b===0){playC(L[ci%L.length].c,dnextT)}dq.push([dnextT,b,ci,dbeat]);dnextT+=60/dbpm;dbeat++}}
+function ddraw(){const now=ac.currentTime;let last=null;while(dq.length&&dq[0][0]<=now)last=dq.shift();if(last){const [,b,ci,bt]=last;if(b===0)renderDrill(ci);const per=dPer(),tot=dItems().length*per;markBar(Math.floor((bt%tot)/METER));for(const el of [$('#dbeats'),$('#mbeats')]){const dots=el.children;for(let i=0;i<dots.length;i++)dots[i].classList.toggle('on',i<=b)}}draf=requestAnimationFrame(ddraw)}
 function dstop(){DTB.ending=false;if(!dplaying)return;dplaying=false;DTB.paused();markBar(-1);clearInterval(dtimer);cancelAnimationFrame(draf);$('#dtxt').textContent='Começar';$('#dicon').setAttribute('d','M5 3l12 7-12 7z');$('#micon').setAttribute('d','M6 3.5l11 6.5-11 6.5z')}
 $('#dplay').onclick=()=>{if(dplaying)return dstop();audio();ac.resume();dplaying=true;DTB.started();dbeat=0;dq=[];dnextT=ac.currentTime+.1;dtimer=setInterval(dsched,25);dsched();ddraw();$('#dtxt').textContent='Parar';$('#dicon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z');$('#micon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z')};
 
@@ -1736,7 +1736,7 @@ function stRender(){if(window.__stb)STB.sync();const s=scale(),w=windows();$('#s
 $('#stpos').innerHTML='<button class="chip" data-p="0" aria-pressed="'+(stPos===0)+'"><b>Primeiras</b><small>casas</small></button>'+w.map((x,i)=>'<button class="chip" data-p="'+(i+1)+'" aria-pressed="'+(stPos===i+1)+'"><b>Desenho '+(i+1)+'</b><small>'+(x[2]===0?'cordas soltas':x[2]+'ª casa')+'</small></button>').join('');
 $('#stobpm').textContent=stBpm;$('#strbpm').value=stBpm;$('#stonpb').textContent=stNpb;$('#strnpb').value=stNpb;$('#stclick').setAttribute('aria-pressed',stClick);$('#stlab').setAttribute('aria-pressed',elab);$('#stlab').textContent=elab?'Notas':'Graus';window.stTbSync&&stTbSync();
 document.querySelectorAll('#stspeeds button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===stBpm));stBuild();drawH()}
-function stSched(){const sd=60/stBpm/stNpb;if(STB.ending)return;while(stNext<ac.currentTime+.12){const i=stStep%stSeq.length,n=stSeq[i];if(i===0&&stStep>0&&STB.done(stStep/stSeq.length)){STB.end(stNext,stStop);return}pluck(n.m,stNext,.3,.9);if(stClick&&stStep%stNpb===0)click(stNext,(stStep/stNpb)%4===0);stQ.push([stNext,i]);stStep++;stNext+=sd}}
+function stSched(){const sd=60/stBpm/stNpb;if(STB.ending)return;while(stNext<ac.currentTime+.12){const i=stStep%stSeq.length,n=stSeq[i];if(i===0&&stStep>0&&STB.done(stStep/stSeq.length)){STB.end(stNext,stStop);return}pluck(n.m,stNext,.3,.9);if(stClick&&stStep%stNpb===0){const bb=(stStep/stNpb)%METER;click(stNext,bb===0||(METER===6&&bb===3))}stQ.push([stNext,i]);stStep++;stNext+=sd}}
 function stDraw(){const t=ac.currentTime;let ch=false;while(stQ.length&&stQ[0][0]<=t){stCur=stQ.shift()[1];ch=true}if(ch)drawH();stRaf=requestAnimationFrame(stDraw)}
 function stStart(){if(!stSeq.length)return;audio();ac.resume();stOn=true;STB.started();stStep=0;stQ=[];stNext=ac.currentTime+.1;stTimer=setInterval(stSched,25);stSched();stDraw();$('#stplay').classList.add('on');$('#sticon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z')}
 function stStop(){STB.ending=false;if(!stOn)return;stOn=false;STB.paused();clearInterval(stTimer);cancelAnimationFrame(stRaf);stCur=-1;drawH();$('#stplay').classList.remove('on');$('#sticon').setAttribute('d','M6 3.5l11 6.5-11 6.5z')}
@@ -1774,6 +1774,9 @@ const r=btn.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;let x=Mat
 m.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;tbMenuClose();pick(+b.dataset.i)};
 setTimeout(()=>{document.addEventListener('pointerdown',tbMenuOut,true);window.addEventListener('scroll',tbMenuScroll,true);window.addEventListener('resize',tbMenuClose)},0)}
 function tbMenuScroll(e){const t=e.target;if(t&&t.closest&&t.closest('#tbmenu'))return;tbMenuClose()}
+let METER=[2,3,4,6].includes(+store.get('meter',4))?+store.get('meter',4):4;const mNum=()=>METER,mDen=()=>METER===6?8:4;
+const rNat=()=>{const n=Math.round(cur.pat.length/cur.sub);return [2,3,4,6].includes(n)?n:4},rMO={},rBeats=()=>rMO[cur.id]||rNat();
+function dPer(){const p=+$('#dper').value,n=METER;return p===2?(n%2?n:n/2):p===4?n:2*n}
 function makeTB(sel,cfg){const roots=[...document.querySelectorAll(sel)];roots.forEach(r=>r.innerHTML=tbHTML());
 const T={reps:1,acc:0,t0:0,iv:0,ending:false},all=q=>roots.flatMap(r=>[...r.querySelectorAll(q)]);
 const fmt=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -2248,7 +2251,7 @@ document.querySelectorAll('.study,#cvprac').forEach(el=>{let was=el.hidden;new M
 /* todas as listas de escolha (Tom, Andamento, Timbre, Escala...) abrem no mesmo menu escuro do Estilo */
 (function(){function open(sel){const o=[...sel.options].filter(x=>!x.hidden&&!x.disabled);if(!o.length)return;const cur=o.findIndex(x=>x.value===sel.value);
  const cols=sel.classList.contains('tb-ks')?4:sel.classList.contains('tb-bv')?4:0;
- tbMenu(sel,o.map(x=>x.textContent),cur,i=>{if(sel.value!==o[i].value){sel.value=o[i].value;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}},cols)}
+ tbMenu(sel,o.map(x=>x.dataset.full||x.textContent),cur,i=>{if(sel.value!==o[i].value){sel.value=o[i].value;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}},cols)}
 const blk=e=>{const sel=e.target.closest&&e.target.closest('select');if(!sel||sel.multiple||sel.size>1)return null;return sel};
 document.addEventListener('mousedown',e=>{const sel=blk(e);if(!sel||e.button!==0)return;e.preventDefault();sel.classList.add('ui-pick');open(sel)},true);
 document.addEventListener('touchstart',e=>{const sel=blk(e);if(!sel)return;e.preventDefault();sel.classList.add('ui-pick');open(sel)},{capture:true,passive:false});
@@ -2312,7 +2315,7 @@ const D={
 'Ritmo gaúcho animado. O x é a batida abafada: encoste a palma da mão nas cordas logo depois de tocar, para cortar o som.':'Lively southern Brazilian rhythm. The x is the muted strum: touch the strings with your palm right after strumming to cut the sound.',
 'Dedilhado com polegar (P) e os dedos i, m, a juntos (IMA). O x é a batida abafada com a mão. Conte em semicolcheias: "1 e & a".':'Fingerpicking with the thumb (P) and fingers i, m, a together (IMA). The x is the hand-muted hit. Count in sixteenths: "1 e & a".',
 'O polegar marca o baixo em todos os tempos, sem parar (tônica e quinta). Os dedos i, m e a pinçam juntos as três cordas agudas nas síncopes. Use acordes com sétima: Am7, Dm7, G7, C7M.':'The thumb keeps the bass on every beat without stopping (root and fifth). Fingers i, m and a pluck the three treble strings together on the syncopations. Use seventh chords: Am7, Dm7, G7, C7M.',
-'Sétima':'Seventh','Menor com 7ª':'Minor 7th','Lá = 440 Hz':'A = 440 Hz','Escolher vídeo':'Choose video','Arquivo local, só nesta tela.':'Local file, this screen only.','MP4 ou MOV de até 20 MB. Fica salvo e aparece para os alunos.':'MP4 or MOV up to 20 MB. It is saved and shown to students.','Não consegui remover.':"Couldn't remove it.",'Vídeo':'Video','Seção':'Section','Seções':'Sections','acorde':'chord','acordes':'chords','música':'song','músicas':'songs','e':'&'
+'Sétima':'Seventh','Menor com 7ª':'Minor 7th','Lá = 440 Hz':'A = 440 Hz','Binário (2/4)':'Duple (2/4)','Ternário (3/4)':'Triple (3/4)','Quaternário (4/4)':'Quadruple (4/4)','Composto (6/8)':'Compound (6/8)','Escolher vídeo':'Choose video','Arquivo local, só nesta tela.':'Local file, this screen only.','MP4 ou MOV de até 20 MB. Fica salvo e aparece para os alunos.':'MP4 or MOV up to 20 MB. It is saved and shown to students.','Não consegui remover.':"Couldn't remove it.",'Vídeo':'Video','Seção':'Section','Seções':'Sections','acorde':'chord','acordes':'chords','música':'song','músicas':'songs','e':'&'
 };
 const NOTE={'Dó':'C','Ré':'D','Mi':'E','Fá':'F','Sol':'G','Lá':'A','Si':'B'};
 const NR='(Dó|Ré|Mi|Fá|Sol|Lá|Si)';
@@ -2379,6 +2382,16 @@ addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{t
  const busy=document.activeElement&&document.activeElement.id==='qsrch'||(document.getElementById('qres')&&!document.getElementById('qres').hidden);
  if(d>0&&y>90&&!busy)tb.classList.add('tbhide');else if(d<0)tb.classList.remove('tbhide');ly=y})},{passive:true});
 const st=document.createElement('style');st.textContent='.topbar{transition:transform .28s ease}.topbar.tbhide{transform:translateY(-110%)}';document.head.appendChild(st)})();
+
+/* práticas de acordes: botão Compasso no lugar de Tom (2/4, 3/4, 4/4, 6/8) */
+(function(){const OPT=[[2,'2/4','Binário (2/4)'],[3,'3/4','Ternário (3/4)'],[4,'4/4','Quaternário (4/4)'],[6,'6/8','Composto (6/8)']];
+document.querySelectorAll('#cvtb .tb-key,#dtb .tb-key,#mtb .tb-key,#sttb .tb-key,#rtb .tb-key').forEach(k=>{k.classList.add('tb-meter');k.innerHTML='<select class="tb-ms" aria-label="Compasso">'+OPT.map(o=>'<option value="'+o[0]+'" data-full="'+o[2]+'">'+o[1]+'</option>').join('')+'</select><small>Compasso</small>'});
+const sync=()=>document.querySelectorAll('.tb-ms').forEach(s=>s.value=String(s.closest('#rtb')?rBeats():METER));sync();
+const sn=document.getElementById('sname');if(sn)new MutationObserver(sync).observe(sn,{childList:true,characterData:true,subtree:true});
+document.addEventListener('change',e=>{if(!e.target.classList||!e.target.classList.contains('tb-ms'))return;if(e.target.closest('#rtb')){const v=+e.target.value,w=playing;rMO[cur.id]=v===rNat()?0:v;sync();if(w){stop();start()}return}METER=+e.target.value;store.set('meter',METER);sync();
+ const cw=cvp.on,dw=dplaying;try{cvpStop()}catch(x){}try{dstop()}catch(x){}try{cvChart()}catch(x){}try{renderDrill(dLastCi||0);renderChart()}catch(x){}
+ if(cw)$('#cvpplay').click();if(dw)$('#dplay').click()});
+const st=document.createElement('style');st.textContent='.tb-meter .tb-ms{min-width:3.2em;text-align:center;outline:0}main .tbar select.tb-ms.tb-ms,.study .tbar select.tb-ms.tb-ms{background:none!important;border:0!important;box-shadow:none!important}';document.head.appendChild(st)})();
 
 }
 </script>
