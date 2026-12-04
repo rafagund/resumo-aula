@@ -923,6 +923,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 /* Praticar rente ao rodapé da tela enquanto a seção está visível; tamanho acompanha o dispositivo */
 .prrow,.rprow,#dpract,#epract{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6}.prrow,.rprow{pointer-events:none}.prrow .practice,.rprow .practice{pointer-events:auto}.practice{min-height:clamp(44px,3.2vw,72px);padding:0 clamp(22px,2vw,40px);font-size:clamp(15px,1.05vw,22px);box-shadow:0 8px 28px rgba(0,0,0,.55)!important}.practice svg{width:clamp(13px,.9vw,20px)!important;height:clamp(13px,.9vw,20px)!important}.prrow,.rprow,#dpract,#epract{bottom:calc(var(--dockh,0px) + 14px + env(safe-area-inset-bottom,0px))}
+
+/* bolinha do dedo toca só a nota */
+.fgn{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .12s}.fgn:hover{transform:scale(1.12)}.fgn.hit{transform:scale(1.3)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1424,8 +1427,8 @@ c.fr.forEach((fr,k)=>{const x=X(k);
 if(fr===null)return;
 if(fr<=0)return;const y=y0+(fr-st+.5)*fh,fg=c.fg[k],rt=(c.root||[]).includes(k),sv=(c.sev||[]).includes(k);
 if(fg===''||fg==null)return;
-s+='<circle cx="'+x+'" cy="'+y+'" r="9.6" fill="'+(rt?'#b3343e':sv?'#dcc49c':'#f2f2f2')+'"/>';
-s+='<text x="'+x+'" y="'+(y+4.8)+'" text-anchor="middle" font-size="13.5" font-weight="800" fill="'+(rt?'#fff':'#141414')+'">'+fg+'</text>'});
+s+='<g class="fgn" data-m="'+(OPEN[k]+fr)+'"><circle cx="'+x+'" cy="'+y+'" r="11" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="9.6" fill="'+(rt?'#b3343e':sv?'#dcc49c':'#f2f2f2')+'"/>';
+s+='<text x="'+x+'" y="'+(y+4.8)+'" text-anchor="middle" font-size="13.5" font-weight="800" fill="'+(rt?'#fff':'#141414')+'">'+fg+'</text></g>'});
 const ym=y1+12;
 c.fr.forEach((fr,k)=>{const x=X(k);if(fr===null)s+='<text x="'+x+'" y="'+(ym+5.5)+'" text-anchor="middle" font-size="17" font-weight="800" fill="#e08a90">×</text>';else{const ro=fr===0&&(c.root||[]).includes(k);if(k===c.bass)s+=ro?'<circle cx="'+x+'" cy="'+ym+'" r="6.5" fill="none" stroke="#e0646c" stroke-width="2.6"/><circle cx="'+x+'" cy="'+ym+'" r="2.6" fill="#e0646c"/>':'<circle cx="'+x+'" cy="'+ym+'" r="6.5" fill="none" stroke="#eeeeee" stroke-width="2"/>';else if((c.ima||[]).includes(k))s+='<circle cx="'+x+'" cy="'+ym+'" r="6.5" fill="'+(ro?'#b3343e':'#eeeeee')+'"/>';}
 s+='<text x="'+x+'" y="'+(ym+22)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#8a8a8a">'+(6-k)+'</text>'});
@@ -2449,6 +2452,14 @@ const q=()=>{if(!raf)raf=requestAnimationFrame(up)};up();addEventListener('resiz
 
 /* na prática de escala o primeiro item é a Escala, não o Estilo */
 (()=>{const l=document.querySelector('#sttb .tb-sty small');if(l)l.textContent='Escala'})();
+
+/* clicar no número do dedo toca só aquela nota (em todos os diagramas de acorde) */
+(()=>{const hit=e=>{const g=e.target.closest&&e.target.closest('.fgn');if(!g)return null;return g};
+document.addEventListener('click',e=>{const g=hit(e);if(!g)return;e.stopPropagation();e.preventDefault();
+ try{audio();if(ac.state!=='running')ac.resume();pluck(+g.dataset.m,ac.currentTime+.02,.3,1.6)}catch(_){}
+ g.classList.add('hit');setTimeout(()=>g.classList.remove('hit'),180)},true);
+['pointerdown','mousedown','touchstart'].forEach(t=>document.addEventListener(t,e=>{if(hit(e))e.stopPropagation()},{capture:true,passive:true}));
+})();
 
 }
 </script>
