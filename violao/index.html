@@ -933,6 +933,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 /* ciclo de tons das Escalas no mesmo estilo do ciclo das quintas do Campo Harmônico */
 #wheel svg>circle:first-of-type{fill:var(--bg)!important;filter:none!important}#wheel svg>circle:nth-of-type(2){fill:var(--bg)!important}#wheel svg>circle[fill=none]{stroke:transparent!important}#wheel .seg path{fill:rgba(255,255,255,.05)!important;stroke:var(--bg)!important;stroke-width:3!important;transition:fill .15s}#wheel .seg:hover path{fill:rgba(255,255,255,.12)!important}#wheel .seg.nb path{fill:rgba(220,196,156,.22)!important}#wheel .seg[aria-checked=true] path{fill:var(--acc,#dcc8a6)!important}#wheel .seg text{fill:var(--fg,#f2f2f2)!important}#wheel .seg[aria-checked=true] text{fill:var(--wood-ink,#2a1d10)!important}
+
+/* Campo: Tríades/Tétrades à esquerda da linha dos modos */
+.ch-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-bottom:6px}.ch-top>#ch-modes{margin:0!important}.ch-kslot{justify-self:start}.ch-kslot .chips{margin:0;flex-wrap:nowrap}#v-quintas .ch-prac:empty{display:none}@media (max-width:900px){.ch-top{grid-template-columns:1fr;justify-items:center}.ch-kslot{justify-self:center;order:2}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2171,6 +2174,10 @@ $('#mclose').addEventListener('click',()=>{if(!chSave)return;dCust=null;dOff=chS
  const cp=$('#ch-pract');if(cp)cp.addEventListener('click',()=>chPractice());
  const c7=$('#c7pract');if(c7)c7.addEventListener('click',()=>{const L=c7cur();go('Acordes com sétima','Tônica na '+c7rs+'ª corda',L.map(c=>({n:c.n,c})))});
  window.rvListPractice=go;
+ /* Tríades/Tétrades à esquerda, na mesma linha dos modos (Maior, Menor...) */
+ const md=$('#ch-modes');if(md){const top=document.createElement('div');top.className='ch-top';const slot=document.createElement('div');slot.className='ch-kslot';md.parentNode.insertBefore(top,md);top.append(slot,md);top.append(document.createElement('div'));
+  const mv=()=>{const k=document.querySelector('#cq-info #ch-kind');if(!k)return;slot.innerHTML='';slot.appendChild(k)};mv();new MutationObserver(mv).observe($('#cq-info'),{childList:true,subtree:true});
+  slot.addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;chK=+k.dataset.k;store.set('ch_k',chK);qRender()})}
 })();
 qRender();
 
