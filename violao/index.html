@@ -1896,7 +1896,7 @@ const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const nav=document.querySelector('.tabs'),B=k=>nav.querySelector('[data-tab='+k+']');
 /* 1. barra lateral em grupos */
 const cap=t=>{const d=document.createElement('div');d.className='ncap';d.textContent=t;return d};
-[cap('Seu espaço'),B('inicio'),cap('Aprender'),B('acordes'),B('pestanas'),B('escalas'),cap('Mão direita'),B('ritmos'),B('arpejo')].forEach(n=>nav.appendChild(n));
+[cap('Seu espaço'),B('inicio'),cap('Aprender'),B('acordes'),B('pestanas'),B('escalas'),cap('Executar'),B('ritmos'),B('arpejo')].forEach(n=>nav.appendChild(n));
 renderSide();
 const tm=document.createElement('div');tm.className='tmbox';
 tm.innerHTML='<button class="tmbtn" aria-expanded="false" aria-controls="tmseg"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Timbre</span><b id="tmcur"></b><i></i></button><div class="tmseg" id="tmseg" hidden role="group" aria-label="Timbre do violão">'+[['taylor','Taylor','Taylor 814ce'],['martin','D-18','Martin D-18'],['om28','OM-28','Martin OM-28'],['synth','Synth','Sintetizado']].map(([k,l,f])=>'<button data-tm="'+k+'" title="'+f+'" aria-pressed="false">'+l+'</button>').join('')+'</div>';
@@ -1941,7 +1941,7 @@ head('#v-pestanas','Aprender','Formas com pestana pelo braço e estudo de mudan�
 const sh=document.createElement('div');sh.className='head';sh.innerHTML='<div style="display:grid;gap:8px"><h2>Escalas</h2></div>';$('#v-escalas').prepend(sh);
 head('#v-escalas','Aprender','Desenhos da escala no braço do violão, para ouvir, ver os graus e praticar no tempo.');
 const re=head('#v-ritmos','Ritmos','');$('#v-ritmos .head').after($('#mpick'));
-const tab0=tab;tab=t=>{tab0(t);if(re)re.textContent=t==='arpejo'?'Arpejo/Dedilhado':'Mão direita · Ritmos'};
+const tab0=tab;tab=t=>{tab0(t);if(re)re.textContent=t==='arpejo'?'Arpejo/Dedilhado':'Executar · Ritmos'};
 /* 4. início no formato "explorar" */
 const vi=$('#v-inicio'),hx=document.createElement('div');hx.className='hx';
 const rit=R.filter(r=>(r.g||'rit')==='rit'),arp=R.filter(r=>r.g==='arp');
@@ -2322,7 +2322,7 @@ apply();setTimeout(apply,0);})();
 /* idioma do app: Português / English (seletor no canto superior esquerdo, escolha salva no aparelho) */
 (function(){
 const D={
-'Seu espaço':'Your space','Início':'Home','Repertório':'Repertoire','Aprender':'Learn','Acordes':'Chords','Pestanas':'Barre chords','Escalas':'Scales','Campo Harmônico':'Harmonic Field','Mão direita':'Right hand','Ritmos':'Rhythms','Arpejo/Dedilhado':'Arpeggio/Fingerpicking','Arpejo':'Arpeggio','/Dedilhado':'/Fingerpicking','Ferramentas':'Tools','Afinador':'Tuner','Metrônomo':'Metronome','Timbre':'Tone','Mão direita · Ritmos':'Right hand · Rhythms',
+'Seu espaço':'Your space','Início':'Home','Repertório':'Repertoire','Aprender':'Learn','Acordes':'Chords','Pestanas':'Barre chords','Escalas':'Scales','Campo Harmônico':'Harmonic Field','Executar':'Play','Ritmos':'Rhythms','Arpejo/Dedilhado':'Arpeggio/Fingerpicking','Arpejo':'Arpeggio','/Dedilhado':'/Fingerpicking','Ferramentas':'Tools','Afinador':'Tuner','Metrônomo':'Metronome','Timbre':'Tone','Executar · Ritmos':'Play · Rhythms',
 'Buscar acorde, ritmo ou escala…':'Search chord, rhythm or scale…','Buscar':'Search','Agendar uma consultoria':'Book a consultation','Recolher ou expandir menu':'Collapse or expand menu','Fixar ou recolher o menu':'Pin or collapse menu','Arraste para mover o menu':'Drag to move the menu','Configurações':'Settings','Menu':'Menu',
 'Timbre do violão':'Guitar tone','Sintetizado':'Synthesized','Tema escuro (clique para claro)':'Dark theme (click for light)','Tema claro':'Light theme','Tema escuro':'Dark theme','Usar tema do dispositivo':'Use device theme','Idioma':'Language',
 'Iniciante':'Beginner','Intermediário':'Intermediate','Avançado':'Advanced','Todos':'All','Compasso 4/4':'4/4 time','Compasso 3/4':'3/4 time','Compasso 2/4':'2/4 time','Colcheias':'Eighth notes','Semínimas':'Quarter notes','Semicolcheias':'Sixteenth notes','Semínima':'Quarter note','Tercinas':'Triplets','Subdivisão':'Subdivision',
