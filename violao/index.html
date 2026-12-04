@@ -1435,7 +1435,17 @@ function dLabel(){return dCust?trName(dCust.ton,dOff)+' '+dCust.mode:''}
 function chAlts(name,base){const p=chParse(name),L=[];if(base)L.push({k:'base',lab:'Padrão',c:base});if(!p)return L;
 [...CL1,...CL2,...CL3].forEach(o=>{const q=chParse(o.n);if(q&&q.pc===p.pc&&q.q===p.q)L.push({k:'o:'+o.n,lab:'Aberto',c:o})});
 SH.forEach(sh=>{if(sh.q!==p.q)return;const n=((p.pc-sh.base)%12+12)%12;if(n<1)return;L.push({k:'sh:'+sh.id,lab:'Pestana em '+ROM[n]+' · forma de '+sh.f,c:shapeToC(sh,n)})});
-const key=c=>JSON.stringify(c.fr);return L.filter((x,i)=>L.findIndex(y=>key(y.c)===key(x.c))===i)}
+[0,1,2].forEach(si=>{const c=rsVoice(p,si);if(c)L.push({k:'rs:'+si,lab:'Fundamental na '+(6-si)+'ª corda',c})});
+const key=c=>JSON.stringify(c.fr),out=[];L.forEach(x=>{const d=out.find(y=>key(y.c)===key(x.c));if(!d)out.push(Object.assign({},x));else if(x.k.startsWith('rs:')&&!/corda/.test(d.lab))d.lab+=' · '+(x.lab.replace('Fundamental na ',''))});return out}
+/* formas móveis com a fundamental na 6ª, 5ª ou 4ª corda (índice 0, 1, 2) */
+const RSV=[{'':[[0,2,2,1,0,0],[1,3,4,2,1,1],1],'m':[[0,2,2,0,0,0],[1,3,4,1,1,1],1],'7':[[0,2,0,1,0,0],[1,3,1,2,1,1],1],'m7':[[0,2,0,0,0,0],[1,3,1,1,1,1],1],'7M':[[0,null,1,1,0,null],[1,'',3,4,2,'']],'m7(♭5)':[[0,null,0,0,-1,null],[2,'',3,4,1,'']],'°7':[[0,null,-1,0,-1,null],[2,'',1,3,1,'']],'°':[[0,1,2,0,null,null],[1,2,3,1,'','']],'+':[[0,3,2,1,1,null],[1,4,3,2,2,'']],'m(7M)':[[0,null,1,0,0,null],[1,'',3,2,2,'']],'7M(♯5)':[[0,null,1,1,1,null],[1,'',2,3,4,'']]},
+{'':[[null,0,2,2,2,0],['',1,3,3,3,1],1],'m':[[null,0,2,2,1,0],['',1,3,4,2,1],1],'7':[[null,0,2,0,2,0],['',1,3,1,4,1],1],'m7':[[null,0,2,0,1,0],['',1,3,1,2,1],1],'7M':[[null,0,2,1,2,null],['',1,3,2,4,'']],'m7(♭5)':[[null,0,1,0,1,null],['',1,3,2,4,'']],'°7':[[null,0,1,-1,1,null],['',2,3,1,4,'']],'°':[[null,0,1,2,1,null],['',1,2,4,3,'']],'+':[[null,0,-1,-2,-2,null],['',4,3,1,1,'']],'m(7M)':[[null,0,2,1,1,null],['',1,4,2,3,'']],'7M(♯5)':[[null,0,3,1,2,null],['',1,4,2,3,'']]},
+{'':[[null,null,0,2,3,2],['','',1,2,4,3]],'m':[[null,null,0,2,3,1],['','',1,3,4,2]],'7':[[null,null,0,2,1,2],['','',1,3,2,4]],'m7':[[null,null,0,2,1,1],['','',1,3,2,2]],'7M':[[null,null,0,2,2,2],['','',1,3,3,3]],'m7(♭5)':[[null,null,0,1,1,1],['','',1,2,2,2]],'°7':[[null,null,0,1,0,1],['','',1,3,2,4]],'°':[[null,null,0,1,3,1],['','',1,2,4,3]],'+':[[null,null,0,3,3,2],['','',1,3,4,2]],'m(7M)':[[null,null,0,2,2,1],['','',1,3,4,2]],'7M(♯5)':[[null,null,0,3,2,2],['','',1,4,2,3]]}];
+function rsQ(q){q=String(q).replace(/b/g,'♭').replace(/#/g,'♯').replace(/^maj7$|^M7$/,'7M').replace(/^dim7?$/,'°').replace(/^aug$/,'+');return q}
+function rsVoice(p,si){let q=rsQ(p.q);const T=RSV[si];let v=T[q];if(!v&&q==='°'&&si===0)v=T['°'];if(!v)return null;
+ const [rel,fg,bar]=v;let r=((p.pc-OPEN[si])%12+12)%12;const mn=Math.min(...rel.filter(x=>x!==null));while(r+mn<1)r+=12;if(r+Math.max(...rel.filter(x=>x!==null))>15)r-=12;if(r+mn<1)r+=12;
+ const fr=rel.map(x=>x===null?null:r+x),st=Math.min(...fr.filter(x=>x!==null&&x>0));
+ return {fr,fg:fg.map((g,k)=>bar&&g===1&&k!==si?'':g),start:st,barre:bar?{f:r,a:si,b:5}:null,root:[si],bass:si,ima:fr.map((x,k)=>x!==null&&k>si?k:-1).filter(k=>k>=0).slice(-3)}}
 function chOv(ctx,key){const m=store.get('shp',{})||{};return (m[ctx]||{})[key]}
 function chSetOv(ctx,key,k){const m=store.get('shp',{})||{};m[ctx]=m[ctx]||{};if(!k||k==='base')delete m[ctx][key];else m[ctx][key]=k;store.set('shp',m)}
 function vOf(sh,n){const nm_=cname(sh,n),base=shapeToC(sh,n),k=chOv('m',nm_);if(!k)return base;const a=chAlts(nm_,base).find(x=>x.k===k);return a?a.c:base}
@@ -1598,7 +1608,7 @@ const SIM='<svg class="sim" viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" f
 function drillBars(){const p=PRE[dpre]||PRE[0],per=+$('#dper').value,L=dItems(),total=L.length*per,nb=Math.ceil(total/4),bars=[];
 for(let k=0;k<nb;k++){const ch=[];for(let t=4*k;t<4*k+4&&t<total;t++)if(t%per===0){ch.push(L[t/per].n)}bars.push(ch)}return bars}
 function renderChart(){const bars=drillBars(),rows=[];for(let i=0;i<bars.length;i+=4)rows.push(bars.slice(i,i+4));const SW='<svg viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#fff"/><circle cx="31" cy="30" r="4.2" fill="#fff"/><path d="M6 37L30 3h6L12 37z" fill="#fff"/></svg>';
-let o='<div class="cvph"><span>'+(dCust?'Campo harmônico · '+esc(dLabel()):'Exercício de Mudança '+(dpre+1)+' · '+esc(STYLE[dpre]||'Rock'))+'</span><b>'+bars.length+' compassos</b></div>';
+let o='<div class="cvph"><span>'+(dCust?'Campo Harmônico · '+esc(dLabel()):'Exercício de Mudança '+(dpre+1)+' · '+esc(STYLE[dpre]||'Rock'))+'</span><b>'+bars.length+' compassos</b></div>';
 rows.forEach((r,ri)=>{const last=ri===rows.length-1;o+='<div class="cvrow">'+(ri===0?'<div class="cvts">4<i></i>4</div>':'<div class="cvts cvts0"></div>');
 for(let j=0;j<4;j++){const bi=ri*4+j,ch=r[j],le=j===3&&last;if(!ch){o+='<div class="cvbar'+(le?' cvle':'')+'"></div>';continue}
 const rp=dCust&&bi>0&&ch.length&&bars[bi-1]&&bars[bi-1].join('|')===ch.join('|');
@@ -2107,7 +2117,7 @@ function qRender(){const ring=qm==='M'?'M':'m',f=CF[qm],ton=ring==='M'?MAJ[qi]:M
  $q('#cq-ctr').textContent=ton+(ring==='m'?'m':'');
  const rel=ring==='M'?MIN[qi]+' menor':MAJ[qi]+' maior',alt=ring==='M'?ALT[qi]:MALT[qi];
  const row=(L,lab)=>'<div style="display:grid;gap:8px"><span class="tllab">'+lab+'</span><div class="cq-field">'+sc.map((n,k)=>'<button data-r="'+n+'" data-q="'+L[k]+'"><b>'+n+L[k]+'</b><small>'+f.rn[k]+'</small></button>').join('')+'</div></div>';
- $q('#cq-info').innerHTML='<div><span class="tllab">Campo harmônico</span><h3>'+ton+' '+f.n+'</h3></div><dl class="cq-kv"><dt>Armadura</dt><dd>'+sig(qi)+(qi?' ('+sigList(qi)+')':'')+'</dd><dt>Relativa</dt><dd>'+rel+'</dd>'+(alt?'<dt>Enarmônica</dt><dd>'+alt+(ring==='M'?' maior':' menor')+'</dd>':'')+'</dl>'+
+ $q('#cq-info').innerHTML='<div><span class="tllab">Campo Harmônico</span><h3>'+ton+' '+f.n+'</h3></div><dl class="cq-kv"><dt>Armadura</dt><dd>'+sig(qi)+(qi?' ('+sigList(qi)+')':'')+'</dd><dt>Relativa</dt><dd>'+rel+'</dd>'+(alt?'<dt>Enarmônica</dt><dd>'+alt+(ring==='M'?' maior':' menor')+'</dd>':'')+'</dl>'+
  '<div style="display:grid;gap:8px"><span class="tllab">Escala</span><div class="cq-scale">'+sc.map(n=>'<span>'+n+'</span>').join('')+'</div></div>'+
  row(f.t,'Tríades · toque para ouvir')+row(f.t4,'Tétrades · toque para ouvir')+
  '<div class="ch-prac"><div class="chips" id="ch-kind"><button class="chip" data-k="3" aria-pressed="'+(chK===3)+'">Tríades</button><button class="chip" data-k="4" aria-pressed="'+(chK===4)+'">Tétrades</button></div><button class="practice" id="ch-pract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div>';
@@ -2120,7 +2130,7 @@ $q('#cq-info').addEventListener('click',e=>{const k=e.target.closest('#ch-kind [
 let chSave=null;
 function chPractice(){const ring=qm==='M'?'M':'m',f=CF[qm],ton=ring==='M'?MAJ[qi]:MIN[qi],sc=spell(ton,f.iv),L=chK===4?f.t4:f.t;
  try{dstop()}catch(e){}chSave={off:dOff,per:$('#dper').value};dOff=0;dCust={ton,mode:f.n,names:(a=>a.length%2?a.concat(a[a.length-1]):a)(sc.map((n,k)=>n+L[k]))};$('#dper').value='4';
- const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Campo harmônico';openM()}
+ const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Campo Harmônico';openM()}
 $('#mclose').addEventListener('click',()=>{if(!chSave)return;dCust=null;dOff=chSave.off;store.set('doff',dOff);$('#dper').value=chSave.per;chSave=null;const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Estudo de mudanças';renderDrill(0)});
 qRender();
 
