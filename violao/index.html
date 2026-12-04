@@ -857,6 +857,24 @@ html[data-ui=light] #v-repertorio .rp-card{background-color:#000}
 /* violão sem cabeça/tarraxas em todos os modos */
 .cvneck svg{min-width:0!important;width:100%!important;height:auto!important;max-height:62vh}
 @media (max-width:760px){.cvneck svg{min-width:520px!important}}
+
+/* acordes nas práticas: seleção amarela e formas alternativas */
+.pchart .cs[data-ch]{cursor:pointer;transition:color .12s}
+.pchart .cs.sel{color:#f5c542}
+.pchart .cvbar.sel{background:rgba(245,197,66,.3)}
+.shpk{position:fixed;left:50%;transform:translateX(-50%);bottom:112px;z-index:60;width:max-content;max-width:calc(100vw - 32px);background:#0b0b0b;border:1px solid #2a2a2a;border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+#cview .shpk{bottom:auto;top:72px}
+.shpk[hidden]{display:none}
+.shpk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px}
+.shpk-h b{font-size:18px;font-weight:800}.shpk-h b .cs{font:inherit}.shpk-h b sub,.shpk-h b sup{font-size:.7em}
+.shpk-h small,.shpk-hint{color:var(--muted);font-size:13px}
+.shpk-l{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.shpk-l button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;background:#000;border:1px solid #2a2a2a;border-radius:12px;padding:8px 10px 10px;color:var(--fg);cursor:pointer;font:inherit}
+.shpk-l button:hover{border-color:#555}
+.shpk-l button[aria-pressed=true]{border-color:#f5c542;box-shadow:0 0 0 1px #f5c542 inset}
+.shpk-d svg{display:block;height:92px;width:auto}
+.shpk-l small{font-size:12px;color:var(--muted);max-width:132px;text-align:center;line-height:1.25}
+.shpk-l button[aria-pressed=true] small{color:#f5c542}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1368,6 +1386,16 @@ return s+'</svg>'}
 function shapeToC(sh,n){const rk=sh.rel[0]===null?1:0,fr=sh.rel.map(r=>r===null?null:n+r);
 return {fr,fg:sh.fg.map((g,k)=>sh.rel[k]===null||(g===1&&k!==rk)?'':g),start:n,barre:{f:n,a:rk,b:5},root:[rk],bass:rk,ima:[3,4,5]}}
 function diagram(sh,n){return chd(shapeToC(sh,n),cname(sh,n))}
+/* formas alternativas do mesmo acorde (aberto / pestana forma de Mi / forma de Lá), escolha salva por acorde */
+function chParse(n){const m=String(n).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!m)return null;return{pc:(({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[m[1]]+(m[2]==='#'||m[2]==='♯'?1:m[2]?-1:0)+12)%12,q:m[3]}}
+function chAlts(name,base){const p=chParse(name),L=[];if(base)L.push({k:'base',lab:'Padrão',c:base});if(!p)return L;
+[...CL1,...CL2,...CL3].forEach(o=>{const q=chParse(o.n);if(q&&q.pc===p.pc&&q.q===p.q)L.push({k:'o:'+o.n,lab:'Aberto',c:o})});
+SH.forEach(sh=>{if(sh.q!==p.q)return;const n=((p.pc-sh.base)%12+12)%12;if(n<1)return;L.push({k:'sh:'+sh.id,lab:'Pestana em '+ROM[n]+' · forma de '+sh.f,c:shapeToC(sh,n)})});
+const key=c=>JSON.stringify(c.fr);return L.filter((x,i)=>L.findIndex(y=>key(y.c)===key(x.c))===i)}
+function chOv(ctx,key){const m=store.get('shp',{})||{};return (m[ctx]||{})[key]}
+function chSetOv(ctx,key,k){const m=store.get('shp',{})||{};m[ctx]=m[ctx]||{};if(!k||k==='base')delete m[ctx][key];else m[ctx][key]=k;store.set('shp',m)}
+function vOf(sh,n){const nm_=cname(sh,n),base=shapeToC(sh,n),k=chOv('m',nm_);if(!k)return base;const a=chAlts(nm_,base).find(x=>x.k===k);return a?a.c:base}
+function playC(c,t){let k=0;c.fr.forEach((fr,i)=>{if(fr===null)return;pluck(OPEN[i]+fr,t+k*.025,.12,1.6);k++})}
 /* listas de acordes da apostila (cordas 6→1) */
 const CL1=[
 {n:'A',full:'Lá Maior',fr:[null,0,2,2,2,0],fg:['','',2,3,4,''],bass:1,ima:[3,4,5],root:[1]},
@@ -1521,7 +1549,7 @@ let dOff=store.get('doff',0),dLastCi=0;const dBase=()=>{const p=PRE[dpre]||PRE[0
 let dpre=store.get('dpre',0),dplaying=false,dtimer=0,dbeat=0,dnextT=0,dq=[],draf=0,dbpm=store.get('dbpm',60);
 $('#drbpm').value=dbpm;$('#dobpm').textContent=dbpm;
 const STYLE={0:'Rock',1:'Pop',2:'Pop',3:'Rock'};if(!(dpre<PRE.length))dpre=0;
-function chordHTML(c){const m=String(c).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!m)return esc(c);const acc=m[2]==='#'||m[2]==='♯'?'♯':m[2]?'♭':'';return '<span class="cs">'+m[1]+(acc?'<sup>'+acc+'</sup>':'')+(m[3]?'<sub>'+esc(m[3])+'</sub>':'')+'</span>'}
+function chordHTML(c){const m=String(c).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!m)return esc(c);const acc=m[2]==='#'||m[2]==='♯'?'♯':m[2]?'♭':'';return '<span class="cs" data-ch="'+esc(c)+'">'+m[1]+(acc?'<sup>'+acc+'</sup>':'')+(m[3]?'<sub>'+esc(m[3])+'</sub>':'')+'</span>'}
 const SIM='<svg class="sim" viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#111"/><circle cx="31" cy="30" r="4.2" fill="#111"/><path d="M6 37L30 3h6L12 37z" fill="#111"/></svg>';
 function drillBars(){const p=PRE[dpre]||PRE[0],per=+$('#dper').value,total=PCc().length*per,nb=Math.ceil(total/4),bars=[];
 for(let k=0;k<nb;k++){const ch=[];for(let t=4*k;t<4*k+4&&t<total;t++)if(t%per===0){const [id,n]=PCc()[t/per];ch.push(cname(SH.find(s=>s.id===id),n))}bars.push(ch)}return bars}
@@ -1535,7 +1563,7 @@ $('#dchart').innerHTML=$('#mchart').innerHTML=o}
 function markBar(i){document.querySelectorAll('#dchart [data-bar],#mchart [data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===i))}
 function renderDrill(ci){const p=PRE[dpre]||PRE[0],per=+$('#dper').value;ci=ci||0;dLastCi=ci;const [id,n]=PCc()[ci%p.c.length],sh=SH.find(s=>s.id===id),[nid,nn]=PCc()[(ci+1)%p.c.length],nsh=SH.find(s=>s.id===nid);
 const chips=PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===dpre)+'">'+x.l+'</button>').join('');$('#dpre').innerHTML=chips;$('#mpre').innerHTML=chips;$('#msub').textContent=(dOff?[...new Set(drillBars().flat())].join(' · '):p.l);
-$('#dbig').innerHTML=$('#mbig').innerHTML=diagram(sh,n);if(!dplaying||!$('#dchart').firstChild)renderChart();$('#dnext').innerHTML='Agora: <b>'+cname(sh,n)+'</b> · Próximo: <b>'+cname(nsh,nn)+'</b> · forma de '+nsh.f+', '+nn+'ª casa';
+$('#dbig').innerHTML=$('#mbig').innerHTML=chd(vOf(sh,n),cname(sh,n));if(!dplaying||!$('#dchart').firstChild)renderChart();$('#dnext').innerHTML='Agora: <b>'+cname(sh,n)+'</b> · Próximo: <b>'+cname(nsh,nn)+'</b> · forma de '+nsh.f+', '+nn+'ª casa';
 $('#dbeats').innerHTML=$('#mbeats').innerHTML=Array.from({length:per},()=>'<i></i>').join('');document.querySelectorAll('#mper button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===per))}
 $('#mpre').onclick=$('#dpre').onclick=e=>{const b=e.target.closest('[data-i]');if(b){dpre=+b.dataset.i;store.set('dpre',dpre);dstop();renderDrill(0)}};
 $('#dper').onchange=()=>{dstop();renderDrill(0)};
@@ -1548,7 +1576,7 @@ $('#mplay').onclick=()=>$('#dplay').click();
 function openM(){$('#mstudy').hidden=false;document.body.style.overflow='hidden';setDbpm(dbpm);renderDrill(0)}
 function closeM(){dstop();$('#mstudy').hidden=true;document.body.style.overflow=''}
 $('#dpract').onclick=openM;$('#mclose').onclick=closeM;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#mstudy').hidden)closeM()});
-function dsched(){const per=+$('#dper').value,p=PRE[dpre];if(DTB.ending)return;const tot=p.c.length*per;while(dnextT<ac.currentTime+.12){const b=dbeat%per,ci=Math.floor(dbeat/per);if(dbeat>0&&dbeat%tot===0&&DTB.done(dbeat/tot)){DTB.end(dnextT,dstop);return}if(dclick)click(dnextT,b===0);if(b===0){const [id,n]=PCc()[ci%p.c.length];playChord(SH.find(s=>s.id===id),n,dnextT)}dq.push([dnextT,b,ci,dbeat]);dnextT+=60/dbpm;dbeat++}}
+function dsched(){const per=+$('#dper').value,p=PRE[dpre];if(DTB.ending)return;const tot=p.c.length*per;while(dnextT<ac.currentTime+.12){const b=dbeat%per,ci=Math.floor(dbeat/per);if(dbeat>0&&dbeat%tot===0&&DTB.done(dbeat/tot)){DTB.end(dnextT,dstop);return}if(dclick)click(dnextT,b===0);if(b===0){const [id,n]=PCc()[ci%p.c.length];playC(vOf(SH.find(s=>s.id===id),n),dnextT)}dq.push([dnextT,b,ci,dbeat]);dnextT+=60/dbpm;dbeat++}}
 function ddraw(){const now=ac.currentTime;let last=null;while(dq.length&&dq[0][0]<=now)last=dq.shift();if(last){const [,b,ci,bt]=last;if(b===0)renderDrill(ci);const per=+$('#dper').value,tot=PRE[dpre].c.length*per;markBar(Math.floor((bt%tot)/4));for(const el of [$('#dbeats'),$('#mbeats')]){const dots=el.children;for(let i=0;i<dots.length;i++)dots[i].classList.toggle('on',i<=b)}}draf=requestAnimationFrame(ddraw)}
 function dstop(){DTB.ending=false;if(!dplaying)return;dplaying=false;DTB.paused();markBar(-1);clearInterval(dtimer);cancelAnimationFrame(draf);$('#dtxt').textContent='Começar';$('#dicon').setAttribute('d','M5 3l12 7-12 7z');$('#micon').setAttribute('d','M6 3.5l11 6.5-11 6.5z')}
 $('#dplay').onclick=()=>{if(dplaying)return dstop();audio();ac.resume();dplaying=true;DTB.started();dbeat=0;dq=[];dnextT=ac.currentTime+.1;dtimer=setInterval(dsched,25);dsched();ddraw();$('#dtxt').textContent='Parar';$('#dicon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z');$('#micon').setAttribute('d','M5 4h4v12H5zM11 4h4v12h-4z')};
@@ -1671,6 +1699,8 @@ $('#stlab').onclick=()=>{elab=!elab;store.set('elab2',elab);$('#elab').setAttrib
 const kname=i=>nm(i,FLATK.has((i%12+12)%12)).replace('#','♯').replace('b','♭');
 function trName(n,off){if(!off)return n;const m=String(n).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!m)return n;const pc=({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[m[1]]+(m[2]==='#'||m[2]==='♯'?1:m[2]?-1:0)+off;return nm(pc,FLATK.has((pc%12+12)%12))+m[3]}
 const UPI='<svg viewBox="0 0 20 12"><path d="M3 10l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',DNI='<svg viewBox="0 0 20 12"><path d="M3 2l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* nomes na barra da prática e no menu de estilos em grafia normal (COUNTRY → Country) */
+function niceName(t){t=String(t==null?'':t);const N={'BALADA POP':'Balada Pop','BOSSA NOVA':'Bossa Nova','FUNK-SOUL':'Funk-Soul'};return N[t]||(t===t.toUpperCase()&&/[A-ZÀ-Ú]{2}/.test(t)?t.toLowerCase().replace(/(^|[\s-])(\S)/g,(m,a,c)=>a+c.toUpperCase()):t)}
 function tbHTML(){return '<div class="tbar"><button class="tb-c tb-sty" aria-label="Estilo"><b class="tb-sv"></b><small>Estilo</small></button>'+
 '<button class="tb-stop" aria-label="Parar"><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="2.2" fill="currentColor"/></svg></button>'+
 '<button class="tb-play" aria-label="Tocar ou pausar"><svg viewBox="0 0 20 20"><path class="tb-pi" d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button>'+
@@ -1681,7 +1711,7 @@ function tbHTML(){return '<div class="tbar"><button class="tb-c tb-sty" aria-lab
 function tbMenuClose(){const m=document.getElementById('tbmenu');if(m)m.remove();document.removeEventListener('pointerdown',tbMenuOut,true);window.removeEventListener('scroll',tbMenuClose,true);window.removeEventListener('resize',tbMenuClose)}
 function tbMenuOut(e){const m=document.getElementById('tbmenu');if(m&&!m.contains(e.target)&&!e.target.closest('.tb-sty'))tbMenuClose()}
 function tbMenu(btn,names,cur,pick){if(document.getElementById('tbmenu')){tbMenuClose();return}const m=document.createElement('div');m.id='tbmenu';m.className='tbmenu';m.setAttribute('role','menu');
-m.innerHTML=names.map((n,i)=>'<button role="menuitemradio" aria-checked="'+(i===cur)+'" data-i="'+i+'">'+esc(n)+'</button>').join('');document.body.appendChild(m);
+m.innerHTML=names.map((n,i)=>'<button role="menuitemradio" aria-checked="'+(i===cur)+'" data-i="'+i+'">'+esc(niceName(n))+'</button>').join('');document.body.appendChild(m);
 const r=btn.getBoundingClientRect(),mw=m.offsetWidth,mh=m.offsetHeight;let x=Math.max(8,Math.min(innerWidth-mw-8,r.left+r.width/2-mw/2)),y=r.bottom+6;if(y+mh>innerHeight-8)y=Math.max(8,r.top-mh-6);m.style.left=x+'px';m.style.top=y+'px';
 m.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;tbMenuClose();pick(+b.dataset.i)};
 setTimeout(()=>{document.addEventListener('pointerdown',tbMenuOut,true);window.addEventListener('scroll',tbMenuClose,true);window.addEventListener('resize',tbMenuClose)},0)}
@@ -1689,7 +1719,7 @@ function makeTB(sel,cfg){const roots=[...document.querySelectorAll(sel)];roots.f
 const T={reps:store.get('reps_'+cfg.id,0),acc:0,t0:0,iv:0,ending:false},all=q=>roots.flatMap(r=>[...r.querySelectorAll(q)]);
 const fmt=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 T.tick=()=>{const s=T.acc+(T.t0?(performance.now()-T.t0)/1000:0);all('.tb-time').forEach(e=>e.textContent=fmt(s))};
-T.sync=()=>{const on=cfg.playing();all('.tb-sv').forEach(e=>e.textContent=cfg.style());all('.tb-rv').forEach(e=>e.textContent=T.reps?T.reps:'∞');all('.tb-bv').forEach(e=>e.textContent=cfg.bpm());all('.tb-ks').forEach(s=>s.value=String((cfg.key()%12+12)%12));
+T.sync=()=>{const on=cfg.playing();all('.tb-sv').forEach(e=>e.textContent=niceName(cfg.style()));all('.tb-rv').forEach(e=>e.textContent=T.reps?T.reps:'∞');all('.tb-bv').forEach(e=>e.textContent=cfg.bpm());all('.tb-ks').forEach(s=>s.value=String((cfg.key()%12+12)%12));
 all('.tb-pi').forEach(p=>p.setAttribute('d',on?'M5 4h4v12H5zM11 4h4v12h-4z':'M6 3.5l11 6.5-11 6.5z'));all('.tb-play').forEach(b=>b.classList.toggle('on',on));all('.tb-sty').forEach(b=>b.classList.toggle('fixed',!cfg.nextStyle))};
 T.started=()=>{T.ending=false;if(!T.t0)T.t0=performance.now();clearInterval(T.iv);T.iv=setInterval(T.tick,250);T.sync()};
 T.paused=()=>{if(T.t0){T.acc+=(performance.now()-T.t0)/1000;T.t0=0}clearInterval(T.iv);T.tick();T.sync()};
@@ -2093,6 +2123,41 @@ const R=[];document.querySelectorAll('.tbar').forEach(bar=>{if(bar.closest('#rtb
  const r=w.querySelector('input');r.addEventListener('input',()=>{rv.value=r.value;rv.dispatchEvent(new Event('input',{bubbles:true}));sync()});R.push(w)});
 function sync(){R.forEach(w=>{w.querySelector('input').value=rv.value;w.querySelector('.tb-vo2').textContent=rv.value+'%'})}
 rv.addEventListener('input',sync);sync()})();
+
+/* acordes nas práticas: tocar no acorde marca em amarelo; Editar troca a forma (mudanças e acorde ampliado) */
+(function(){const mst=document.getElementById('mstudy'),cv=document.getElementById('cview');if(!mst||!cv)return;
+const PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>';
+let edit=false,selM=null,selC=false;
+const pkM=document.createElement('div');pkM.className='shpk';pkM.hidden=true;const mg=mst.querySelector('.mgrid');mg.after(pkM);
+const pkC=document.createElement('div');pkC.className='shpk';pkC.hidden=true;$('#cvchart').after(pkC);
+/* botão Editar nas barras das práticas de acordes */
+const EB=[];document.querySelectorAll('#mtb .tbar,#dtb .tbar,#cvtb .tbar').forEach(bar=>{if(bar.querySelector('.tb-edit'))return;const b=document.createElement('button');b.type='button';b.className='tb-c tb-edit';b.innerHTML=PEN+'<small>Editar</small>';
+ const pl=bar.querySelector('.tb-time')||bar.querySelector('.tb-play');pl.after(b);EB.push(b);b.onclick=()=>{edit=!edit;if(edit){if(bar.closest('#cvtb'))selC=true;else if(!selM){const f=$('#mchart .cs[data-ch]');if(f)selM=f.dataset.ch}}sync()}});
+function syncBtns(){EB.forEach(b=>{b.setAttribute('aria-pressed',edit);b.querySelector('small').textContent=edit?'Concluir':'Editar'})}
+/* mudanças */
+function mItem(name){for(const [id,n] of PCc()){const sh=SH.find(s=>s.id===id);if(cname(sh,n)===name)return{sh,n}}return null}
+function markM(){if(selM&&!mItem(selM))selM=null;document.querySelectorAll('#mchart .cs[data-ch],#dchart .cs[data-ch]').forEach(x=>x.classList.toggle('sel',x.dataset.ch===selM));document.querySelectorAll('#mchart .cvbar,#dchart .cvbar').forEach(x=>x.classList.toggle('sel',!!(selM&&x.querySelector('.cs.sel'))))}
+function pickHTML(name,list,cur){return '<div class="shpk-h"><b>Formas de '+chordHTML(name)+'</b><small>Escolha como fazer este acorde. A escolha fica salva neste aparelho.</small></div><div class="shpk-l">'+list.map(a=>'<button type="button" data-k="'+esc(a.k)+'" aria-pressed="'+(a.k===cur)+'"><span class="shpk-d">'+chd(a.c,name)+'</span><small>'+esc(a.lab)+'</small></button>').join('')+'</div>'}
+function pickM(){if(!edit){pkM.hidden=true;return}if(!selM){pkM.hidden=false;pkM.innerHTML='<p class="shpk-hint">Toque num acorde da cifra para trocar a forma.</p>';return}
+ const it=mItem(selM);if(!it){pkM.hidden=true;return}const base=shapeToC(it.sh,it.n),L=chAlts(selM,base);pkM.hidden=false;pkM.innerHTML=pickHTML(selM,L,chOv('m',selM)||'base');placeM()}
+function placeM(){const bar=$('#mtb .tbar');if(!bar)return;const r=bar.getBoundingClientRect();if(r.height)pkM.style.bottom=Math.max(8,innerHeight-r.top+8)+'px'}
+addEventListener('resize',()=>{if(!pkM.hidden)placeM()});
+function showM(strum){const it=mItem(selM);if(!it)return;const c=vOf(it.sh,it.n);$('#mbig').innerHTML=$('#dbig').innerHTML=chd(c,selM);if(strum&&!dplaying){audio();ac.resume();playC(c,ac.currentTime+.02)}}
+['#mchart','#dchart'].forEach(id=>$(id).addEventListener('click',e=>{const x=e.target.closest('.cs[data-ch]');if(!x)return;selM=x.dataset.ch;markM();showM(true);pickM()}));
+pkM.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!selM)return;chSetOv('m',selM,b.dataset.k);showM(true);pickM()});
+const _rc=renderChart;renderChart=function(){_rc.apply(this,arguments);markM();pickM()};
+/* acorde ampliado */
+const ckey=it=>it.n+'|'+(it.full||'');
+function applyCv(it){if(!it.c0)it.c0=it.c;const k=chOv('c',ckey(it)),a=k&&chAlts(it.n,it.c0).find(x=>x.k===k);it.c=a?a.c:it.c0}
+const _co=cvOpen;cvOpen=function(list,i){(list||[]).forEach(applyCv);selC=false;return _co.apply(this,arguments)};
+function markC(){const it=cvList[cvI];document.querySelectorAll('#cvchart .cs[data-ch]').forEach(x=>x.classList.toggle('sel',selC));document.querySelectorAll('#cvchart .cvbar').forEach(x=>x.classList.toggle('sel',!!(selC&&x.querySelector('.cs'))));
+ if(!edit||!it){pkC.hidden=true;return}pkC.hidden=false;pkC.innerHTML=pickHTML(it.n,chAlts(it.n,it.c0||it.c),chOv('c',ckey(it))||'base')}
+const _cc=cvChart;cvChart=function(){_cc.apply(this,arguments);if(!edit)selC=false;markC()};
+$('#cvchart').addEventListener('click',e=>{if(!e.target.closest('.cs[data-ch]'))return;selC=true;markC();if(!cvp.on)cvStrum()});
+pkC.addEventListener('click',e=>{const b=e.target.closest('[data-k]'),it=cvList[cvI];if(!b||!it)return;chSetOv('c',ckey(it),b.dataset.k);applyCv(it);cvRender();cvChart();if(!cvp.on)cvStrum()});
+function sync(){syncBtns();markM();pickM();if(selM)showM(false);markC()}
+$('#mclose').addEventListener('click',()=>{edit=false;selM=null;sync()});$('#cvclose').addEventListener('click',()=>{edit=false;selC=false;sync()});
+syncBtns()})();
 
 }
 </script>
