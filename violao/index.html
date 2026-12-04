@@ -2086,6 +2086,14 @@ if(store.get('tab','')==='repertorio')tab('repertorio');
 const nice=t=>NICE[t]||(t===t.toUpperCase()&&/[A-ZÀ-Ú]/.test(t)?t.toLowerCase().replace(/(^|[\s-])(\S)/g,(m,a,c)=>a+c.toUpperCase()):t);
 ['sname','rsttl'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const fix=()=>{const t=el.textContent,n=nice(t);if(n!==t)el.textContent=n};new MutationObserver(fix).observe(el,{childList:true,characterData:true,subtree:true});fix()})})();
 
+/* barra de prática padrão em todas as práticas: sem timer, com Volume (igual à dos Ritmos) */
+(function(){const rv=document.getElementById('rvol');if(!rv)return;const SVG='<svg viewBox="0 0 20 20"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7c1.2 1.6 1.2 4.4 0 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const R=[];document.querySelectorAll('.tbar').forEach(bar=>{if(bar.closest('#rtb'))return;bar.querySelectorAll('.tb-time').forEach(t=>t.style.display='none');if(bar.querySelector('.tb-vol'))return;
+ const w=document.createElement('div');w.className='tb-c tb-vol';w.innerHTML='<span class="tb-vr">'+SVG+'<input type="range" class="tb-vrange" min="0" max="100" aria-label="Volume"></span><small>Volume <b class="tb-vo2"></b></small>';bar.appendChild(w);
+ const r=w.querySelector('input');r.addEventListener('input',()=>{rv.value=r.value;rv.dispatchEvent(new Event('input',{bubbles:true}));sync()});R.push(w)});
+function sync(){R.forEach(w=>{w.querySelector('input').value=rv.value;w.querySelector('.tb-vo2').textContent=rv.value+'%'})}
+rv.addEventListener('input',sync);sync()})();
+
 }
 </script>
 </body></html>
