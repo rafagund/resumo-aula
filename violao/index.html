@@ -936,6 +936,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 /* Campo: Tríades/Tétrades à esquerda da linha dos modos */
 .ch-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-bottom:6px}.ch-top>#ch-modes{margin:0!important}.ch-kslot{justify-self:start}.ch-kslot .chips{margin:0;flex-wrap:nowrap}#v-quintas .ch-prac:empty{display:none}@media (max-width:900px){.ch-top{grid-template-columns:1fr;justify-items:center}.ch-kslot{justify-self:center;order:2}}
+
+/* menu lateral: Seu espaço, Aprender, Mão direita e Ferramentas viram submenus recolhíveis */
+@media (min-width:901px){html:not([data-dock=bottom]) .app:not(.rail) .tabs .ncap{display:flex!important;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;border-radius:8px;transition:color .15s}html:not([data-dock=bottom]) .app:not(.rail) .tabs .ncap:hover{color:#d8d8d2!important}.tabs .ncap .nchev{width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:0 6px 3px 0;transition:transform .2s;opacity:.8}.tabs .ncap.closed .nchev{transform:rotate(-45deg);margin-bottom:0}html:not([data-dock=bottom]) .app:not(.rail) .tabs [data-gc='1']:not([aria-selected=true]){display:none!important}html:not([data-dock=bottom]) .app:not(.rail) .side.tmclosed .tmbox{display:none!important}}.tabs .ncap .nchev{display:none}@media (min-width:901px){html:not([data-dock=bottom]) .app:not(.rail) .tabs .ncap .nchev{display:block}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2478,6 +2481,19 @@ document.addEventListener('click',e=>{const g=hit(e);if(!g)return;e.stopPropagat
 /* centro horizontal da área de conteúdo, para o Praticar fixo ficar no meio */
 (()=>{const m=document.querySelector('main.content');if(!m)return;const up=()=>{const r=m.getBoundingClientRect();document.documentElement.style.setProperty('--mainc',Math.round(r.left+r.width/2)+'px')};
 up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.addEventListener('click',()=>setTimeout(up,320));setTimeout(up,600)})();
+
+/* submenus recolhíveis do menu lateral (estado salvo) */
+(()=>{const nav=document.querySelector('.side .tabs');if(!nav)return;const side=nav.closest('.side');const caps=[...nav.querySelectorAll(':scope>.ncap')];if(!caps.length)return;
+ let st=store.get('navgrp',{});if(!st||typeof st!=='object')st={};
+ caps.forEach((c,ci)=>{c.dataset.g='g'+ci;if(!c.querySelector('.nchev')){const i=document.createElement('i');i.className='nchev';c.appendChild(i)}c.setAttribute('role','button');c.tabIndex=0});
+ const apply=()=>{caps.forEach((c,ci)=>{const closed=st[c.dataset.g]!==undefined?st[c.dataset.g]:true;c.classList.toggle('closed',closed);c.setAttribute('aria-expanded',!closed);
+   let e=c.nextElementSibling;while(e&&!e.classList.contains('ncap')){if(e.matches('[role=tab]'))e.dataset.gc=closed?'1':'0';e=e.nextElementSibling}
+   if(ci===caps.length-1&&side)side.classList.toggle('tmclosed',closed)})};
+ const tg=c=>{const closed=!c.classList.contains('closed');st[c.dataset.g]=closed;store.set('navgrp',st);apply()};
+ caps.forEach(c=>{c.addEventListener('click',e=>{e.stopPropagation();tg(c)});c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg(c)}})});
+ /* abre o grupo da seção atual na primeira vez */
+ const cur=nav.querySelector('[role=tab][aria-selected=true]');if(cur){let e=cur.previousElementSibling;while(e&&!e.classList.contains('ncap'))e=e.previousElementSibling;if(e&&st[e.dataset.g]===undefined)st[e.dataset.g]=false}
+ apply()})();
 
 }
 </script>
