@@ -875,6 +875,11 @@ html[data-ui=light] #v-repertorio .rp-card{background-color:#000}
 .shpk-d svg{display:block;height:92px;width:auto}
 .shpk-l small{font-size:12px;color:var(--muted);max-width:132px;text-align:center;line-height:1.25}
 .shpk-l button[aria-pressed=true] small{color:#f5c542}
+
+/* andamento como lista (igual ao Tom) */
+.tb-n select.tb-bv{appearance:none;-webkit-appearance:none;background:none;border:0;color:#3d9bff;font:500 clamp(22px,2.2vw,28px) "Source Sans 3",sans-serif;text-align:right;text-align-last:right;cursor:pointer;padding:0 2px;min-width:2.2em}
+.tb-n select.tb-bv option{color:#111}
+main select.tb-bv,.study select.tb-bv{background:none!important;border:0!important;border-radius:0!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1701,12 +1706,14 @@ function trName(n,off){if(!off)return n;const m=String(n).match(/^([A-G])([#b♭
 const UPI='<svg viewBox="0 0 20 12"><path d="M3 10l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',DNI='<svg viewBox="0 0 20 12"><path d="M3 2l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* nomes na barra da prática e no menu de estilos em grafia normal (COUNTRY → Country) */
 function niceName(t){t=String(t==null?'':t);const N={'BALADA POP':'Balada Pop','BOSSA NOVA':'Bossa Nova','FUNK-SOUL':'Funk-Soul'};return N[t]||(t===t.toUpperCase()&&/[A-ZÀ-Ú]{2}/.test(t)?t.toLowerCase().replace(/(^|[\s-])(\S)/g,(m,a,c)=>a+c.toUpperCase()):t)}
+/* andamento: lista de 40 a 200 de 5 em 5 (+ o valor atual, se for outro) */
+function tbBpmOpts(v){const L=[];for(let b=40;b<=200;b+=5)L.push(b);if(!L.includes(v))L.push(v);L.sort((a,b)=>a-b);return L.map(b=>'<option value="'+b+'">'+b+'</option>').join('')}
 function tbHTML(){return '<div class="tbar"><button class="tb-c tb-sty" aria-label="Estilo"><b class="tb-sv"></b><small>Estilo</small></button>'+
 '<button class="tb-stop" aria-label="Parar"><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="2.2" fill="currentColor"/></svg></button>'+
 '<button class="tb-play" aria-label="Tocar ou pausar"><svg viewBox="0 0 20 20"><path class="tb-pi" d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button>'+
 '<div class="tb-time">00:00</div>'+
 '<div class="tb-c tb-n"><span class="tb-v tb-rv">1</span><span class="tb-ud"><button data-k="rep" data-d="1" aria-label="Mais repetições">'+UPI+'</button><button data-k="rep" data-d="-1" aria-label="Menos repetições">'+DNI+'</button></span><small>Repetições</small></div>'+
-'<div class="tb-c tb-n"><span class="tb-v tb-bv">60</span><span class="tb-ud"><button data-k="bpm" data-d="1" aria-label="Mais rápido">'+UPI+'</button><button data-k="bpm" data-d="-1" aria-label="Mais devagar">'+DNI+'</button></span><small>Andamento</small></div>'+
+'<div class="tb-c tb-n"><select class="tb-v tb-bv" aria-label="Andamento">'+tbBpmOpts(60)+'</select><span class="tb-ud"><button data-k="bpm" data-d="1" aria-label="Mais rápido">'+UPI+'</button><button data-k="bpm" data-d="-1" aria-label="Mais devagar">'+DNI+'</button></span><small>Andamento</small></div>'+
 '<label class="tb-c tb-key"><select class="tb-ks" aria-label="Tonalidade">'+Array.from({length:12},(_,i)=>'<option value="'+i+'">'+kname(i)+'</option>').join('')+'</select><small>Tom</small></label></div>'}
 function tbMenuClose(){const m=document.getElementById('tbmenu');if(m)m.remove();document.removeEventListener('pointerdown',tbMenuOut,true);window.removeEventListener('scroll',tbMenuClose,true);window.removeEventListener('resize',tbMenuClose)}
 function tbMenuOut(e){const m=document.getElementById('tbmenu');if(m&&!m.contains(e.target)&&!e.target.closest('.tb-sty'))tbMenuClose()}
@@ -1719,12 +1726,12 @@ function makeTB(sel,cfg){const roots=[...document.querySelectorAll(sel)];roots.f
 const T={reps:store.get('reps_'+cfg.id,0),acc:0,t0:0,iv:0,ending:false},all=q=>roots.flatMap(r=>[...r.querySelectorAll(q)]);
 const fmt=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 T.tick=()=>{const s=T.acc+(T.t0?(performance.now()-T.t0)/1000:0);all('.tb-time').forEach(e=>e.textContent=fmt(s))};
-T.sync=()=>{const on=cfg.playing();all('.tb-sv').forEach(e=>e.textContent=niceName(cfg.style()));all('.tb-rv').forEach(e=>e.textContent=T.reps?T.reps:'∞');all('.tb-bv').forEach(e=>e.textContent=cfg.bpm());all('.tb-ks').forEach(s=>s.value=String((cfg.key()%12+12)%12));
+T.sync=()=>{const on=cfg.playing();all('.tb-sv').forEach(e=>e.textContent=niceName(cfg.style()));all('.tb-rv').forEach(e=>e.textContent=T.reps?T.reps:'∞');all('.tb-bv').forEach(e=>{const v=cfg.bpm();if(![...e.options].some(o=>+o.value===v))e.innerHTML=tbBpmOpts(v);e.value=String(v)});all('.tb-ks').forEach(s=>s.value=String((cfg.key()%12+12)%12));
 all('.tb-pi').forEach(p=>p.setAttribute('d',on?'M5 4h4v12H5zM11 4h4v12h-4z':'M6 3.5l11 6.5-11 6.5z'));all('.tb-play').forEach(b=>b.classList.toggle('on',on));all('.tb-sty').forEach(b=>b.classList.toggle('fixed',!cfg.nextStyle))};
 T.started=()=>{T.ending=false;if(!T.t0)T.t0=performance.now();clearInterval(T.iv);T.iv=setInterval(T.tick,250);T.sync()};
 T.paused=()=>{if(T.t0){T.acc+=(performance.now()-T.t0)/1000;T.t0=0}clearInterval(T.iv);T.tick();T.sync()};
 T.reset=()=>{T.acc=0;T.t0=0;clearInterval(T.iv);T.tick();T.sync()};
-T.done=loops=>T.reps>0&&loops>=T.reps;
+T.done=loops=>T.reps>0&&loops>T.reps;
 T.end=(t,fn)=>{if(T.ending)return;T.ending=true;setTimeout(()=>{if(!T.ending)return;T.ending=false;fn();T.paused()},Math.max(0,(t-ac.currentTime)*1000)+60)};
 const step=(k,d)=>{if(k==='rep'){let r=T.reps;r=d>0?(r===0?1:r>=20?0:r+1):(r===0?20:r===1?0:r-1);T.reps=r;store.set('reps_'+cfg.id,r)}else cfg.setBpm(Math.max(30,Math.min(220,cfg.bpm()+d)));T.sync()};
 let hold=0,holdI=0;const stopHold=()=>{clearTimeout(hold);clearInterval(holdI)};
@@ -1736,7 +1743,7 @@ if(b.classList.contains('tb-play')){if(cfg.playing())cfg.stop();else cfg.play();
 else if(b.classList.contains('tb-stop')){T.ending=false;cfg.stop();T.reset()}
 else if(b.classList.contains('tb-sty')&&cfg.styles){tbMenu(b,cfg.styles(),cfg.styleIdx(),i=>{cfg.setStyle(i);T.sync()})}
 else if(b.classList.contains('tb-sty')&&cfg.nextStyle){cfg.nextStyle();T.sync()}});
-r.addEventListener('change',e=>{if(e.target.classList.contains('tb-ks')){cfg.setKey(+e.target.value);T.sync()}})});
+r.addEventListener('change',e=>{if(e.target.classList.contains('tb-ks')){cfg.setKey(+e.target.value);T.sync()}if(e.target.classList.contains('tb-bv')){cfg.setBpm(+e.target.value);T.sync()}})});
 T.sync();T.tick();return T}
 
 /* ritmos */
