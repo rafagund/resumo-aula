@@ -913,10 +913,13 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 #rtb .tbar,#cvtb .tbar,#dtb .tbar,#mtb .tbar,#sttb .tbar{width:fit-content;max-width:calc(100% - 16px);flex-wrap:nowrap;justify-content:center;gap:4px 26px;margin:0 auto;padding:6px 18px;border:1px solid var(--line,rgba(255,255,255,.1));border-radius:20px;background:var(--side,#141414);transition:padding .25s ease,gap .25s ease}#rtb .tbar .tb-vol,#cvtb .tbar .tb-vol,#dtb .tbar .tb-vol,#mtb .tbar .tb-vol,#sttb .tbar .tb-vol{display:none!important}#rtb .tbar small,#cvtb .tbar small,#dtb .tbar small,#mtb .tbar small,#sttb .tbar small{display:block;max-height:18px;overflow:hidden;transition:max-height .25s ease,opacity .2s ease}#rtb .tbar .tb-ud,#cvtb .tbar .tb-ud,#dtb .tbar .tb-ud,#mtb .tbar .tb-ud,#sttb .tbar .tb-ud{max-width:30px;max-height:40px;align-self:center;transition:max-width .25s ease,max-height .25s ease,opacity .2s ease}#rtb .tbar:not(.tbx),#cvtb .tbar:not(.tbx),#dtb .tbar:not(.tbx),#mtb .tbar:not(.tbx),#sttb .tbar:not(.tbx){gap:0 18px;padding:5px 16px}#rtb .tbar:not(.tbx) small,#cvtb .tbar:not(.tbx) small,#dtb .tbar:not(.tbx) small,#mtb .tbar:not(.tbx) small,#sttb .tbar:not(.tbx) small{max-height:0;opacity:0}#rtb .tbar:not(.tbx) .tb-ud,#cvtb .tbar:not(.tbx) .tb-ud,#dtb .tbar:not(.tbx) .tb-ud,#mtb .tbar:not(.tbx) .tb-ud,#sttb .tbar:not(.tbx) .tb-ud{max-width:0;max-height:0;opacity:0;pointer-events:none}#rtb .tbar:not(.tbx) .tb-n .tb-v,#cvtb .tbar:not(.tbx) .tb-n .tb-v,#dtb .tbar:not(.tbx) .tb-n .tb-v,#mtb .tbar:not(.tbx) .tb-n .tb-v,#sttb .tbar:not(.tbx) .tb-n .tb-v{font-size:21px}#rtb .tbar:not(.tbx) .tb-ms,#cvtb .tbar:not(.tbx) .tb-ms,#dtb .tbar:not(.tbx) .tb-ms,#mtb .tbar:not(.tbx) .tb-ms,#sttb .tbar:not(.tbx) .tb-ms{font-size:21px!important}#rtb .tbar:not(.tbx) .tb-play,#cvtb .tbar:not(.tbx) .tb-play,#dtb .tbar:not(.tbx) .tb-play,#mtb .tbar:not(.tbx) .tb-play,#sttb .tbar:not(.tbx) .tb-play{width:40px;height:40px}#rtb .tbar:not(.tbx) .tb-play svg,#cvtb .tbar:not(.tbx) .tb-play svg,#dtb .tbar:not(.tbx) .tb-play svg,#mtb .tbar:not(.tbx) .tb-play svg,#sttb .tbar:not(.tbx) .tb-play svg{width:28px;height:28px}@media (max-width:700px){#rtb .tbar,#cvtb .tbar,#dtb .tbar,#mtb .tbar,#sttb .tbar{display:flex;flex-wrap:nowrap;width:auto;max-width:calc(100% - 12px);gap:0 10px!important;padding:5px 12px!important}#rtb .tbar .tb-sty b,#mtb .tbar .tb-sty b{font-size:15px}}
 
 /* botão Praticar centralizado, com o mesmo contorno em pílula da barra da prática */
-.practice,.practice:hover{background:var(--side,#141414)!important;color:#f2f2f2!important;border:1px solid var(--line,rgba(255,255,255,.1))!important;border-radius:20px!important;box-shadow:none!important;min-height:52px;padding:0 30px;font-weight:600;transition:border-color .2s,background .2s}.practice:hover{border-color:rgba(255,255,255,.28)!important;background:#1b1b1b!important}.practice svg{width:15px;height:15px}#dpract,#epract{display:flex;margin:14px auto 0}#v-quintas .ch-prac{display:grid;justify-items:center;gap:14px}#v-quintas .ch-prac .chips{justify-self:center}#mstudy .stctrl>#mbeats{margin:0 auto 2px}
+.practice,.practice:hover{background:var(--side,#141414)!important;color:#f2f2f2!important;border:1px solid var(--line,rgba(255,255,255,.1))!important;border-radius:20px!important;box-shadow:none!important;min-height:52px;padding:0 30px;font-weight:600;transition:border-color .2s,background .2s}.practice:hover{border-color:rgba(255,255,255,.28)!important;background:#1b1b1b!important}.practice svg{width:15px;height:15px}#dpract,#epract{display:flex;margin:14px auto 0}#mstudy .stctrl>#mbeats{margin:0 auto 2px}
 
 /* Ritmos no celular: a sequência encolhe para caber na tela (sem rolagem lateral) */
 @media (max-width:700px){#v-ritmos,#v-ritmos>*,#v-ritmos .panel,#v-ritmos #bar{min-width:0;max-width:100%}#v-ritmos #bar>*{min-width:0}#v-ritmos #bar svg{max-width:100%}#v-ritmos,#v-ritmos #stage{grid-template-columns:minmax(0,1fr)!important}#v-ritmos #bar .sym{width:100%!important;max-width:100%}}
+
+/* Praticar centralizado na página em todas as seções; botões do topo menores */
+.prrow{display:flex;justify-content:center;width:100%;margin:18px 0 4px;grid-column:1/-1}.prrow .practice{margin:0!important}.tbcta{height:28px!important;padding:0 13px!important;font:500 12.5px Inter,system-ui,sans-serif!important;letter-spacing:.01em}.lgbtn{height:28px!important;padding:0 9px 0 8px!important;gap:5px!important;font:600 11.5px Inter,system-ui,sans-serif!important;border-color:rgba(255,255,255,.12)!important}.lgbtn svg{width:14px!important;height:14px!important}.lgbtn i{width:5px!important;height:5px!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1004,7 +1007,7 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 <div class="panel sub acp"><h3>Lista de acordes I</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist1"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l1" data-vname="Lista de acordes I"></div></aside></div></div>
 <div class="panel sub acp"><h3>Lista de acordes II</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist2"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l2" data-vname="Lista de acordes II"></div></aside></div></div>
 <div class="panel sub acp"><h3>Lista de acordes III</h3><div class="acgrid"><div class="acmain"><div class="shapes ch" id="clist3"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-l3" data-vname="Lista de acordes III"></div></aside></div></div>
-<div class="panel sub acp"><h3 style="display:none">Acordes com sétima</h3><div class="acgrid"><div class="acmain"><div class="controls"><label class="f">Tônica<select id="c7root"></select></label><div class="f"><span>Tônica na corda</span><div class="chips" id="c7rsel"></div></div></div><div class="shapes ch" id="c7list"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-7" data-vname="Acordes com sétima"></div></aside></div></div>
+<div class="panel sub acp"><h3 style="display:none">Acordes com sétima</h3><div class="acgrid"><div class="acmain"><div class="controls"><label class="f">Tônica<select id="c7root"></select></label><div class="f"><span>Tônica na corda</span><div class="chips" id="c7rsel"></div></div></div><div class="shapes ch" id="c7list"></div></div><aside class="acvid"><div class="vlab">Exemplo dos Acordes</div><div class="video" data-vslot="ac-7" data-vname="Acordes com sétima"></div></aside></div><div class="prrow"><button class="practice" id="c7pract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div></div>
 </section>
 <section class="view" id="v-pestanas" hidden>
 <div class="head"><div style="display:grid;gap:8px"><h2>Pestanas</h2></div></div>
@@ -1015,6 +1018,7 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 <p class="muted">Escolha a forma e a casa da pestana. O nome do acorde muda conforme a casa. Toque no acorde para ouvir.</p>
 <div class="controls"><label class="f">Casa da pestana<select id="sfret"></select></label><div class="chips" id="sform"></div></div>
 <div class="shapes" id="shapes"></div>
+<div class="prrow"><button class="practice" id="spract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div>
 </div>
 <div class="panel sub">
 <h3>Estudo de mudanças</h3>
@@ -1438,9 +1442,9 @@ function voiceFor(nm){const p=chParse(nm);if(!p)return shapeToC(SH[0],1);
  const v=V[p.q]||V[p.q.replace('b','♭').replace('#','♯')]||V[''],rs=v[0];let r=((p.pc-OPEN[rs])%12+12)%12;const mn=Math.min(...v[1].filter(x=>x!==null));while(r+mn<1)r+=12;
  const fr=v[1].map(x=>x===null?null:r+x),st=Math.min(...fr.filter(x=>x));
  return {fr,fg:v[2].map((g,k)=>v[3]&&g===1&&k!==rs?'':g),start:st,barre:v[3]?{f:r,a:rs,b:5}:null,root:[rs],bass:rs,ima:[3,4,5]}}
-function dItems(){if(dCust)return dCust.names.map(n=>{const nm=trName(n,dOff),base=voiceFor(nm);return{n:nm,base,c:vName(nm,base)}});
+function dItems(){if(dCust)return dCust.names.map((n,k)=>{const it=dCust.items&&dCust.items[k];if(it&&it.n===n&&!dOff)return{n,base:it.c,c:vName(n,it.c)};const nm=trName(n,dOff),base=voiceFor(nm);return{n:nm,base,c:vName(nm,base)}});
  return PCc().map(([id,n])=>{const sh=SH.find(s=>s.id===id),nm=cname(sh,n),base=shapeToC(sh,n);return{n:nm,base,c:vName(nm,base),sh,f:n}})}
-function dLabel(){return dCust?trName(dCust.ton,dOff)+' '+dCust.mode:''}
+function dLabel(){return dCust?(dCust.label!=null?dCust.label:trName(dCust.ton,dOff)+' '+dCust.mode):''}
 
 function chAlts(name,base){const p=chParse(name),L=[];if(base)L.push({k:'base',lab:'Padrão',c:base});if(!p)return L;
 [...CL1,...CL2,...CL3].forEach(o=>{const q=chParse(o.n);if(q&&q.pc===p.pc&&q.q===p.q)L.push({k:'o:'+o.n,lab:'Aberto',c:o})});
@@ -1618,7 +1622,7 @@ const SIM='<svg class="sim" viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" f
 function drillBars(){const p=PRE[dpre]||PRE[0],per=dPer(),L=dItems(),total=L.length*per,n=METER,nb=Math.ceil(total/n),bars=[];
 for(let k=0;k<nb;k++){const ch=[];for(let t=n*k;t<n*k+n&&t<total;t++)if(t%per===0){ch.push(L[t/per].n)}bars.push(ch)}return bars}
 function renderChart(){const bars=drillBars(),rows=[];for(let i=0;i<bars.length;i+=4)rows.push(bars.slice(i,i+4));const SW='<svg viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#fff"/><circle cx="31" cy="30" r="4.2" fill="#fff"/><path d="M6 37L30 3h6L12 37z" fill="#fff"/></svg>';
-let o='<div class="cvph"><span>'+(dCust?'Campo Harmônico · '+esc(dLabel()):'Exercício de Mudança '+(dpre+1)+' · '+esc(STYLE[dpre]||'Rock'))+'</span><b>'+bars.length+' compassos</b></div>';
+let o='<div class="cvph"><span>'+(dCust?esc(dCust.title||'Campo Harmônico')+' · '+esc(dLabel()):'Exercício de Mudança '+(dpre+1)+' · '+esc(STYLE[dpre]||'Rock'))+'</span><b>'+bars.length+' compassos</b></div>';
 rows.forEach((r,ri)=>{const last=ri===rows.length-1;o+='<div class="cvrow">'+(ri===0?'<div class="cvts">'+mNum()+'<i></i>'+mDen()+'</div>':'<div class="cvts cvts0"></div>');
 for(let j=0;j<4;j++){const bi=ri*4+j,ch=r[j],le=j===3&&last;if(!ch){o+='<div class="cvbar'+(le?' cvle':'')+'"></div>';continue}
 const rp=dCust&&bi>0&&ch.length&&bars[bi-1]&&bars[bi-1].join('|')===ch.join('|');
@@ -2115,7 +2119,7 @@ let sv='';for(let i=0;i<12;i++){const a0=(i-.5)*Math.PI/6,a1=(i+.5)*Math.PI/6,am
 sv+='<text class="ctr" x="'+C+'" y="'+(C-14)+'">TONALIDADE</text><text class="ctrb" id="cq-ctr" x="'+C+'" y="'+(C+22)+'">C</text>';
 const vq=mk('quintas','Campo Harmônico','Escolha o tom no ciclo e o campo: maior ou menor nos três modos (natural, harmônico e melódico). Toque num acorde para ouvir.',
 '<div class="chips ch-modes" id="ch-modes">'+[['M','Maior'],['mn','Menor natural'],['mh','Menor harmônico'],['mm','Menor melódico']].map(x=>'<button class="chip" data-m="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>').join('')+'</div>'+
-'<div class="cq-grid"><svg id="cq-svg" viewBox="0 0 520 520" role="group" aria-label="Ciclo das quintas: escolha o tom">'+sv+'</svg><div class="cq-info" id="cq-info"></div></div>');
+'<div class="cq-grid"><svg id="cq-svg" viewBox="0 0 520 520" role="group" aria-label="Ciclo das quintas: escolha o tom">'+sv+'</svg><div class="cq-info" id="cq-info"></div></div><div class="prrow"><button class="practice" id="ch-pract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div>');
 const $q=s=>vq.querySelector(s);let chK=store.get('ch_k',3)===4?4:3,qi=+store.get('cq_i',0)||0,qm=store.get('ch_m','');if(!['M','mn','mh','mm'].includes(qm))qm=store.get('cq_q','M')==='m'?'mn':'M';
 /* campos: intervalos, tríades e tétrades (qualidade → intervalos) */
 const CF={M:{n:'maior',iv:[0,2,4,5,7,9,11],t:['','m','m','','','m','°'],t4:['7M','m7','m7','7M','7','m7','m7(♭5)'],rn:['I','ii','iii','IV','V','vi','vii°']},
@@ -2135,7 +2139,7 @@ function qRender(){const ring=qm==='M'?'M':'m',f=CF[qm],ton=ring==='M'?MAJ[qi]:M
  $q('#cq-info').innerHTML='<div><span class="tllab">Campo Harmônico</span><h3>'+ton+' '+f.n+'</h3></div><dl class="cq-kv"><dt>Armadura</dt><dd>'+sig(qi)+(qi?' ('+sigList(qi)+')':'')+'</dd><dt>Relativa</dt><dd>'+rel+'</dd>'+(alt?'<dt>Enarmônica</dt><dd>'+alt+(ring==='M'?' maior':' menor')+'</dd>':'')+'</dl>'+
  '<div style="display:grid;gap:8px"><span class="tllab">Escala</span><div class="cq-scale">'+sc.map(n=>'<span>'+n+'</span>').join('')+'</div></div>'+
  row(f.t,'Tríades · toque para ouvir')+row(f.t4,'Tétrades · toque para ouvir')+
- '<div class="ch-prac"><div class="chips" id="ch-kind"><button class="chip" data-k="3" aria-pressed="'+(chK===3)+'">Tríades</button><button class="chip" data-k="4" aria-pressed="'+(chK===4)+'">Tétrades</button></div><button class="practice" id="ch-pract"><svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>Praticar</button></div>';
+ '<div class="ch-prac"><div class="chips" id="ch-kind"><button class="chip" data-k="3" aria-pressed="'+(chK===3)+'">Tríades</button><button class="chip" data-k="4" aria-pressed="'+(chK===4)+'">Tétrades</button></div></div>';
  store.set('cq_i',qi);store.set('ch_m',qm)}
 $q('#ch-modes').addEventListener('click',e=>{const c=e.target.closest('[data-m]');if(!c)return;qm=c.dataset.m;qRender()});
 $q('#cq-svg').addEventListener('click',e=>{const g=e.target.closest('.sg');if(!g)return;qi=+g.dataset.i;if(g.dataset.q==='M')qm='M';else if(qm==='M')qm='mn';qRender();const ton=qm==='M'?MAJ[qi]:MIN[qi];playQ(ton,qm==='M'?'':'m')});
@@ -2147,6 +2151,14 @@ function chPractice(){const ring=qm==='M'?'M':'m',f=CF[qm],ton=ring==='M'?MAJ[qi
  try{dstop()}catch(e){}chSave={off:dOff,per:$('#dper').value};dOff=0;dCust={ton,mode:f.n,names:(a=>a.length%2?a.concat(a[a.length-1]):a)(sc.map((n,k)=>n+L[k]))};$('#dper').value='4';
  const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Campo Harmônico';openM()}
 $('#mclose').addEventListener('click',()=>{if(!chSave)return;dCust=null;dOff=chSave.off;store.set('doff',dOff);$('#dper').value=chSave.per;chSave=null;const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Estudo de mudanças';renderDrill(0)});
+/* Praticar em Campo Harmônico, Acordes com sétima e Formas móveis (usa a tela do Estudo de mudanças) */
+(()=>{const go=(title,label,items)=>{if(!items.length)return;try{dstop()}catch(e){}if(!chSave)chSave={off:dOff,per:$('#dper').value};dOff=0;
+ const it=items.length%2?items.concat(items[items.length-1]):items;dCust={ton:(it[0].n.match(/^[A-G][#b♭♯]?/)||['C'])[0],mode:'',label,title,items:it,names:it.map(x=>x.n)};$('#dper').value='4';
+ const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent=title;openM()};
+ const cp=$('#ch-pract');if(cp)cp.addEventListener('click',()=>chPractice());
+ const c7=$('#c7pract');if(c7)c7.addEventListener('click',()=>{const L=c7cur();go('Acordes com sétima','Tônica na '+c7rs+'ª corda',L.map(c=>({n:c.n,c})))});
+ window.rvListPractice=go;
+})();
 qRender();
 
 /* ---------- navegação ---------- */
@@ -2422,6 +2434,9 @@ const unlock=()=>{try{const c=audio();if(c.state!=='running')c.resume().catch(()
 ['touchend','click','keydown'].forEach(t=>document.addEventListener(t,unlock,{capture:true,passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!=='running')ac.resume().catch(()=>{})});
 })();
+
+/* Praticar das Formas móveis */
+(()=>{const sp=$('#spract');if(sp)sp.addEventListener('click',()=>{const L=SH.filter(s=>bform==='todas'||s.f===bform);window.rvListPractice('Formas móveis','Pestana na '+bfret+'ª casa',L.map(s=>({n:cname(s,bfret),c:shapeToC(s,bfret)})))})})();
 
 }
 </script>
