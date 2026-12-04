@@ -920,6 +920,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 /* Praticar centralizado na página em todas as seções; botões do topo menores */
 .prrow{display:flex;justify-content:center;width:100%;margin:18px 0 4px;grid-column:1/-1}.prrow .practice{margin:0!important}.tbcta{height:28px!important;padding:0 13px!important;font:500 12.5px Inter,system-ui,sans-serif!important;letter-spacing:.01em}.lgbtn{height:28px!important;padding:0 9px 0 8px!important;gap:5px!important;font:600 11.5px Inter,system-ui,sans-serif!important;border-color:rgba(255,255,255,.12)!important}.lgbtn svg{width:14px!important;height:14px!important}.lgbtn i{width:5px!important;height:5px!important}
+
+/* Praticar rente ao rodapé da tela enquanto a seção está visível; tamanho acompanha o dispositivo */
+.prrow,.rprow,#dpract,#epract{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6}.prrow,.rprow{pointer-events:none}.prrow .practice,.rprow .practice{pointer-events:auto}.practice{min-height:clamp(44px,3.2vw,72px);padding:0 clamp(22px,2vw,40px);font-size:clamp(15px,1.05vw,22px);box-shadow:0 8px 28px rgba(0,0,0,.55)!important}.practice svg{width:clamp(13px,.9vw,20px)!important;height:clamp(13px,.9vw,20px)!important}.prrow,.rprow,#dpract,#epract{bottom:calc(var(--dockh,0px) + 14px + env(safe-area-inset-bottom,0px))}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2437,6 +2440,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.st
 
 /* Praticar das Formas móveis */
 (()=>{const sp=$('#spract');if(sp)sp.addEventListener('click',()=>{const L=SH.filter(s=>bform==='todas'||s.f===bform);window.rvListPractice('Formas móveis','Pestana na '+bfret+'ª casa',L.map(s=>({n:cname(s,bfret),c:shapeToC(s,bfret)})))})})();
+
+/* altura do menu inferior (quando existe) para o Praticar ficar logo acima dele */
+(()=>{const skip=e=>e.closest('.prrow,.rprow,#dpract,#epract,.thsw');let raf=0;
+const up=()=>{raf=0;let h=0;for(const x of [innerWidth/2,innerWidth/3]){for(const el of document.elementsFromPoint(x,innerHeight-12)){if(skip(el))continue;let e=el;while(e&&e!==document.body&&getComputedStyle(e).position!=='fixed')e=e.parentElement;if(e&&e!==document.body){const r=e.getBoundingClientRect();if(r.width>innerWidth*.4)h=Math.max(h,Math.round(innerHeight-r.top))}break}}
+ document.documentElement.style.setProperty('--dockh',h+'px')};
+const q=()=>{if(!raf)raf=requestAnimationFrame(up)};up();addEventListener('resize',q);addEventListener('scroll',q,{passive:true});document.addEventListener('click',()=>setTimeout(q,350));setTimeout(up,600)})();
 
 }
 </script>
