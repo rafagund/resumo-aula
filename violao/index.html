@@ -886,6 +886,10 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 .tbmenu.tbm-grid button{text-align:center;padding:9px 12px;font-variant-numeric:tabular-nums}
 .tbmenu.tbm-grid button[aria-checked=true]::after{content:''}
 .tbmenu.tbm-grid button[aria-checked=true]{box-shadow:inset 0 0 0 1px rgba(236,220,188,.5)}
+
+/* sugestões de músicas e bases removidas dos ritmos (o professor indica) */
+#v-ritmos .rsugg{display:none!important}
+#v-ritmos .cols:has(>.rsugg){grid-template-columns:minmax(0,1fr)!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -928,7 +932,7 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 <div class="head"><div style="display:grid;gap:8px"><div class="meta" id="smeta"></div><h2 id="sname">Pop</h2></div></div>
 <div class="cols">
 <div class="panel sub"><h3>Vídeo do professor</h3><div class="video" id="video"></div></div>
-<div class="panel sub">
+<div class="panel sub rsugg" hidden>
 <h3 hidden>Como tocar</h3><p class="note" id="stip" hidden></p>
 <h3>Músicas para praticar</h3><div class="songs" id="ssongs"></div>
 <h3 style="margin-top:6px">Bases de bateria</h3><div class="bases" id="sbases"></div>
