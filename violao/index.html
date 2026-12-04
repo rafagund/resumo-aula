@@ -926,6 +926,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 /* bolinha do dedo toca só a nota */
 .fgn{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .12s}.fgn:hover{transform:scale(1.12)}.fgn.hit{transform:scale(1.3)}
+
+/* ciclo de tons das Escalas no computador: marrom claro mais elegante */
+@media (min-width:901px){#wheel svg>circle:first-of-type{fill:#c8a576}#wheel .seg path{stroke:rgba(74,48,24,.38)}#wheel .seg text{fill:#4b321c}#wheel .seg[aria-checked=true] path{fill:rgba(62,38,16,.5)}#wheel .seg[aria-checked=true] text{fill:#24160a}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
