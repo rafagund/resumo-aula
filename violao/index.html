@@ -854,6 +854,9 @@ html[data-ui=light] .shape,html[data-ui=light] .rcard,html[data-ui=light] .rp-it
 #v-repertorio .rp-dl{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center}
 #v-repertorio .rp-dl svg{width:18px;height:18px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html[data-ui=light] #v-repertorio .rp-card{background-color:#000}
+/* violão sem cabeça/tarraxas em todos os modos */
+.cvneck svg{min-width:0!important;width:100%!important;height:auto!important;max-height:62vh}
+@media (max-width:760px){.cvneck svg{min-width:520px!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1467,7 +1470,7 @@ const cvBase=()=>{const c=cvList[cvI].c,r=(c.root&&c.root.length)?c.root[0]:(c.b
 const cvC=()=>{const c=cvList[cvI].c;if(!cvOff)return c;return Object.assign({},c,{fr:c.fr.map(f=>f===null?null:f+cvOff),capo:cvOff,barre:c.barre?Object.assign({},c.barre,{f:c.barre.f+cvOff}):null})};
 function cvStrum(){const c=cvC();audio();ac.resume();let t=ac.currentTime+.02,k=0;c.fr.forEach((fr,i)=>{if(fr===null)return;pluck(OPEN[i]+fr,t+k*.035,.14,1.8);k++})}
 function cvArp(){const c=cvC();audio();ac.resume();let t=ac.currentTime+.02;const ord=c.bass!=null&&c.ima?[c.bass,...c.ima,...c.ima.slice(0,-1).reverse()]:c.fr.map((f,i)=>i).filter(i=>c.fr[i]!==null);ord.forEach((i,j)=>{if(c.fr[i]!==null)pluck(OPEN[i]+c.fr[i],t+j*.22,.16,1.4)})}
-function cvRender(){const it=cvList[cvI];$('#cvname').textContent=trName(it.n,cvOff);$('#cvfull').textContent=cvOff?'Forma de '+it.n+' · capo na '+cvOff+'ª casa':(it.full||'');$('#cvsvg').setAttribute('viewBox','262 -138 746 276');$('#cvsvg').innerHTML=hnk(cvC());if(window.__ctb)CTB.sync();const nx=cvList[(cvI+1)%cvList.length];$('#cvpos').innerHTML='<span>'+esc(trName(nx.n,cvOff))+'</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';$('#cvarp').innerHTML=$('#cvpos').innerHTML;const nk=document.querySelector('.cvneck');requestAnimationFrame(()=>{nk.scrollLeft=nk.scrollWidth})}
+function cvRender(){const it=cvList[cvI];$('#cvname').textContent=trName(it.n,cvOff);$('#cvfull').textContent=cvOff?'Forma de '+it.n+' · capo na '+cvOff+'ª casa':(it.full||'');$('#cvsvg').setAttribute('viewBox','262 -138 578 276');$('#cvsvg').innerHTML=hnk(cvC());if(window.__ctb)CTB.sync();const nx=cvList[(cvI+1)%cvList.length];$('#cvpos').innerHTML='<span>'+esc(trName(nx.n,cvOff))+'</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';$('#cvarp').innerHTML=$('#cvpos').innerHTML;const nk=document.querySelector('.cvneck');requestAnimationFrame(()=>{nk.scrollLeft=nk.scrollWidth})}
 function cvOpen(list,i){cvList=list;cvI=i;cvOff=0;$('#cvprac').hidden=true;$('#cvpr').setAttribute('aria-expanded','false');$('#cview').hidden=false;document.body.style.overflow='hidden';cvRender();cvStrum()}
 function cvClose(){cvpStop();$('#cview').hidden=true;document.body.style.overflow=''}
 function cvGo(d){const was=cvp.on;cvpStop();cvI=(cvI+d+cvList.length)%cvList.length;cvRender();cvChart();if(was)$('#cvpplay').click();else cvStrum()}
