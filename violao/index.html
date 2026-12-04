@@ -2115,6 +2115,8 @@ function qRender(){const ring=qm==='M'?'M':'m',f=CF[qm],ton=ring==='M'?MAJ[qi]:M
  vq.querySelectorAll('#ch-modes .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.m===qm));
  vq.querySelectorAll('#cq-svg .sg').forEach(g=>{const i=+g.dataset.i,q=g.dataset.q;g.classList.toggle('on',i===qi&&q===ring);g.classList.toggle('nb',q===ring&&(i===(qi+1)%12||i===(qi+11)%12));g.classList.toggle('rel',i===qi&&q!==ring)});
  $q('#cq-ctr').textContent=ton+(ring==='m'?'m':'');
+ {const sM=chK===4?'7M':'',sm=chK===4?(qm==='mh'||qm==='mm'?'m(7M)':'m7'):'m';vq.querySelectorAll('#cq-svg .sg').forEach(g=>{const i=+g.dataset.i,t=g.querySelector('text');if(!t)return;
+  if(g.dataset.q==='M'){t.innerHTML=MAJ[i]+(sM?'<tspan style="font-size:.62em">'+sM+'</tspan>':'')}else{t.innerHTML=MIN[i]+(chK===4?'<tspan style="font-size:.8em">'+sm+'</tspan>':'m')}})}
  const rel=ring==='M'?MIN[qi]+' menor':MAJ[qi]+' maior',alt=ring==='M'?ALT[qi]:MALT[qi];
  const row=(L,lab)=>'<div style="display:grid;gap:8px"><span class="tllab">'+lab+'</span><div class="cq-field">'+sc.map((n,k)=>'<button data-r="'+n+'" data-q="'+L[k]+'"><b>'+n+L[k]+'</b><small>'+f.rn[k]+'</small></button>').join('')+'</div></div>';
  $q('#cq-info').innerHTML='<div><span class="tllab">Campo Harmônico</span><h3>'+ton+' '+f.n+'</h3></div><dl class="cq-kv"><dt>Armadura</dt><dd>'+sig(qi)+(qi?' ('+sigList(qi)+')':'')+'</dd><dt>Relativa</dt><dd>'+rel+'</dd>'+(alt?'<dt>Enarmônica</dt><dd>'+alt+(ring==='M'?' maior':' menor')+'</dd>':'')+'</dl>'+
