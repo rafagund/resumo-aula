@@ -971,6 +971,10 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 /* Pestanas: Dicas de pestana mais abaixo, separadas dos diagramas */
 #v-pestanas .panel ol.tips{margin-top:12px}#v-pestanas .panel h3:has(+ol.tips){margin-top:clamp(56px,7vw,96px)!important;padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--line,rgba(255,255,255,.08))}
+
+/* PR170: practice bars never cover content; chord practice fits the screen */
+.study .stctrl,.rsbody>#rtb{position:relative!important;bottom:auto!important}
+#cview:has(#cvprac:not([hidden])) #cvsvg{max-height:max(220px,calc(100vh - 540px));width:100%}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
