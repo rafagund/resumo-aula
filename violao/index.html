@@ -955,6 +955,16 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 /* barras de prática móveis: arraste pela alça */
 .tbgrip{display:flex;align-items:center;justify-content:center;width:18px;align-self:stretch;margin:0 -6px 0 -8px;cursor:grab;touch-action:none;opacity:.55;flex:none}.tbgrip:hover{opacity:1}.tbgrip svg{width:10px;height:16px;fill:currentColor}.tbar.tbdrag{cursor:grabbing;transition:none!important;box-shadow:0 10px 30px rgba(0,0,0,.5)}.tbar.tbdrag .tbgrip{cursor:grabbing}.tbar.tbmoved{position:relative;z-index:40}
 .tbar:has(.tbgrip){cursor:grab;touch-action:none}body.tbdragging,body.tbdragging *{user-select:none!important;-webkit-user-select:none!important}.tbar:has(.tbgrip){user-select:none;-webkit-user-select:none}.tbar:has(.tbgrip) :is(button,select,input,a){cursor:pointer}
+
+/* Repertório: cadastrar música por link do Drive */
+.rp-new{cursor:pointer;font-family:inherit}
+.rpdlg{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(0,0,0,.6);padding:16px}.rpdlg[hidden]{display:none}
+.rpdlg form{width:min(460px,100%);background:#121212;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:18px;padding:22px;display:grid;gap:12px;color:#f2f2f2}
+.rpdlg h3{margin:0;font-size:20px}.rpdlg p{margin:0;color:#9a9a94;font-size:13.5px}
+.rpdlg label{display:grid;gap:5px;font-size:13px;color:#b8b8b2}.rpdlg input,.rpdlg select{height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0b0b0b;color:#f2f2f2;padding:0 12px;font:inherit;font-size:15px}
+.rpdlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rpdlg .err{color:#e08a90;font-size:13px;min-height:16px}
+.rpdlg .acts{display:flex;justify-content:flex-end;gap:10px}.rpdlg .acts button{height:42px;padding:0 18px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.14);background:none;color:#f2f2f2}.rpdlg .acts .ok{background:#dcc49c;color:#1a140c;border-color:#dcc49c}
+.rp-card.rp-mine{position:relative}.rp-del{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#bbb;font-size:14px;line-height:22px;cursor:pointer;display:none}.rp-card.rp-mine:hover .rp-del{display:block}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2235,16 +2245,16 @@ const LV=['Todas','Iniciante','Intermediário','Avançado'];
 const RIT=[['','TODOS']].concat(R.filter(r=>(r.g||'rit')==='rit').map(r=>[r.id,r.name]));
 const DL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>';
 const v=document.createElement('section');v.className='view tlv';v.id='v-repertorio';v.hidden=true;
-v.innerHTML='<div class="head"><div style="display:grid;gap:8px"><h2>Repertório</h2><p class="hdesc">Cifras do professor, por ritmo e nível. Escolha o ritmo e toque na música para abrir a cifra e baixar.</p></div><a class="rp-new" href="https://drive.google.com/drive/folders/1CJHdQGxvM9Qq1sejSai1YiBOB36TFjee" target="_blank" rel="noopener" title="Abre a pasta de cifras no Drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cadastrar nova música</a></div>'+
+v.innerHTML='<div class="head"><div style="display:grid;gap:8px"><h2>Repertório</h2><p class="hdesc">Cifras do professor, por ritmo e nível. Escolha o ritmo e toque na música para abrir a cifra e baixar.</p></div><button type="button" class="rp-new" title="Cole o link compartilhado do Drive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cadastrar nova música</button></div>'+
 '<div class="chips rp-rit" id="rp-rit">'+RIT.map(r=>'<button class="chip" data-r="'+r[0]+'" aria-pressed="false">'+r[1]+'</button>').join('')+'</div>'+
 '<div class="rp-bar"><div class="chips" id="rp-lv">'+LV.map((l,i)=>'<button class="chip" data-l="'+i+'" aria-pressed="'+(i===0)+'">'+l+'</button>').join('')+'</div>'+
 '<input class="rp-search" id="rp-q" type="search" placeholder="Buscar música ou artista" autocomplete="off"></div>'+
 '<div id="rp-out"></div><div class="rp-empty" id="rp-empty" hidden><b>Nenhuma música encontrada</b><p class="muted">O professor ainda vai indicar músicas para este filtro.</p></div>';
 main.appendChild(v);
 let lv=+store.get('rp_lv',0)||0,q='',rit=store.get('rp_rit','')||'';if(!RIT.some(r=>r[0]===rit))rit='';
-const card=m=>'<a class="rp-card" href="'+esc(m.url)+'" target="_blank" rel="noopener"><div><b>'+esc(m.t)+'</b>'+(m.a?'<small>'+esc(m.a)+'</small>':'')+'</div><span class="rp-dl">'+DL+'</span></a>';
-function render(){const qs=q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
- const L=MUS.filter(m=>/^https:\/\//.test(m.url)&&(!lv||m.lv===lv)&&(!rit||m.r===rit)&&(!qs||(m.t+' '+m.a).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(qs))).sort((a,b)=>a.t.localeCompare(b.t,'pt'));
+const card=m=>'<a class="rp-card'+(m.cid?' rp-mine':'')+'" href="'+esc(m.url)+'" target="_blank" rel="noopener"'+(m.cid?' data-cid="'+esc(m.cid)+'"':'')+'><div><b>'+esc(m.t)+'</b>'+(m.a?'<small>'+esc(m.a)+'</small>':'')+'</div><span class="rp-dl">'+DL+'</span></a>';
+function render(){window.rvRpRender=render;const qs=q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+ const L=MUS.concat(window.rvExtraSongs||[]).filter(m=>/^https:\/\//.test(m.url)&&(!lv||m.lv===lv)&&(!rit||m.r===rit)&&(!qs||(m.t+' '+m.a).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(qs))).sort((a,b)=>a.t.localeCompare(b.t,'pt'));
  v.querySelectorAll('#rp-lv .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.l===lv));v.querySelectorAll('#rp-rit .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.r===rit));
  const groups=lv?[lv]:[1,2,3];let h='';
  groups.forEach(g=>{const G=L.filter(m=>m.lv===g);if(!G.length)return;h+='<section class="rp-grp"><h3>'+LV[g]+'<span>'+G.length+(G.length===1?' música':' músicas')+'</span></h3><div class="rp-grid2">'+G.map(card).join('')+'</div></section>'});
@@ -2362,7 +2372,7 @@ const D={
 'Afinação padrão do violão (E A D G B E). Ative o microfone e toque uma corda solta; toque num botão para ouvir a nota de referência.':'Standard guitar tuning (E A D G B E). Turn on the microphone and play an open string; tap a button to hear the reference note.','Microfone desligado':'Microphone off','corda':'string','Ativar microfone':'Turn on microphone','Desativar microfone':'Turn off microphone','Corda automática':'Auto string','Use fones ou um ambiente silencioso para uma leitura mais estável.':'Use headphones or a quiet room for a steadier reading.','Nível do microfone':'Microphone level','Toque uma corda solta':'Play an open string','Acima: afrouxe a corda':'Sharp: loosen the string','Abaixo: aperte a corda':'Flat: tighten the string','Afinado':'In tune','Aguardando permissão do microfone…':'Waiting for microphone permission…','A prévia não libera o microfone. Abra pelo site noteyou.com.br/violao.':"The preview doesn't allow the microphone. Open it at noteyou.com.br/violao.",'Este navegador não liberou o microfone. Abra pelo site noteyou.com.br/violao (https).':"This browser didn't allow the microphone. Open it at noteyou.com.br/violao (https).",'O microfone está em uso por outro app. Feche-o e tente de novo.':'The microphone is being used by another app. Close it and try again.',
 'Escolha o andamento, o compasso e a subdivisão. O primeiro tempo de cada compasso é acentuado.':'Choose the tempo, time signature and subdivision. The first beat of each bar is accented.','Tap tempo':'Tap tempo','Atalho: barra de espaço para tocar ou parar.':'Shortcut: space bar to play or stop.','Compasso':'Time signature',
 'Escolha o tom no ciclo e o campo: maior ou menor nos três modos (natural, harmônico e melódico). Toque num acorde para ouvir.':'Choose the key on the circle and the field: major or minor in three modes (natural, harmonic and melodic). Tap a chord to hear it.','Ciclo das quintas: escolha o tom':'Circle of fifths: choose the key','Armadura':'Key signature','sem acidentes':'no accidentals','nenhum':'none','Relativa':'Relative','Enarmônica':'Enharmonic','Escala':'Scale','Tríades · toque para ouvir':'Triads · tap to hear','Tétrades · toque para ouvir':'Seventh chords · tap to hear','Tríades':'Triads','Tétrades':'Seventh chords','Repete o acorde':'Repeat chord',
-'Cifras do professor, por ritmo e nível. Escolha o ritmo e toque na música para abrir a cifra e baixar.':"Teacher's chord charts, by rhythm and level. Choose the rhythm and tap a song to open and download the chart.",'Buscar música ou artista':'Search song or artist','Nenhuma música encontrada':'No songs found','O professor ainda vai indicar músicas para este filtro.':'The teacher will still add songs for this filter.','Ebook - Repertório':'Ebook - Repertoire','Cadastrar nova música':'Add new song','Abre a pasta de cifras no Drive':'Opens the chord-chart folder in Drive',
+'Cifras do professor, por ritmo e nível. Escolha o ritmo e toque na música para abrir a cifra e baixar.':"Teacher's chord charts, by rhythm and level. Choose the rhythm and tap a song to open and download the chart.",'Buscar música ou artista':'Search song or artist','Nenhuma música encontrada':'No songs found','O professor ainda vai indicar músicas para este filtro.':'The teacher will still add songs for this filter.','Ebook - Repertório':'Ebook - Repertoire','Cadastrar nova música':'Add new song','Cole o link compartilhado do Drive':'Paste the shared Drive link','Salvar e abrir':'Save and open','Link do Drive':'Drive link','Música':'Song','Artista':'Artist','Nível':'Level','Ritmo':'Rhythm','Cancelar':'Cancel',
 'Violão · Acorde':'Guitar · Chord','No braço':'On the neck','Acorde no braço do violão':'Chord on the guitar neck','Acorde anterior':'Previous chord','Próximo acorde':'Next chord','Tocar o acorde':'Play the chord','Informações':'Information','Estrutura':'Structure','Tipo':'Type','Baixo':'Bass','Digitação':'Fingering','Dificuldade':'Difficulty','Dica':'Tip','Fácil':'Easy','Médio':'Medium','Difícil':'Hard','Tríade maior':'Major triad','Tríade menor':'Minor triad','Tríade diminuta':'Diminished triad','Tríade aumentada':'Augmented triad','Maior com sétima':'Major seventh','Dominante com sétima':'Dominant seventh','Diminuto com sétima':'Diminished seventh','Pressione as cordas perto do traste, com a ponta dos dedos, para um som limpo.':'Press the strings close to the fret with your fingertips for a clean sound.','Não toque':"Don't play",
 'Formas de':'Shapes of','Escolha como fazer este acorde. A escolha fica salva neste aparelho.':'Choose how to play this chord. The choice is saved on this device.','Padrão':'Standard','Aberto':'Open','Toque num acorde da cifra para trocar a forma.':'Tap a chord in the chart to change its shape.','Agora:':'Now:','· Próximo:':'· Next:','Próximo:':'Next:',
 'Arpejo P I M A':'P I M A arpeggio','Arpejo em 3/4':'Arpeggio in 3/4','Dedilhado básico':'Basic fingerpicking','P I M A · 3 padrões':'P I M A · 3 patterns',
@@ -2535,8 +2545,7 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
   if(e.target.closest('[data-i]')&&dCust){dCust=null;dOff=0;const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Estudo de mudanças'}},true)})();
 
 /* Repertório: Cadastrar nova música abre a pasta do Drive (com reserva via window.open) */
-(()=>{const a=document.querySelector('.rp-new');if(!a)return;a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();let w=null;try{w=window.open(a.href,'_blank')}catch(_){}
- if(!w){try{(window.top||window).location.href=a.href}catch(_){location.href=a.href}}else{try{w.opener=null}catch(_){}}})})();
+
 
 /* barras de prática móveis: arraste pela alça (⋮⋮) para qualquer lugar; posição salva; duplo clique na alça volta ao lugar */
 (()=>{const IDS=['rtb','cvtb','dtb','mtb','sttb'];let pos=store.get('tbpos',{});if(!pos||typeof pos!=='object')pos={};
@@ -2555,6 +2564,31 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
   put(bar,id)});
  setup();new MutationObserver(()=>{setup();IDS.forEach(id=>{const b=document.querySelector('#'+id+' .tbar');if(b&&pos[id]&&!b.style.transform)put(b,id)})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],childList:true});
  addEventListener('resize',()=>IDS.forEach(id=>{const b=document.querySelector('#'+id+' .tbar');if(b)put(b,id)}))})();
+
+/* Repertório: Cadastrar nova música recebe o link compartilhado do Drive, salva na lista e abre o arquivo */
+(()=>{const btn=document.querySelector('.rp-new');if(!btn)return;window.rvExtraSongs=window.rvExtraSongs||[];
+ let dbS=[],loc=store.get('mysongs',[]);if(!Array.isArray(loc))loc=[];
+ const sync=()=>{window.rvExtraSongs=dbS.concat(loc.filter(l=>!dbS.some(d=>d.url===l.url)));if(window.rvRpRender)window.rvRpRender()};
+ const norm=u=>{u=(u||'').trim();const m=u.match(/\/d\/([\w-]{10,})/)||u.match(/[?&]id=([\w-]{10,})/);if(!/^https:\/\/(drive|docs)\.google\.com\//.test(u)||!m)return null;
+  if(/docs\.google\.com\/(document|spreadsheets|presentation)\//.test(u))return u.split('#')[0];return 'https://drive.google.com/file/d/'+m[1]+'/view'};
+ const RITS=R.filter(r=>(r.g||'rit')==='rit');
+ const dl=document.createElement('div');dl.className='rpdlg';dl.hidden=true;dl.innerHTML='<form novalidate><h3>Cadastrar nova música</h3><p>Cole o link compartilhado da cifra no Drive. A música entra na lista e o arquivo abre.</p>'+
+  '<label>Link do Drive<input name="url" type="url" placeholder="https://drive.google.com/file/d/..." required></label>'+
+  '<div class="row2"><label>Música<input name="t" required></label><label>Artista<input name="a"></label></div>'+
+  '<div class="row2"><label>Nível<select name="lv"><option value="1">Iniciante</option><option value="2">Intermediário</option><option value="3">Avançado</option></select></label><label>Ritmo<select name="r"><option value="">—</option>'+RITS.map(r=>'<option value="'+r.id+'">'+esc(r.name.charAt(0)+r.name.slice(1).toLowerCase())+'</option>').join('')+'</select></label></div>'+
+  '<div class="err"></div><div class="acts"><button type="button" class="cx">Cancelar</button><button type="submit" class="ok">Salvar e abrir</button></div></form>';
+ document.body.appendChild(dl);const f=dl.querySelector('form'),er=dl.querySelector('.err');
+ const close=()=>{dl.hidden=true};dl.querySelector('.cx').onclick=close;dl.addEventListener('click',e=>{if(e.target===dl)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!dl.hidden)close()});
+ btn.addEventListener('click',e=>{e.preventDefault();f.reset();er.textContent='';const rr=document.querySelector('#rp-rit .chip[aria-pressed=true]');if(rr&&rr.dataset.r)f.r.value=rr.dataset.r;dl.hidden=false;setTimeout(()=>f.url.focus(),30)});
+ f.addEventListener('submit',async e=>{e.preventDefault();const url=norm(f.url.value),t=f.t.value.trim();
+  if(!url){er.textContent='Cole um link compartilhado do Google Drive (drive.google.com/file/d/...).';return}if(!t){er.textContent='Digite o nome da música.';return}
+  const song={t,a:f.a.value.trim(),lv:+f.lv.value||1,r:f.r.value,url,ts:Date.now()};const w=window.open(url,'_blank');
+  if(db&&canEdit){try{const id='s'+song.ts;await db.collection('songs').doc(id).set(song);close();return}catch(_){}}
+  song.cid='l'+song.ts;loc.push(song);store.set('mysongs',loc);sync();close();if(!w)location.href=url});
+ document.addEventListener('click',e=>{const x=e.target.closest('.rp-del');if(!x)return;e.preventDefault();e.stopPropagation();const c=x.closest('[data-cid]'),id=c&&c.dataset.cid;if(!id)return;
+  if(id[0]==='l'){loc=loc.filter(s=>s.cid!==id);store.set('mysongs',loc);sync()}else if(db&&canEdit){db.collection('songs').doc(id.slice(1)).delete().catch(()=>{})}},true);
+ new MutationObserver(()=>{document.querySelectorAll('.rp-card.rp-mine:not(:has(.rp-del))').forEach(c=>{if(c.dataset.cid[0]==='d'&&!canEdit)return;const b=document.createElement('button');b.type='button';b.className='rp-del';b.title='Remover';b.textContent='×';c.appendChild(b)})}).observe(document.getElementById('v-repertorio')||document.body,{childList:true,subtree:true});
+ let tries=0;const hook=()=>{if(db){db.collection('songs').onSnapshot(sn=>{dbS=sn.docs.map(d=>{const v=d.data()||{};return {t:v.t,a:v.a||'',lv:+v.lv||1,r:v.r||'',url:v.url,cid:'d'+d.id}}).filter(m=>m.t&&typeof m.url==='string'&&/^https:\/\//.test(m.url));sync()},()=>{});return}if(++tries<40)setTimeout(hook,500)};hook();sync()})();
 
 }
 </script>
