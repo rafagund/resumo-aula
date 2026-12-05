@@ -975,6 +975,13 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 /* PR170: practice bars never cover content; chord practice fits the screen */
 .study .stctrl,.rsbody>#rtb{position:relative!important;bottom:auto!important}
 #cview:has(#cvprac:not([hidden])) #cvsvg{max-height:max(220px,calc(100vh - 540px));width:100%}
+
+/* PR171: thin separator lines between statement/text and content (same idea as Dicas de pestana) */
+:root{--sepline:rgba(255,255,255,.08)}
+#v-ritmos #stage,#v-arpejo #stage{margin-top:clamp(36px,4.5vw,64px)!important;padding-top:clamp(24px,2.6vw,36px);border-top:1px solid var(--line,var(--sepline))}
+#cq-info>:is(dl,div:has(>.tllab)):not(:first-child){border-top:1px solid var(--line,var(--sepline));padding-top:16px;margin-top:6px}
+.hx-prof{border-top-color:var(--line,var(--sepline))!important;margin-top:clamp(28px,3.5vw,48px)}
+#v-escalas .sinfo{border-top:1px solid var(--line,var(--sepline))!important;margin-top:10px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
