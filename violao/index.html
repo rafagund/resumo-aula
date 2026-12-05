@@ -1707,8 +1707,8 @@ document.addEventListener('keydown',e=>{if($('#cview').hidden)return;if(e.key===
 
 /* ---------- praticar o acorde ampliado ---------- */
 const SIMW='<svg viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#fff"/><circle cx="31" cy="30" r="4.2" fill="#fff"/><path d="M6 37L30 3h6L12 37z" fill="#fff"/></svg>';
-const CVS=()=>[{id:'acorde',name:'Acorde'}].concat(R.filter(r=>(r.g||'rit')==='rit'));
-let cvp={sty:store.get('cvsty','acorde'),on:false,bpm:store.get('cvbpm',60),click:store.get('cvclick',true),str:store.get('cvstr',false),beat:0,t:0,tm:0,raf:0,q:[]};
+const CVS=()=>R.filter(r=>(r.g||'rit')==='rit');
+let cvp={sty:(v=>(!v||v==='acorde'||!CVS().some(x=>x.id===v))?((CVS().find(x=>String(x.name).toUpperCase()==='ROCK')||CVS()[0]).id):v)(store.get('cvsty','')),on:false,bpm:store.get('cvbpm',60),click:store.get('cvclick',true),str:store.get('cvstr',false),beat:0,t:0,tm:0,raf:0,q:[]};
 function cvChart(){const it=cvList[cvI];if(!it)return;let o='<div class="cvph"><span>Exercício · '+esc(it.full||'')+(cvOff?' · capo '+cvOff:'')+'</span><b>4 compassos</b></div><div class="cvrow"><div class="cvts">'+mNum()+'<i></i>'+mDen()+'</div>';
 for(let b=0;b<4;b++)o+='<div class="cvbar" data-pb="'+b+'">'+(b===0?chordHTML(trName(it.n,cvOff)):SIMW)+'</div>';
 o+='<div class="cvend"><svg viewBox="0 0 22 100" preserveAspectRatio="none"><path d="M4 2l12 10v76L4 98" fill="none" stroke="#e0533f" stroke-width="3.5"/><circle cx="9" cy="42" r="3.2" fill="#e0533f"/><circle cx="9" cy="56" r="3.2" fill="#e0533f"/></svg></div></div>';$('#cvchart').innerHTML=o;const bd=$('#cvbeats');if(bd&&bd.children.length!==METER)bd.innerHTML='<i></i>'.repeat(METER)}
@@ -1996,7 +1996,7 @@ n.addEventListener('click',e=>{const b=e.target.closest('[data-nd]');if(!b)retur
 g.addEventListener('click',e=>{e.stopPropagation();$('#stlab').click();stTbSync()});
 stTbSync()})();
 /* praticar do acorde ampliado */
-window.CTB=makeTB('#cvtb',{id:'c',style:()=>(CVS().find(x=>x.id===cvp.sty)||{name:'Acorde'}).name,styles:()=>CVS().map(x=>x.name),styleIdx:()=>Math.max(0,CVS().findIndex(x=>x.id===cvp.sty)),setStyle:i=>{const L=CVS(),was=cvp.on;if(was)cvpStop();cvp.sty=L[i].id;store.set('cvsty',cvp.sty);if(was)$('#cvpplay').click()},nextStyle:()=>{},
+window.CTB=makeTB('#cvtb',{id:'c',style:()=>(CVS().find(x=>x.id===cvp.sty)||CVS()[0]).name,styles:()=>CVS().map(x=>x.name),styleIdx:()=>Math.max(0,CVS().findIndex(x=>x.id===cvp.sty)),setStyle:i=>{const L=CVS(),was=cvp.on;if(was)cvpStop();cvp.sty=L[i].id;store.set('cvsty',cvp.sty);if(was)$('#cvpplay').click()},nextStyle:()=>{},
 play:()=>{if(!cvp.on)$('#cvpplay').click()},stop:()=>cvpStop(),playing:()=>cvp.on,bpm:()=>cvp.bpm,setBpm:v=>cvpBpm(v),key:()=>cvList.length?cvBase()+cvOff:0,setKey:k=>{if(!cvList.length)return;cvOff=((k-cvBase())%12+12)%12;cvRender();cvChart()}});
 window.__stb=1;window.__ctb=1;
 /* ---------- início ---------- */
