@@ -990,6 +990,12 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 #sugbtn svg{width:18px;height:18px;flex:none}
 #sugbtn .tl{display:inline!important;white-space:nowrap}#sugbtn.ico .tl{display:none!important}#sugbtn.ico{justify-content:center}
 @media (min-width:901px){html:not([data-dock=bottom]) .side .gearrow:has(#sugbtn){position:absolute;left:14px;right:14px;bottom:max(18px,env(safe-area-inset-bottom,0px));margin:0!important}html:not([data-dock=bottom]) .side{padding-bottom:76px}}
+
+/* PR173: chord practice is clean (name retracts) and shape picker sits below the chart, never over the guitar */
+#cview .sthead>div:not(.cvtim){transition:max-height .35s ease,opacity .25s ease,transform .35s ease;max-height:200px;overflow:hidden}
+#cview.cvpr-on .sthead>div:not(.cvtim){max-height:0!important;opacity:0;transform:translateY(-14px);pointer-events:none}
+#cview.cvpr-on .sthead{min-height:44px}
+.study .shpk{position:static!important;transform:none!important;left:auto!important;top:auto!important;bottom:auto!important;margin:14px auto 0;box-shadow:none;z-index:auto}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2645,6 +2651,10 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
    if(!r.ok||String(j.success)==='false')throw 0;
    f.reset();er.className='err ok2';er.textContent='Obrigado! Sua sugestão foi enviada.';ok.textContent='Enviado';setTimeout(close,1800)}
   catch(_){ok.disabled=false;ok.textContent='Tentar de novo';er.className='err';er.textContent='Não foi possível enviar agora. Verifique a conexão e tente de novo.'}})})();
+
+
+/* prática de acorde: marca #cview quando a aba Praticar está aberta */
+(()=>{const cv=document.getElementById('cview'),pr=document.getElementById('cvprac');if(!cv||!pr)return;const up=()=>cv.classList.toggle('cvpr-on',!cv.hidden&&!pr.hidden&&getComputedStyle(pr).display!=='none');new MutationObserver(up).observe(cv,{attributes:true,subtree:true,attributeFilter:['hidden','class','style']});up();document.querySelectorAll('.study .shpk').forEach(k=>{let was=k.hidden;new MutationObserver(()=>{if(was&&!k.hidden)setTimeout(()=>k.scrollIntoView({block:'nearest',behavior:'smooth'}),30);was=k.hidden}).observe(k,{attributes:true,attributeFilter:['hidden']})})})();
 
 }
 </script>
