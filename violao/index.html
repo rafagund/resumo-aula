@@ -951,6 +951,10 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 /* Escalas: fonte um pouco menor na lista de desenhos */
 #plist .prow .pt b{font-size:17px!important}#plist .prow .pt small{font-size:13px!important}#plist .pcap.cap{font-size:12px!important}#plist .formula{font-size:15px!important}#plist .sinfo .muted{font-size:13.5px!important}
+
+/* barras de prática móveis: arraste pela alça */
+.tbgrip{display:flex;align-items:center;justify-content:center;width:18px;align-self:stretch;margin:0 -6px 0 -8px;cursor:grab;touch-action:none;opacity:.55;flex:none}.tbgrip:hover{opacity:1}.tbgrip svg{width:10px;height:16px;fill:currentColor}.tbar.tbdrag{cursor:grabbing;transition:none!important;box-shadow:0 10px 30px rgba(0,0,0,.5)}.tbar.tbdrag .tbgrip{cursor:grabbing}.tbar.tbmoved{position:relative;z-index:40}
+.tbar:has(.tbgrip){cursor:grab;touch-action:none}body.tbdragging,body.tbdragging *{user-select:none!important;-webkit-user-select:none!important}.tbar:has(.tbgrip){user-select:none;-webkit-user-select:none}.tbar:has(.tbgrip) :is(button,select,input,a){cursor:pointer}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2533,6 +2537,24 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
 /* Repertório: Cadastrar nova música abre a pasta do Drive (com reserva via window.open) */
 (()=>{const a=document.querySelector('.rp-new');if(!a)return;a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();let w=null;try{w=window.open(a.href,'_blank')}catch(_){}
  if(!w){try{(window.top||window).location.href=a.href}catch(_){location.href=a.href}}else{try{w.opener=null}catch(_){}}})})();
+
+/* barras de prática móveis: arraste pela alça (⋮⋮) para qualquer lugar; posição salva; duplo clique na alça volta ao lugar */
+(()=>{const IDS=['rtb','cvtb','dtb','mtb','sttb'];let pos=store.get('tbpos',{});if(!pos||typeof pos!=='object')pos={};
+ const G='<svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg>';
+ const put=(bar,id)=>{const p=pos[id];if(!p||(!p.x&&!p.y)){bar.style.transform='';bar.classList.remove('tbmoved');return}
+  bar.style.transform='';const r=bar.getBoundingClientRect();if(!r.width){bar.style.transform='translate('+p.x+'px,'+p.y+'px)';bar.classList.add('tbmoved');return}
+  const x=Math.max(-r.left+4,Math.min(innerWidth-r.right-4,p.x)),y=Math.max(-r.top+4,Math.min(innerHeight-r.bottom-4,p.y));bar.style.transform='translate('+x+'px,'+y+'px)';bar.classList.add('tbmoved')};
+ const setup=()=>IDS.forEach(id=>{const host=document.getElementById(id),bar=host&&host.querySelector('.tbar');if(!bar||bar.querySelector('.tbgrip'))return;
+  const g=document.createElement('span');g.className='tbgrip';g.title='Arraste para mover o menu (duplo clique volta ao lugar)';g.setAttribute('role','button');g.setAttribute('aria-label','Mover menu');g.innerHTML=G;bar.prepend(g);
+  let st=null,moved=false;
+  bar.addEventListener('pointerdown',e=>{if(e.button!==0)return;const onG=e.target.closest('.tbgrip');if(!onG&&e.target.closest('button,select,input,a,label,option'))return;if(onG)e.preventDefault();const p=pos[id]||{x:0,y:0};st={sx:e.clientX,sy:e.clientY,x:p.x||0,y:p.y||0,pid:e.pointerId,g:!!onG};moved=false},true);
+  addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.pid)return;const dx=e.clientX-st.sx,dy=e.clientY-st.sy;if(!moved){if(Math.hypot(dx,dy)<6)return;moved=true;bar.classList.add('tbdrag');document.body.classList.add('tbdragging');try{getSelection().removeAllRanges()}catch(_){}}e.preventDefault();const x=st.x+dx,y=st.y+dy;bar.style.transform='translate('+x+'px,'+y+'px)';bar.classList.add('tbmoved');st.cx=x;st.cy=y},{passive:false});
+  const end=e=>{if(!st||(e&&e.pointerId!==st.pid))return;bar.classList.remove('tbdrag');document.body.classList.remove('tbdragging');try{getSelection().removeAllRanges()}catch(_){}if(moved&&st.cx!==undefined){pos[id]={x:Math.round(st.cx),y:Math.round(st.cy)};store.set('tbpos',pos);put(bar,id)}st=null};
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  bar.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);g.addEventListener('click',e=>e.stopPropagation());g.addEventListener('dblclick',e=>{e.stopPropagation();delete pos[id];store.set('tbpos',pos);put(bar,id)});
+  put(bar,id)});
+ setup();new MutationObserver(()=>{setup();IDS.forEach(id=>{const b=document.querySelector('#'+id+' .tbar');if(b&&pos[id]&&!b.style.transform)put(b,id)})}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden'],childList:true});
+ addEventListener('resize',()=>IDS.forEach(id=>{const b=document.querySelector('#'+id+' .tbar');if(b)put(b,id)}))})();
 
 }
 </script>
