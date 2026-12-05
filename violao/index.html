@@ -1027,6 +1027,15 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 /* PR182: Estudo de mudanças chips on one line */
 @media (min-width:901px){#mstudy #mpre{flex-wrap:nowrap!important;gap:6px!important;padding:0 64px 0 20px!important;justify-content:center}
 #mstudy #mpre .chip{white-space:nowrap;flex:0 1 auto;padding:6px 11px!important;font-size:clamp(11px,.95vw,14px)!important}}
+
+/* PR183: practice standard (chord Praticar screen): X at the top-right corner, exercise fills the width, bar at the bottom */
+.study .sthead .stclose,.study .stclose{position:fixed!important;top:14px!important;right:16px!important;left:auto!important;bottom:auto!important;transform:none!important;z-index:30}
+#study .study-in,#rstudy .study-in{max-width:1440px!important}
+#study .study-in{display:flex!important;flex-direction:column}
+#study #hneck{margin:auto 0!important}
+#rstudy #bar{grid-template-columns:repeat(var(--n),minmax(0,1fr))!important;margin:auto!important;width:100%}
+#rstudy #bar .slot .sym{height:clamp(90px,28vh,280px)!important}
+#rstudy #bar .slot .cnt{font-size:clamp(24px,3.4vw,48px)!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
