@@ -1168,6 +1168,9 @@ bases:[['75 BPM','1X9WBwm5tHPoXV-EMUiEBsMUMev79jvld'],['85 BPM','1kXxQDGcjYDtx34
 tip:'↓↑ contínuo, com acento forte nos tempos 2 e 4. Fale "Ca-ra-ME-lo Bri-ga-DEI-ro" junto: as sílabas fortes caem no 2 e no 4. Alivie a mão esquerda logo depois do acento para o som ficar curto.',
 songs:['Um Anjo do Céu','Is This Love','Sorri, Sou Rei'],
 bases:[['65 BPM','1WtYVrlDwcM15agMUY1w7lCqEnGyQR2nX'],['75 BPM','1SpvTeiXFlii7wV8GWFv0ZO5sjASUvS01'],['85 BPM','1bihk9O9iCZaMp3LKBi_K5TTwYXplZjAw'],['100 BPM','1Pk4XXQVpV5NSdqkI_uGsymppqz1W7Qq2'],['Pasta','F:1b5unjn1IsLwN-3FVCf3eKCq_K8xnL6Ad']]},
+{id:'balada',name:'BALADA',lvl:'i',beats:6,bars:1,sub:2,bpm:90,ts:'6/8',p:'D U D U D U D U D U D U',
+tip:'Compasso 6/8: ↓↑ contínuo em todas as colcheias, seis tempos por compasso. O tempo 1 é o mais forte e o 4 é um apoio mais leve. Conte "1 e 2 e 3 e 4 e 5 e 6 e".',
+songs:[],bases:[]},
 {id:'baiao',name:'BAIÃO',lvl:'m',beats:2,bars:1,sub:4,bpm:85,p:'T> - - D D - - -',sil:['','','','','','','',''],
 tip:'Ritmo binário, na célula do zabumba: polegar (P) no 1, ↓ logo antes do 2 e ↓ no 2. Pense em "Me-ni-na".',
 songs:['Asa Branca','Xote das Meninas','Paraíba'],
@@ -1237,7 +1240,7 @@ $('#legend').innerHTML=(strum&&hasT?'<span><b style="color:#e08a90">P</b> polega
 function renderStage(){
 const r=cur;
 $('#sname').textContent=r.name;
-$('#smeta').innerHTML='<span class="tag '+r.lvl+'">'+LV[r.lvl]+'</span><span>Compasso '+r.beats+'/4'+(r.bars>1?' · '+r.bars+' compassos':'')+'</span><span>'+(r.sub===4?'Semicolcheias':r.sub===1?'Semínimas':'Colcheias')+'</span>';
+$('#smeta').innerHTML='<span class="tag '+r.lvl+'">'+LV[r.lvl]+'</span><span>Compasso '+(r.ts||r.beats+'/4')+(r.bars>1?' · '+r.bars+' compassos':'')+'</span><span>'+(r.sub===4?'Semicolcheias':r.sub===1?'Semínimas':'Colcheias')+'</span>';
 $('#stip').textContent=r.tip;
 $('#ssongs').hidden=$('#ssongs').previousElementSibling.hidden=!r.songs.length;$('#ssongs').innerHTML=r.songs.map(s=>'<span>'+esc(s)+'</span>').join('');
 $('#sbases').hidden=$('#sbases').previousElementSibling.hidden=$('#sbnote').hidden=!r.bases.length;$('#sbases').innerHTML=r.bases.map(([l,id])=>id.startsWith('F:')?'<a href="'+folder(id.slice(2))+'" target="_blank" rel="noopener">Pasta completa ↗</a>':'<a href="'+drive(id)+'" target="_blank" rel="noopener">'+esc(l)+' ↗</a>').join('');
@@ -2248,7 +2251,7 @@ if(store.get('tab','')==='repertorio')tab('repertorio');
 })();
 
 /* títulos dos ritmos em grafia normal (os chips seguem em caixa alta) */
-(function(){const NICE={'COUNTRY':'Country','VALSA':'Valsa','GUARÂNIA':'Guarânia','POP':'Pop','BALADA POP':'Balada Pop','ROCK':'Rock','FUNK':'Funk','REGGAE':'Reggae','BAIÃO':'Baião','VANERA':'Vanera','FUNK-SOUL':'Funk-Soul','BOSSA NOVA':'Bossa Nova'};
+(function(){const NICE={'COUNTRY':'Country','VALSA':'Valsa','GUARÂNIA':'Guarânia','POP':'Pop','BALADA POP':'Balada Pop','ROCK':'Rock','FUNK':'Funk','REGGAE':'Reggae','BALADA':'Balada','BAIÃO':'Baião','VANERA':'Vanera','FUNK-SOUL':'Funk-Soul','BOSSA NOVA':'Bossa Nova'};
 const nice=t=>NICE[t]||(t===t.toUpperCase()&&/[A-ZÀ-Ú]/.test(t)?t.toLowerCase().replace(/(^|[\s-])(\S)/g,(m,a,c)=>a+c.toUpperCase()):t);
 ['sname','rsttl'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const fix=()=>{const t=el.textContent,n=nice(t);if(n!==t)el.textContent=n};new MutationObserver(fix).observe(el,{childList:true,characterData:true,subtree:true});fix()})})();
 
