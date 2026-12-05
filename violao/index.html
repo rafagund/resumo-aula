@@ -1705,10 +1705,7 @@ const PRE=[
 {l:'G · C · D · C',c:[['E',3],['A',3],['A',5],['A',3]]},
 {l:'C · Am · F · G',c:[['A',3],['Em',5],['E',1],['E',3]]},
 {l:'Am · Dm · E7 · Am',c:[['Em',5],['Am',5],['A7',7],['Em',5]]},
-{l:'Gm · Cm · D7 · Gm',c:[['Em',3],['Am',3],['A7',5],['Em',3]]},
-{l:'B♭ · Gm · E♭ · F',c:[['A',1],['Em',3],['A',6],['E',1]]},
-{l:'A7 · D7 · A7 · E7',c:[['E7',5],['A7',5],['E7',5],['A7',7]]},
-{l:'Cm · Fm · G7 · Cm',c:[['Am',3],['Em',1],['E7',3],['Am',3]]}];
+{l:'Gm · Cm · D7 · Gm',c:[['Em',3],['Am',3],['A7',5],['Em',3]]}];
 let dCust=null,dOff=store.get('doff',0),dLastCi=0;const dBase=()=>{if(dCust)return 48+chParse(dCust.ton).pc;const p=PRE[dpre]||PRE[0],[id,n]=p.c[0],sh=SH.find(x=>x.id===id);return OPEN[sh.rel[0]===null?1:0]+n};const PCc=()=>(PRE[dpre]||PRE[0]).c.map(([id,n])=>[id,((n-1+dOff)%12+12)%12+1]);
 let dpre=store.get('dpre',0),dplaying=false,dtimer=0,dbeat=0,dnextT=0,dq=[],draf=0,dbpm=store.get('dbpm',60);
 $('#drbpm').value=dbpm;$('#dobpm').textContent=dbpm;
