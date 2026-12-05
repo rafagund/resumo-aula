@@ -1045,6 +1045,7 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 .pchart .cvts{font-size:clamp(32px,4.2vw,58px)!important}
 .pchart .cvts i{width:32px!important;height:4px!important}
 
+#sgdlgx{}.sgdlg .err a.sgmail{color:#f0d9a8;text-decoration:underline;font-weight:600}
 /* PR196: Formas móveis heading + description to the right of the chip, aligned */
 #sp-pestanas{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 24px}
 #sp-pestanas .sp-txt{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;flex:1}
@@ -2713,9 +2714,11 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
   const body={_subject:'Sugestão – Fundamentos do Violão',_template:'table',_captcha:'false',Sugestão:m,Nome:f.n.value.trim()||'(não informado)',Email:em||'(não informado)',Página:pg.trim()||location.hash||'-'};if(em)body._replyto=em;
   ok.disabled=true;ok.textContent='Enviando…';er.textContent='';
   try{const r=await fetch('https://formsubmit.co/ajax/'+SUGTO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
-   if(!r.ok||String(j.success)==='false')throw 0;
+   if(!r.ok||String(j.success)==='false')throw new Error(j.message||'');
    f.reset();er.className='err ok2';er.textContent='Obrigado! Sua sugestão foi enviada.';ok.textContent='Enviado';setTimeout(close,1800)}
-  catch(_){ok.disabled=false;ok.textContent='Tentar de novo';er.className='err';er.textContent='Não foi possível enviar agora. Verifique a conexão e tente de novo.'}})})();
+  catch(x){ok.disabled=false;ok.textContent='Tentar de novo';er.className='err';
+   const act=/activ/i.test(String(x&&x.message||''));const mt='mailto:'+SUGTO+'?subject='+encodeURIComponent('Sugestão – Fundamentos do Violão')+'&body='+encodeURIComponent(m+'\n\n'+(f.n.value.trim()?'Nome: '+f.n.value.trim()+'\n':'')+(em?'Email: '+em+'\n':'')+(pg?'Página: '+pg.trim():''));
+   er.innerHTML=(act?'O envio automático ainda está sendo ativado. ':'Não foi possível enviar automaticamente. ')+'<a class="sgmail" href="'+mt+'" target="_blank" rel="noopener">Enviar pelo seu email</a>'}})})();
 
 
 /* prática de acorde: marca #cview quando a aba Praticar está aberta */
