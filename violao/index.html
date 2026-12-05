@@ -965,6 +965,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 .rpdlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rpdlg .err{color:#e08a90;font-size:13px;min-height:16px}
 .rpdlg .acts{display:flex;justify-content:flex-end;gap:10px}.rpdlg .acts button{height:42px;padding:0 18px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.14);background:none;color:#f2f2f2}.rpdlg .acts .ok{background:#dcc49c;color:#1a140c;border-color:#dcc49c}
 .rp-card.rp-mine{position:relative}.rp-del{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#bbb;font-size:14px;line-height:22px;cursor:pointer;display:none}.rp-card.rp-mine:hover .rp-del{display:block}
+
+/* Praticar some com elegância quando passa por cima de diagramas/conteúdo */
+.prrow .practice,.rprow .practice,#dpract,#epract{transition:opacity .35s ease,filter .35s ease,border-color .2s,background .2s}.prhide{opacity:0!important;filter:blur(2px);pointer-events:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2589,6 +2592,15 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
   if(id[0]==='l'){loc=loc.filter(s=>s.cid!==id);store.set('mysongs',loc);sync()}else if(db&&canEdit){db.collection('songs').doc(id.slice(1)).delete().catch(()=>{})}},true);
  new MutationObserver(()=>{document.querySelectorAll('.rp-card.rp-mine:not(:has(.rp-del))').forEach(c=>{if(c.dataset.cid[0]==='d'&&!canEdit)return;const b=document.createElement('button');b.type='button';b.className='rp-del';b.title='Remover';b.textContent='×';c.appendChild(b)})}).observe(document.getElementById('v-repertorio')||document.body,{childList:true,subtree:true});
  let tries=0;const hook=()=>{if(db){db.collection('songs').onSnapshot(sn=>{dbS=sn.docs.map(d=>{const v=d.data()||{};return {t:v.t,a:v.a||'',lv:+v.lv||1,r:v.r||'',url:v.url,cid:'d'+d.id}}).filter(m=>m.t&&typeof m.url==='string'&&/^https:\/\//.test(m.url));sync()},()=>{});return}if(++tries<40)setTimeout(hook,500)};hook();sync()})();
+
+/* Praticar: some quando cobre um diagrama/conteúdo e volta quando sai */
+(()=>{const SEL='.prrow .practice,.rprow .practice,#dpract,#epract';const HIT='.shape,.shapes>*,.chd,svg,img,video,.video,.acvid,.rp-card,.prow,.sinfo,.cq-info,.chip,h2,h3,p,li,table,.neckwrap,.cvwrap,.big,.cs,.slot,input,select,a,button';
+ let raf=0;const up=()=>{raf=0;document.querySelectorAll(SEL).forEach(b=>{if(!b.offsetParent&&getComputedStyle(b).position!=='fixed'){b.classList.remove('prhide');return}
+  const r=b.getBoundingClientRect();if(!r.width){b.classList.remove('prhide');return}let hide=false;
+  const pts=[[r.left+6,r.top+r.height/2],[r.right-6,r.top+r.height/2],[r.left+r.width/2,r.top+3],[r.left+r.width/2,r.bottom-3],[r.left+r.width/2,r.top+r.height/2]];
+  for(const [x,y] of pts){for(const el of document.elementsFromPoint(x,y)){if(b.contains(el)||el.closest('.prrow,.rprow,.thsw,.topbar,.side,.mdock,nav'))continue;if(el.closest(HIT)){hide=true}break}if(hide)break}
+  b.classList.toggle('prhide',hide)})};
+ const q=()=>{if(!raf)raf=requestAnimationFrame(up)};addEventListener('scroll',q,{passive:true,capture:true});addEventListener('resize',q);document.addEventListener('click',()=>setTimeout(q,200));setInterval(q,800);setTimeout(up,700)})();
 
 }
 </script>
