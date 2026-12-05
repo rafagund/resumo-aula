@@ -1635,7 +1635,7 @@ $('#c7rsel').addEventListener('click',e=>{const b=e.target.closest('[data-rs]');
 
 /* ---------- acorde ampliado: braço de violão na horizontal ---------- */
 function hnk(c){const E=1.95,NUT=810,SC=650,S=163,FB=405,J=485,SHX=345,X=n=>NUT-SC*(1-Math.pow(2,-n/12)),
-lin=(x,a,b,va,vb)=>va+(x-a)/(b-a)*(vb-va),sh=x=>lin(x,S,NUT,28.5*E,21*E),Y=(k,x)=>(k-2.5)*2*sh(x)/5,nw=x=>lin(x,J,NUT,29.5*E,26*E),hw=x=>nw(NUT)+2+Math.max(0,x-812)/138*6;
+lin=(x,a,b,va,vb)=>va+(x-a)/(b-a)*(vb-va),sh=x=>lin(x,S,NUT,27.6*E,19.6*E),Y=(k,x)=>(k-2.5)*2*sh(x)/5,nw=x=>lin(x,J,NUT,27.6*E,24.3*E),hw=x=>nw(NUT)+2+Math.max(0,x-812)/138*6;
 const P=(x,y)=>(+x).toFixed(1)+' '+(+y).toFixed(1);
 let o='<defs><linearGradient id="cvfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a110b"/><stop offset=".5" stop-color="#2a1a11"/><stop offset="1" stop-color="#140c07"/></linearGradient>'+
 '<linearGradient id="cvced" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c4c1c"/><stop offset=".25" stop-color="#bf6a30"/><stop offset=".5" stop-color="#c97436"/><stop offset=".75" stop-color="#bb662d"/><stop offset="1" stop-color="#94471a"/></linearGradient>'+
