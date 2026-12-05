@@ -1023,6 +1023,10 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 /* PR181: label+select and chips sit on one straight line */
 .controls:has(>label.f){align-items:flex-end!important}
 .controls:has(>label.f)>.chips{margin-bottom:2px;align-self:flex-end}
+
+/* PR182: Estudo de mudanças chips on one line */
+@media (min-width:901px){#mstudy #mpre{flex-wrap:nowrap!important;gap:6px!important;padding:0 64px 0 20px!important;justify-content:center}
+#mstudy #mpre .chip{white-space:nowrap;flex:0 1 auto;padding:6px 11px!important;font-size:clamp(11px,.95vw,14px)!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
