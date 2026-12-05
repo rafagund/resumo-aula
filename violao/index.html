@@ -1570,7 +1570,9 @@ function voiceFor(nm){const p=chParse(nm);if(!p)return shapeToC(SH[0],1);
  const fr=v[1].map(x=>x===null?null:r+x),st=Math.min(...fr.filter(x=>x));
  return {fr,fg:v[2].map((g,k)=>v[3]&&g===1&&k!==rs?'':g),start:st,barre:v[3]?{f:r,a:rs,b:5}:null,root:[rs],bass:rs,ima:[3,4,5]}}
 function dItems(){if(dCust)return dCust.names.map((n,k)=>{const it=dCust.items&&dCust.items[k];if(it&&it.n===n&&!dOff)return{n,base:it.c,c:vName(n,it.c)};const nm=trName(n,dOff),base=voiceFor(nm);return{n:nm,base,c:vName(nm,base)}});
- return PCc().map(([id,n])=>{const sh=SH.find(s=>s.id===id),nm=cname(sh,n),base=shapeToC(sh,n);return{n:nm,base,c:vName(nm,base),sh,f:n}})}
+ const BAR=(PRE[dpre]||PRE[0]).bar;return PCc().map(([id,n],i)=>{const sh=SH.find(s=>s.id===id),nm=cname(sh,n);if(BAR&&!BAR.includes(i)){const base=simpleVoice(nm);return{n:nm,base,c:vName(nm,base)}}const base=shapeToC(sh,n);return{n:nm,base,c:vName(nm,base),sh,f:n}})}
+/* PR195: forma mais simples: acorde aberto das listas, senão a forma móvel na casa mais baixa */
+function simpleVoice(nm){const p=chParse(nm);if(!p)return voiceFor(nm);const o=[...CL1,...CL2,...CL3].find(x=>{const q=chParse(x.n);return q&&q.pc===p.pc&&q.q===p.q&&x.n!=='Bm'});if(o)return o;let best=null,bn=99;SH.forEach(sh=>{if(sh.q!==p.q)return;const n=((p.pc-sh.base)%12+12)%12||12;if(n<bn){bn=n;best=shapeToC(sh,n)}});return best||voiceFor(nm)}
 function dLabel(){return dCust?(dCust.label!=null?dCust.label:trName(dCust.ton,dOff)+' '+dCust.mode):''}
 
 function chAlts(name,base){const p=chParse(name),L=[];if(base)L.push({k:'base',lab:'Padrão',c:base});if(!p)return L;
@@ -1741,14 +1743,14 @@ $('#sform').onclick=e=>{const b=e.target.closest('[data-v]');if(b){bform=b.datas
 $('#shapes').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const L=SH.filter(s=>bform==='todas'||s.f===bform);cvOpen(L.map(s=>({c:shapeToC(s,bfret),n:cname(s,bfret),full:'Forma de '+s.f+' · '+s.lab})),Math.max(0,L.findIndex(s=>s.id===b.dataset.id)))};
 function playChord(sh,n,t){t=t||ac.currentTime+.02;let k=0;sh.rel.forEach((r,i)=>{if(r===null)return;pluck(OPEN[i]+n+r,t+k*.025,.12,1.6);k++})}
 const PRE=[
-{l:'F · B♭ · C',c:[['E',1],['A',1],['A',3],['E',1]]},
-{l:'Bm · G · D · A',c:[['Am',2],['E',3],['A',5],['E',5]]},
-{l:'F#m · D · A · E',c:[['Em',2],['A',5],['E',5],['A',7]]},
-{l:'C#m · A · E · B',c:[['Am',4],['E',5],['A',7],['E',7]]},
-{l:'G · C · D · C',c:[['E',3],['A',3],['A',5],['A',3]]},
-{l:'C · Am · F · G',c:[['A',3],['Em',5],['E',1],['E',3]]},
-{l:'Am · Dm · E7 · Am',c:[['Em',5],['Am',5],['A7',7],['Em',5]]},
-{l:'Gm · Cm · D7 · Gm',c:[['Em',3],['Am',3],['A7',5],['Em',3]]}];
+{l:'F · B♭ · C',bar:[0,3],c:[['E',1],['A',1],['A',3],['E',1]]},
+{l:'Bm · G · D · A',bar:[0],c:[['Am',2],['E',3],['A',5],['E',5]]},
+{l:'F#m · D · A · E',bar:[0],c:[['Em',2],['A',5],['E',5],['A',7]]},
+{l:'C#m · A · E · B',bar:[0],c:[['Am',4],['E',5],['A',7],['E',7]]},
+{l:'G · C · D · C',bar:[0],c:[['E',3],['A',3],['A',5],['A',3]]},
+{l:'C · Am · F · G',bar:[0],c:[['A',3],['Em',5],['E',1],['E',3]]},
+{l:'Am · Dm · E7 · Am',bar:[0,1,3],c:[['Em',5],['Am',5],['A7',7],['Em',5]]},
+{l:'Gm · Cm · D7 · Gm',bar:[0,1,3],c:[['Em',3],['Am',3],['A7',5],['Em',3]]}];
 let dCust=null,dOff=store.get('doff',0),dLastCi=0;const dBase=()=>{if(dCust)return 48+chParse(dCust.ton).pc;const p=PRE[dpre]||PRE[0],[id,n]=p.c[0],sh=SH.find(x=>x.id===id);return OPEN[sh.rel[0]===null?1:0]+n};const PCc=()=>(PRE[dpre]||PRE[0]).c.map(([id,n])=>[id,((n-1+dOff)%12+12)%12+1]);
 let dpre=store.get('dpre',0),dplaying=false,dtimer=0,dbeat=0,dnextT=0,dq=[],draf=0,dbpm=store.get('dbpm',60);
 $('#drbpm').value=dbpm;$('#dobpm').textContent=dbpm;
