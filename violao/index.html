@@ -1044,6 +1044,12 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 /* PR191: bigger time signature in every practice chart */
 .pchart .cvts{font-size:clamp(32px,4.2vw,58px)!important}
 .pchart .cvts i{width:32px!important;height:4px!important}
+
+/* PR196: Formas móveis heading + description to the right of the chip, aligned */
+#sp-pestanas{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 24px}
+#sp-pestanas .sp-txt{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;flex:1}
+#sp-pestanas .sp-txt h3{margin:0!important;font-size:16px}
+#sp-pestanas .sp-txt p{margin:0!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2717,6 +2723,9 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
  const fit=()=>{fr=0;if(!sv)return;sv.style.removeProperty('width');sv.style.margin='';if(!cv.classList.contains('cvpr-on'))return;const h=sv.getBoundingClientRect().height;if(!h)return;const over=cv.scrollHeight-cv.clientHeight;if(over<=0)return;const nh=Math.max(200,h-over-2);sv.style.setProperty('width',(sv.getBoundingClientRect().width*nh/h)+'px','important');sv.style.margin='0 auto';cv.scrollTop=0};
  const q=()=>{if(!fr)fr=requestAnimationFrame(()=>requestAnimationFrame(fit))};addEventListener('resize',q);
  const up=()=>{const was=cv.classList.contains('cvpr-on');cv.classList.toggle('cvpr-on',!cv.hidden&&!pr.hidden&&getComputedStyle(pr).display!=='none');if(was!==cv.classList.contains('cvpr-on'))setTimeout(q,420)};new MutationObserver(up).observe(cv,{attributes:true,subtree:true,attributeFilter:['hidden','class','style']});up();document.querySelectorAll('.study .shpk').forEach(k=>{let was=k.hidden;new MutationObserver(()=>{if(was&&!k.hidden)setTimeout(()=>k.scrollIntoView({block:'nearest',behavior:'smooth'}),30);was=k.hidden}).observe(k,{attributes:true,attributeFilter:['hidden']})})})();
+
+/* PR196: move the Formas móveis h3/p next to the chip */
+(function(){const row=document.querySelector('#sp-pestanas'),pn=document.querySelector('#v-pestanas .panel.sub');if(!row||!pn)return;const h=pn.querySelector(':scope>h3'),d=pn.querySelector(':scope>p.muted');if(!h)return;const w=document.createElement('div');w.className='sp-txt';w.appendChild(h);if(d)w.appendChild(d);row.appendChild(w)})();
 
 }
 </script>
