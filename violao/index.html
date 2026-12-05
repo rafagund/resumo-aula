@@ -1019,6 +1019,10 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 #cview.cvpr-on .cvmainp{gap:6px!important}
 #cview.cvpr-on .cvprac{gap:10px!important}
 #cview.cvpr-on .stctrl{padding-bottom:8px!important}
+
+/* PR181: label+select and chips sit on one straight line */
+.controls:has(>label.f){align-items:flex-end!important}
+.controls:has(>label.f)>.chips{margin-bottom:2px;align-self:flex-end}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
