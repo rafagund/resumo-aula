@@ -996,6 +996,16 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 #cview.cvpr-on .sthead,.study:not(#cview) .sthead{min-height:44px}
 #cview.cvpr-on{padding-top:14px}
 .study .shpk{position:static!important;transform:none!important;left:auto!important;top:auto!important;bottom:auto!important;margin:14px auto 0;box-shadow:none;z-index:auto}
+
+/* PR176: Estudo de mudanças fills the screen like Ritmos; diagram to the left */
+@media (min-width:901px){
+#mstudy .study-in{max-width:1440px!important;min-height:100%;display:flex;flex-direction:column}
+#mstudy .mgrid{flex:1;grid-template-columns:minmax(0,300px) minmax(0,1fr)!important;gap:clamp(28px,4vw,72px);align-items:center;margin:0 -8px 0 -12px}
+#mstudy .mgrid .big{max-width:300px!important;justify-self:start!important;width:100%}
+#mstudy #mchart .row,#mstudy #mchart .cvrow{min-height:clamp(110px,17vh,210px)}
+#mstudy #mchart .cvbar{font-size:clamp(56px,7.2vw,118px)}
+#mstudy #mchart .cvbar.two{font-size:clamp(40px,5vw,80px)}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1645,7 +1655,7 @@ const cvBase=()=>{const c=cvList[cvI].c,r=(c.root&&c.root.length)?c.root[0]:(c.b
 const cvC=()=>{const c=cvList[cvI].c;if(!cvOff)return c;return Object.assign({},c,{fr:c.fr.map(f=>f===null?null:f+cvOff),capo:cvOff,barre:c.barre?Object.assign({},c.barre,{f:c.barre.f+cvOff}):null})};
 function cvStrum(){const c=cvC();audio();ac.resume();let t=ac.currentTime+.02,k=0;c.fr.forEach((fr,i)=>{if(fr===null)return;pluck(OPEN[i]+fr,t+k*.035,.14,1.8);k++})}
 function cvArp(){const c=cvC();audio();ac.resume();let t=ac.currentTime+.02;const ord=c.bass!=null&&c.ima?[c.bass,...c.ima,...c.ima.slice(0,-1).reverse()]:c.fr.map((f,i)=>i).filter(i=>c.fr[i]!==null);ord.forEach((i,j)=>{if(c.fr[i]!==null)pluck(OPEN[i]+c.fr[i],t+j*.22,.16,1.4)})}
-function cvRender(){const it=cvList[cvI];$('#cvname').textContent=trName(it.n,cvOff);$('#cvfull').textContent=cvOff?'Forma de '+it.n+' · capo na '+cvOff+'ª casa':(it.full||'');$('#cvsvg').setAttribute('viewBox','225 -138 685 276');$('#cvsvg').innerHTML=hnk(cvC());if(window.__ctb)CTB.sync();const nx=cvList[(cvI+1)%cvList.length];$('#cvpos').innerHTML='<span>'+esc(trName(nx.n,cvOff))+'</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';$('#cvarp').innerHTML=$('#cvpos').innerHTML;const nk=document.querySelector('.cvneck');requestAnimationFrame(()=>{nk.scrollLeft=nk.scrollWidth})}
+function cvRender(){const it=cvList[cvI];$('#cvname').textContent=trName(it.n,cvOff);$('#cvfull').textContent=cvOff?'Forma de '+it.n+' · capo na '+cvOff+'ª casa':(it.full||'');$('#cvsvg').setAttribute('viewBox','165 -138 745 276');$('#cvsvg').innerHTML=hnk(cvC());if(window.__ctb)CTB.sync();const nx=cvList[(cvI+1)%cvList.length];$('#cvpos').innerHTML='<span>'+esc(trName(nx.n,cvOff))+'</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';$('#cvarp').innerHTML=$('#cvpos').innerHTML;const nk=document.querySelector('.cvneck');requestAnimationFrame(()=>{nk.scrollLeft=nk.scrollWidth})}
 function cvOpen(list,i){cvList=list;cvI=i;cvOff=0;$('#cvprac').hidden=true;$('#cvpr').setAttribute('aria-expanded','false');$('#cview').hidden=false;document.body.style.overflow='hidden';cvRender();cvStrum()}
 function cvClose(){cvpStop();$('#cview').hidden=true;document.body.style.overflow=''}
 function cvGo(d){const was=cvp.on;cvpStop();cvI=(cvI+d+cvList.length)%cvList.length;cvRender();cvChart();if(was)$('#cvpplay').click();else cvStrum()}
@@ -1691,11 +1701,18 @@ const PRE=[
 {l:'F · B♭ · C',c:[['E',1],['A',1],['A',3],['E',1]]},
 {l:'Bm · G · D · A',c:[['Am',2],['E',3],['A',5],['E',5]]},
 {l:'F#m · D · A · E',c:[['Em',2],['A',5],['E',5],['A',7]]},
-{l:'C#m · A · E · B',c:[['Am',4],['E',5],['A',7],['E',7]]}];
+{l:'C#m · A · E · B',c:[['Am',4],['E',5],['A',7],['E',7]]},
+{l:'G · C · D · C',c:[['E',3],['A',3],['A',5],['A',3]]},
+{l:'C · Am · F · G',c:[['A',3],['Em',5],['E',1],['E',3]]},
+{l:'Am · Dm · E7 · Am',c:[['Em',5],['Am',5],['A7',7],['Em',5]]},
+{l:'Gm · Cm · D7 · Gm',c:[['Em',3],['Am',3],['A7',5],['Em',3]]},
+{l:'B♭ · Gm · E♭ · F',c:[['A',1],['Em',3],['A',6],['E',1]]},
+{l:'A7 · D7 · A7 · E7',c:[['E7',5],['A7',5],['E7',5],['A7',7]]},
+{l:'Cm · Fm · G7 · Cm',c:[['Am',3],['Em',1],['E7',3],['Am',3]]}];
 let dCust=null,dOff=store.get('doff',0),dLastCi=0;const dBase=()=>{if(dCust)return 48+chParse(dCust.ton).pc;const p=PRE[dpre]||PRE[0],[id,n]=p.c[0],sh=SH.find(x=>x.id===id);return OPEN[sh.rel[0]===null?1:0]+n};const PCc=()=>(PRE[dpre]||PRE[0]).c.map(([id,n])=>[id,((n-1+dOff)%12+12)%12+1]);
 let dpre=store.get('dpre',0),dplaying=false,dtimer=0,dbeat=0,dnextT=0,dq=[],draf=0,dbpm=store.get('dbpm',60);
 $('#drbpm').value=dbpm;$('#dobpm').textContent=dbpm;
-const STYLE={0:'Rock',1:'Pop',2:'Pop',3:'Rock'};if(!(dpre<PRE.length))dpre=0;
+const STYLE={0:'Rock',1:'Pop',2:'Pop',3:'Rock',4:'Country',5:'Pop',6:'Rock',7:'Pop',8:'Pop',9:'Rock',10:'Pop'};if(!(dpre<PRE.length))dpre=0;
 function chordHTML(c){const m=String(c).match(/^([A-G])([#b♭♯]?)(.*)$/);if(!m)return esc(c);const acc=m[2]==='#'||m[2]==='♯'?'♯':m[2]?'♭':'';return '<span class="cs" data-ch="'+esc(c)+'">'+m[1]+(acc?'<sup>'+acc+'</sup>':'')+(m[3]?'<sub>'+esc(m[3])+'</sub>':'')+'</span>'}
 const SIM='<svg class="sim" viewBox="0 0 40 40"><circle cx="9" cy="10" r="4.2" fill="#111"/><circle cx="31" cy="30" r="4.2" fill="#111"/><path d="M6 37L30 3h6L12 37z" fill="#111"/></svg>';
 function drillBars(){const p=PRE[dpre]||PRE[0],per=dPer(),L=dItems(),total=L.length*per,n=METER,nb=Math.ceil(total/n),bars=[];
