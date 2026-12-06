@@ -2371,7 +2371,7 @@ if(store.get('tab','')==='repertorio')tab('repertorio');
 (function(){const nav=document.querySelector('.tabs'),main=document.querySelector('main.content');if(!nav||!main)return;
 const b=document.createElement('button');b.setAttribute('role','tab');b.dataset.tab='caged';b.title='CAGED';b.setAttribute('aria-selected','false');
 b.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 6h18M3 10h18M3 14h18M3 18h18"/><rect x="4.5" y="4.5" width="5" height="11" rx="1.6"/><rect x="11.5" y="8.5" width="5" height="11" rx="1.6"/></svg><span class="tl">CAGED</span>';
-{const q=nav.querySelector('[data-tab=quintas]')||nav.querySelector('[data-tab=escalas]');if(q)q.after(b);else nav.appendChild(b)}
+{const q=nav.querySelector('[data-tab=pestanas]')||nav.querySelector('[data-tab=escalas]');if(q)q.after(b);else nav.appendChild(b)}
 /* forma aberta: rel = casas na posição aberta, fo = dedos na aberta, fm = dedos movida (pestana com o 1), rt = cordas com a tônica, bs = baixo, ba = corda inicial da pestana */
 const CG=[
 {l:'C',f:'Dó',base:0,rel:[null,3,2,0,1,0],fo:['',3,2,'',1,''],fm:['',4,3,1,2,1],rt:[1,4],bs:1,ba:2},
