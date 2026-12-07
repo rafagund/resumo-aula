@@ -2466,7 +2466,8 @@ function pickM(){if(!edit){pkM.hidden=true;return}if(!selM){pkM.hidden=false;pkM
  const it=mItem(selM);if(!it){pkM.hidden=true;return}const base=it.base,L=chAlts(selM,base);pkM.hidden=false;pkM.innerHTML=pickHTML(selM,L,chOv('m',selM)||'base');placeM()}
 function placeM(){const bar=$('#mtb .tbar');if(!bar)return;const r=bar.getBoundingClientRect();if(r.height)pkM.style.bottom=Math.max(8,innerHeight-r.top+8)+'px'}
 addEventListener('resize',()=>{if(!pkM.hidden)placeM()});
-function showM(strum){const it=mItem(selM);if(!it)return;const c=it.c;$('#mbig').innerHTML=$('#dbig').innerHTML=chd(c,selM);if(strum&&!dplaying){audio();ac.resume();playC(c,ac.currentTime+.02)}}
+function mItemAt(){const L=dItems(),n=METER,per=dPer();if(selMB>=0&&per>0){for(let i=Math.floor(selMB*n/per);i<=Math.floor((selMB*n+n-1)/per)&&i<L.length;i++)if(L[i]&&L[i].n===selM)return L[i];for(let i=Math.min(L.length-1,Math.floor(selMB*n/per));i>=0;i--)if(L[i].n===selM)return L[i]}return mItem(selM)}
+function showM(strum){const it=mItemAt();if(!it)return;const c=it.c;$('#mbig').innerHTML=$('#dbig').innerHTML=chd(c,selM);if(strum&&!dplaying){audio();ac.resume();playC(c,ac.currentTime+.02)}}
 ['#mchart','#dchart'].forEach(id=>$(id).addEventListener('click',e=>{const ch=$(id),b=e.target.closest('.cvbar');if(!b||!ch.contains(b))return;const n=barCh(ch,b);if(!n)return;selM=n;selMB=barIx(ch,b);markM();showM(true);pickM()}));
 pkM.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!selM)return;chSetOv('m',selM,b.dataset.k);showM(true);pickM()});
 const _rc=renderChart;renderChart=function(){_rc.apply(this,arguments);markM();pickM()};
