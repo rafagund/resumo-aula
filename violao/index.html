@@ -2659,8 +2659,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.st
 /* altura do menu inferior (quando existe) para o Praticar ficar logo acima dele */
 (()=>{const skip=e=>e.closest('.prrow,.rprow,#dpract,#epract,.thsw');let raf=0;
 const up=()=>{raf=0;let h=0;for(const x of [innerWidth/2,innerWidth/3]){for(const el of document.elementsFromPoint(x,innerHeight-12)){if(skip(el))continue;let e=el;while(e&&e!==document.body&&getComputedStyle(e).position!=='fixed')e=e.parentElement;if(e&&e!==document.body){const r=e.getBoundingClientRect();if(r.width>innerWidth*.4)h=Math.max(h,Math.round(innerHeight-r.top))}break}}
+ {const H=document.documentElement,sd=document.querySelector('.side');if(sd&&H.dataset.dock==='bottom'&&innerWidth>900&&sd.offsetHeight)h=Math.max(h,sd.offsetHeight+14+10)}
  document.documentElement.style.setProperty('--dockh',h+'px')};
-const q=()=>{if(!raf)raf=requestAnimationFrame(up)};up();addEventListener('resize',q);addEventListener('scroll',q,{passive:true});document.addEventListener('click',()=>setTimeout(q,350));setTimeout(up,600)})();
+const q=()=>{if(!raf)raf=requestAnimationFrame(up)};up();new MutationObserver(q).observe(document.documentElement,{attributes:true,attributeFilter:['data-dock']});addEventListener('resize',q);addEventListener('scroll',q,{passive:true});document.addEventListener('click',()=>setTimeout(q,350));setTimeout(up,600)})();
 
 /* na prática de escala o primeiro item é a Escala, não o Estilo */
 (()=>{const l=document.querySelector('#sttb .tb-sty small');if(l)l.textContent='Escala'})();
