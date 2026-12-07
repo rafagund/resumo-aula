@@ -2849,13 +2849,13 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
  /* menu */
  const menu=document.createElement('div');menu.className='matmenu';menu.hidden=true;document.body.appendChild(menu);let mOpen=null;
  const close=()=>{if(!menu.hidden)menu.hidden=true;mOpen=null};
- const item=(kind,url,lab)=>url?'<a class="matit" href="'+esc(url)+'" target="_blank" rel="noopener" download><span class="mati">'+DL+'</span><span><b>'+lab+'</b><small>'+(kind==='audio'?'Faixa do exercício':'Partitura e cifra')+'</small></span></a>':'<span class="matit off"><span class="mati">'+DL+'</span><span><b>'+lab+'</b><small>Em breve</small></span></span>';
+ const item=(kind,url,lab)=>url?'<a class="matit" href="'+esc(url)+'" target="_blank" rel="noopener"><span class="mati">'+DL+'</span><span><b>'+lab+'</b><small>'+(kind==='audio'?'Faixa do exercício':'Partitura e cifra')+'</small></span></a>':'<span class="matit off"><span class="mati">'+DL+'</span><span><b>'+lab+'</b><small>Em breve</small></span></span>';
  function show(btn,id){if(mOpen===btn&&!menu.hidden){close();return}const m=MAT[id]||{};
   menu.innerHTML='<div class="math">'+esc(nameOf(id))+'</div>'+item('audio',m.audio,'Baixar áudio')+item('pdf',m.pdf,'Baixar PDF')+(canEdit&&db?'<button type="button" class="matedit" data-id="'+esc(id)+'">Editar links</button>':'');
   menu.hidden=false;mOpen=btn;const r=btn.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight;let x=Math.min(innerWidth-w-10,Math.max(10,r.left+r.width/2-w/2)),y=r.bottom+8;if(y+h>innerHeight-10)y=Math.max(10,r.top-h-8);if(btn.classList.contains('matpr')){x=Math.min(innerWidth-w-10,r.right-w);y=r.bottom+8}menu.style.left=x+'px';menu.style.top=y+'px'}
  menu.addEventListener('click',async e=>{const ed=e.target.closest('.matedit');if(ed){const id=ed.dataset.id,m=MAT[id]||{};const a=prompt('Link do áudio (Drive, compartilhado):',m.audio||'');if(a===null)return;const p=prompt('Link do PDF (Drive, compartilhado):',m.pdf||'');if(p===null)return;
    const v={audio:(a||'').trim(),pdf:(p||'').trim()};try{await db.collection('videos').doc('mat_'+id).set(v);put(id,v)}catch(_){}close();return}
-  if(e.target.closest('a.matit'))setTimeout(close,100)});
+  const a=e.target.closest('a.matit');if(a){e.preventDefault();const u=a.href;let w=null;try{w=window.open(u,'_blank');if(w)try{w.opener=null}catch(_){}}catch(_){}if(!w){try{window.top.location.href=u}catch(_){location.href=u}}setTimeout(close,100)}});
  document.addEventListener('pointerdown',e=>{if(menu.hidden)return;if(menu.contains(e.target)||e.target.closest('.matbtn,.matpr'))return;close()},true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)close()});addEventListener('resize',close);addEventListener('scroll',()=>{if(!menu.hidden)close()},{passive:true});
  /* botão abaixo de cada vídeo */
