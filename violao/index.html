@@ -1069,6 +1069,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 .pchart .cvbar{isolation:isolate}
 .pchart .cvbar.on::before,.pchart .cvbar.sel::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
 :is(#cvchart,#mchart,#dchart,.pchart):has(.cvbar.on) .cvbar.sel:not(.on)::before{opacity:0}
+
+#bar .slot{cursor:pointer}#bar .slot.tap{animation:sltap .35s ease-out}@keyframes sltap{from{background:rgba(220,196,156,.18)}to{background:transparent}}
+#rtb .tbar:not(.tbx) .tb-tom .tb-tk{font-size:21px!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1490,6 +1493,8 @@ document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('#v-ritmos').hid
 
 /* ---------- editar batida (professor) ---------- */
 const CYC_S=['-','D','D>','U','U>','x','x>','T'],CYC_F=['-','p','p>','i','m','a','T','F','B','B>'];
+/* clique no quadro toca o golpe (Rafael 08/12) */
+$('#bar').addEventListener('click',e=>{if(editing||playing)return;const b=e.target.closest('.slot');if(!b)return;const t=cur.pat[+b.dataset.i];if(!t||t.s==='-')return;audio();ac.resume();hit(ac.currentTime+.02,t);b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap')});
 $('#bar').addEventListener('click',e=>{if(!editing)return;const b=e.target.closest('.slot');if(!b)return;const i=+b.dataset.i,t=cur.pat[i];
 const fing=cur.pat.some(x=>FINGER.has(x.s)&&x.s!=='T');const cyc=fing?CYC_F:CYC_S;const k=cyc.indexOf(t.s+(t.a?'>':''));const n=cyc[(k+1)%cyc.length];cur.pat[i]={s:n.replace('>',''),a:n.includes('>')};renderBar();saveLater()});
 let saveT=0;function saveLater(){clearTimeout(saveT);$('#estatus').textContent='Salvando…';saveT=setTimeout(async()=>{try{await db.doc('patterns/'+cur.id).set({p:toStr(cur.pat)});custom[cur.id]=1;$('#estatus').textContent='Batida salva. Seus alunos já veem a versão nova.'}catch(e){$('#estatus').textContent='Não consegui salvar ('+esc(e&&e.code||'erro')+').'}},700)}
@@ -2010,6 +2015,14 @@ play:()=>start(),stop:()=>stop(),playing:()=>playing,bpm:()=>bpm,setBpm:v=>{bpm=
 (()=>{const bar=document.querySelector('#rtb .tbar'),r=$('#rvol'),o=$('#ovol');if(!bar||!r)return;const box=r.closest('.sliders'),lab=r.closest('label');const w=document.createElement('div');w.className='tb-c tb-vol';
 w.innerHTML='<span class="tb-vr"><svg viewBox="0 0 20 20"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7c1.2 1.6 1.2 4.4 0 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><small>Volume <b class="tb-vo"></b></small>';
 w.querySelector('.tb-vr').appendChild(r);w.querySelector('.tb-vo').appendChild(o);bar.appendChild(w);if(lab)lab.hidden=true;if(box)box.hidden=true})();
+/* Tom na barra de prática dos Ritmos/Arpejo (Rafael 08/12) */
+(()=>{const K=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+ document.querySelectorAll('#rtb .tbar').forEach(bar=>{if(bar.querySelector('.tb-rkey'))return;const el=document.createElement('label');el.className='tb-c tb-meter tb-tom tb-rkey';
+  el.innerHTML='<select class="tb-tk" aria-label="Tom">'+K.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select><small>Tom</small>';
+  const sel=el.querySelector('select');sel.value=String(((rKey%12)+12)%12);
+  sel.addEventListener('change',()=>{rKey=+sel.value;store.set('rkey',rKey);document.querySelectorAll('#rtb .tb-rkey select').forEach(o=>o.value=sel.value)});
+  ['pointerdown','mousedown','click'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation()));
+  const met=bar.querySelector('.tb-key')||bar.querySelector('.tb-meter');(met||bar.lastElementChild).after(el)})})();
 const rHome=$('#bar').parentNode,rAnchor=$('#bar').nextElementSibling;
 function openR(){const b=$('#rsbody');b.appendChild($('#bar'));b.appendChild($('#rtb'));$('#rtb').hidden=false;$('#rsttl').textContent=cur.name;$('#rstsub').textContent=[...$('#smeta').children].map(e=>e.textContent.trim()).join(' · ');$('#rstudy').hidden=false;document.body.style.overflow='hidden';RTB.sync()}
 function closeR(){if(playing)stop();RTB.reset&&RTB.reset();$('#rtb').hidden=true;rHome.insertBefore($('#bar'),rAnchor);rHome.insertBefore($('#rtb'),rAnchor.nextSibling);$('#rstudy').hidden=true;document.body.style.overflow=''}
