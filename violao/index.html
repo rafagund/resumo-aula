@@ -2137,7 +2137,7 @@ $('#cvpr').addEventListener('click',()=>{const pr=!$('#cvprac').hidden;cv.datase
 /* menu que se retrai sozinho: só ícones; abre ao passar o mouse */
 (()=>{const side=document.querySelector('.side'),H=document.documentElement;let auto=store.get('menuauto',true),tm=0;
 const desk=()=>innerWidth>900&&H.dataset.dock!=='bottom';
-const setAuto=a=>{auto=a;store.set('menuauto',a);appEl.classList.remove('peek');appEl.classList.toggle('rail',a);store.set('rail3',a);appEl.classList.toggle('automenu',a);setTimeout(()=>{try{if(!$('#v-escalas').hidden)drawNeck()}catch(e){}},260)};
+const setAuto=a=>{auto=a;store.set('menuauto',a);appEl.classList.remove('peek');appEl.classList.toggle('rail',a||(innerWidth>900&&H.dataset.dock==='bottom'));store.set('rail3',a);appEl.classList.toggle('automenu',a);setTimeout(()=>{try{if(!$('#v-escalas').hidden)drawNeck()}catch(e){}},260)};
 const open=()=>{clearTimeout(tm);if(!auto||!desk()||appEl.classList.contains('peek'))return;appEl.classList.add('peek');appEl.classList.remove('rail')};
 const shut=()=>{clearTimeout(tm);tm=setTimeout(function f(){if(!appEl.classList.contains('peek'))return;if(document.querySelector('.setp')||side.matches(':hover')){tm=setTimeout(f,400);return}appEl.classList.remove('peek');appEl.classList.add('rail')},220)};
 side.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open()});
@@ -2146,6 +2146,8 @@ side.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&auto&&desk()
 document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&appEl.classList.contains('peek')&&!side.contains(e.target))shut()});
 side.addEventListener('click',e=>{if(e.target.closest('[role=tab]')&&appEl.classList.contains('peek')&&!side.matches(':hover'))shut()});
 $('#railtg').onclick=()=>setAuto(!auto);
+/* menu embaixo (desktop): sempre só ícones, mesmo com o menu fixado aberto */
+const dockFix=()=>{if(innerWidth>900&&H.dataset.dock==='bottom'){appEl.classList.remove('peek');appEl.classList.add('rail')}else if(!auto&&!appEl.classList.contains('peek'))appEl.classList.remove('rail')};new MutationObserver(dockFix).observe(H,{attributes:true,attributeFilter:['data-dock']});addEventListener('resize',dockFix);setTimeout(dockFix,0);
 document.querySelector('.tbtg').title='Fixar ou recolher o menu';
 setAuto(auto)})();
 
