@@ -2437,7 +2437,11 @@ function render(){v.querySelectorAll('#cg-keys .chip').forEach(c=>c.setAttribute
 $c('#cg-all').onclick=e=>{if(!e.target.closest('button'))return;sel=-1;render()};
 $c('#cg-keys').onclick=e=>{const c=e.target.closest('[data-k]');if(!c)return;key=+c.dataset.k;store.set('cg_key',key);render()};
 const open=i=>{const L=list(),K=kname(key);cvOpen(L.map(x=>({c:toC(x.s,x.n),n:K,full:'Forma de '+x.s.f+' · '+casa(x.n)})),Math.max(0,L.findIndex(x=>x.i===i)))};
-$c('#cg-shapes').onclick=e=>{const c=e.target.closest('[data-i]');if(!c)return;sel=+c.dataset.i;render();open(sel)};
+const hsel=i=>{if(sel===i)return;sel=i;neck();$c('#cg-shapes').querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('cgsel',+b.dataset.i===sel))};
+/* passar o mouse no desenho já mostra a forma no braço; clicar fixa sem mudar de tela; duplo clique abre a tela do acorde */
+$c('#cg-shapes').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('[data-i]');if(c)hsel(+c.dataset.i)});
+$c('#cg-shapes').onclick=e=>{if(e.target.closest('.fgn'))return;const c=e.target.closest('[data-i]');if(!c)return;hsel(+c.dataset.i)};
+$c('#cg-shapes').ondblclick=e=>{const c=e.target.closest('[data-i]');if(!c)return;open(+c.dataset.i)};
 $c('#cg-svg').addEventListener('click',e=>{if(e.target.closest('.fgn'))return;const g=e.target.closest('.cgr');if(!g)return;sel=sel===+g.dataset.i?-1:+g.dataset.i;render();if(sel<0)return;const card=$c('#cg-shapes [data-i="'+sel+'"]');if(card)card.scrollIntoView({block:'nearest',behavior:'smooth'})});
 $c('#cgpract').addEventListener('click',()=>{const K=kname(key);if(window.rvListPractice){const L=list(),Q=L.concat(L.slice(1,4).reverse());window.rvListPractice('CAGED','Tom de '+K,Q.map(x=>({n:K,c:toC(x.s,x.n),tag:'Forma de '+x.s.f})))}});
 render();
