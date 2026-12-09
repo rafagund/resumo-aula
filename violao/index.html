@@ -2774,7 +2774,7 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
  SEC.pestanas=0;store.set('sec_pestanas',0);applySec('pestanas');renderSide()})();
 /* dentro da prática de Formas móveis: escolher também as sequências do Estudo de mudanças */
 (()=>{let fromFm=false;const fmOn=()=>dCust&&dCust.title==='Formas móveis';const _rd=renderDrill;$('#spract').addEventListener('click',()=>{fromFm=true},true);$('#mclose').addEventListener('click',()=>{fromFm=false});
- renderDrill=function(){const r=_rd.apply(this,arguments);if(fmOn()||(fromFm&&!dCust)){const f=fmOn();$('#mpre').innerHTML='<button class="chip" data-fm="1" aria-pressed="'+f+'">Formas móveis</button>'+PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(!f&&i===dpre)+'">'+x.l+'</button>').join('')}return r};
+ renderDrill=function(){const r=_rd.apply(this,arguments);if(fmOn()||(fromFm&&!dCust)){const f=fmOn();$('#mpre').innerHTML='<button class="chip" data-fm="1" aria-pressed="'+f+'">Exercícios de Fixação</button>'+PRE.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(!f&&i===dpre)+'">'+x.l+'</button>').join('')}return r};
  $('#mpre').addEventListener('click',e=>{if(e.target.closest('[data-fm]')){e.stopPropagation();if(!fmOn())$('#spract').click();return}
   if(e.target.closest('[data-i]')&&dCust){dCust=null;dOff=0;const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Estudo de mudanças'}},true)})();
 
@@ -2790,7 +2790,7 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
   else{const it=o.cb[j].split(' ').map(n=>({n,c:find(n)})).filter(x=>x.c);window.rvListPractice(o.t,o.t+' · '+lab(o.cb[j]),it)}
   LCX={k,j,t:o.t};paint()};
  const paint=()=>{if(!LCX||!dCust||dCust.title!==LCX.t)return;const o=LS[LCX.k];
-  $('#mpre').innerHTML='<button class="chip" data-lk="-1" aria-pressed="'+(LCX.j<0)+'">'+(LCX.k==='l9'?'Acordes com 9':'Lista '+o.t.split(' ').pop())+'</button>'+o.cb.map((c,i)=>'<button class="chip" data-lk="'+i+'" aria-pressed="'+(LCX.j===i)+'">'+lab(c)+'</button>').join('')};
+  $('#mpre').innerHTML='<button class="chip" data-lk="-1" aria-pressed="'+(LCX.j<0)+'">Exercícios de Fixação</button>'+o.cb.map((c,i)=>'<button class="chip" data-lk="'+i+'" aria-pressed="'+(LCX.j===i)+'">'+lab(c)+'</button>').join('')};
  const _rd=renderDrill;renderDrill=function(){const r=_rd.apply(this,arguments);paint();return r};
  document.addEventListener('click',e=>{const b=e.target.closest('#l1pract,#l2pract,#l3pract,#l9pract');if(!b)return;e.stopImmediatePropagation();e.preventDefault();open(b.id.replace('pract',''),-1)},true);
  $('#mpre').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(!b||!LCX)return;e.stopPropagation();const was=typeof dplaying!=='undefined'&&dplaying;open(LCX.k,+b.dataset.lk);if(was)$('#dplay').click()},true);
