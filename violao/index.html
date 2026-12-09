@@ -2771,6 +2771,23 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
  $('#mpre').addEventListener('click',e=>{if(e.target.closest('[data-fm]')){e.stopPropagation();if(!fmOn())$('#spract').click();return}
   if(e.target.closest('[data-i]')&&dCust){dCust=null;dOff=0;const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Estudo de mudanças'}},true)})();
 
+/* listas de acordes: combinações de troca dentro da prática da lista (Rafael 09/12) */
+(()=>{const ALL=[].concat(CL1,CL2,CL3,CL9),find=n=>ALL.find(c=>c.n===n);
+ const LS={l1:{t:'Lista de acordes I',L:CL1,cb:['A D','A E','D E','E A D A','D A E A','Em D A E']},
+  l2:{t:'Lista de acordes II',L:CL2,cb:['C G','Am F','C Am F G','G C D7 G','C C9 F C','Bm G D A7']},
+  l3:{t:'Lista de acordes III',L:CL3,cb:['Dm G7','C Dm G7 C','Am Dm E7 Am','Em Am B7 Em','A D E7 A']},
+  l9:{t:'Acordes com 9',L:CL9,cb:['C9 G9','D9 A9','E9 A9','C9 F9 G9 C9','D9 G9 A9 D9','E9 A9 B9 E9']}};
+ let LCX=null;const lab=s=>s.split(' ').join(' · ');
+ const open=(k,j)=>{const o=LS[k];if(!o||!window.rvListPractice)return;LCX={k,j,t:o.t};
+  if(j<0)window.rvListPractice(o.t,o.t,o.L.map(c=>({n:c.n,c})));
+  else{const it=o.cb[j].split(' ').map(n=>({n,c:find(n)})).filter(x=>x.c);window.rvListPractice(o.t,o.t+' · '+lab(o.cb[j]),it)}
+  LCX={k,j,t:o.t};paint()};
+ const paint=()=>{if(!LCX||!dCust||dCust.title!==LCX.t)return;const o=LS[LCX.k];
+  $('#mpre').innerHTML='<button class="chip" data-lk="-1" aria-pressed="'+(LCX.j<0)+'">'+(LCX.k==='l9'?'Acordes com 9':'Lista '+o.t.split(' ').pop())+'</button>'+o.cb.map((c,i)=>'<button class="chip" data-lk="'+i+'" aria-pressed="'+(LCX.j===i)+'">'+lab(c)+'</button>').join('')};
+ const _rd=renderDrill;renderDrill=function(){const r=_rd.apply(this,arguments);paint();return r};
+ document.addEventListener('click',e=>{const b=e.target.closest('#l1pract,#l2pract,#l3pract,#l9pract');if(!b)return;e.stopImmediatePropagation();e.preventDefault();open(b.id.replace('pract',''),-1)},true);
+ $('#mpre').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(!b||!LCX)return;e.stopPropagation();const was=typeof dplaying!=='undefined'&&dplaying;open(LCX.k,+b.dataset.lk);if(was)$('#dplay').click()},true);
+ $('#mclose').addEventListener('click',()=>{LCX=null})})();
 /* Repertório: Cadastrar nova música abre a pasta do Drive (com reserva via window.open) */
 
 
