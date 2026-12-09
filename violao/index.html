@@ -1722,6 +1722,7 @@ o+='<rect x="138" y="-94" width="37" height="188" rx="5" fill="#24130a" stroke="
 o+='<path d="M'+P(NUT+2,-nw(NUT)-1.5)+' L'+P(J,-nw(J)-1.5)+' L'+P(J,nw(J)+1.5)+' L'+P(NUT+2,nw(NUT)+1.5)+'Z" fill="url(#cvmah)"/>';
 o+='<path d="M'+P(NUT,-nw(NUT))+' L'+P(FB,-nw(FB))+' L'+P(FB,nw(FB))+' L'+P(NUT,nw(NUT))+'Z" fill="url(#cvfb)" filter="url(#cvsh)"/>';
 const RN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX'];
+/* marcadores de casa 3,5,7,9 e 12 (Rafael 09/12) */[3,5,7,9,12].forEach(n=>{const b=X(n);if(b<FB+3)return;const xm=(X(n-1)+b)/2,w=nw(xm),dot=y=>'<circle cx="'+xm.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.6" fill="#ece6da" fill-opacity=".9" stroke="#000" stroke-opacity=".25" stroke-width=".6"/>';o+=n===12?dot(-w*.48)+dot(w*.48):dot(0)});
 for(let n=1;n<=19;n++){const x=X(n);if(x<FB+3)break;o+='<line x1="'+x+'" x2="'+x+'" y1="'+(-nw(x)+.6)+'" y2="'+(nw(x)-.6)+'" stroke="#d4d4d4" stroke-width="2"/>';
 const used=c.fr.some(f=>f===n);if(used&&RN[n]){const xm=(X(n-1)+x)/2;o+='<text x="'+xm+'" y="'+(-nw(x)-10)+'" text-anchor="middle" class="rn" font-size="13" font-weight="800" fill="#ff7b84" stroke="#000" stroke-opacity=".6" stroke-width="2.6" paint-order="stroke">'+RN[n]+'</text>'}}
 /* mão (cabeça) à direita com fendas, roletes e tarraxas */
