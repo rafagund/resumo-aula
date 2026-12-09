@@ -1073,6 +1073,13 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 #bar .slot{cursor:pointer}#bar .slot.tap{animation:sltap .35s ease-out}@keyframes sltap{from{background:rgba(220,196,156,.18)}to{background:transparent}}
 #rtb .tbar:not(.tbx) .tb-tom .tb-tk{font-size:21px!important}
 .rpdlg label:has(input[name=url]){display:none!important}
+
+/* Ritmos: P do tamanho da setinha e acentos maiores (Rafael 09/12) */
+#bar.strumbar .slot .sym{container-type:size}
+#bar.strumbar .slot .sym>.fing.bass{font-size:min(118cqh,105cqw)!important;line-height:.74;transform:none!important}
+#bar.strumbar .slot .acc{font-size:24px!important;height:24px!important;line-height:1}
+#v-ritmos #bar.strumbar .slot .acc{font-size:30px!important;height:30px!important}
+#rstudy #bar.strumbar .slot .acc{font-size:46px!important;height:44px!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1358,7 +1365,7 @@ $('#mpick').innerHTML=R.filter(inG).map(r=>'<button class="chip" data-id="'+r.id
 }
 function renderBar(){
 const r=cur,n=r.pat.length,bar=$('#bar');
-bar.style.setProperty('--n',n);bar.classList.toggle('n16',n===16);bar.classList.toggle('editing',editing);
+bar.style.setProperty('--n',n);bar.classList.toggle('n16',n===16);bar.classList.toggle('strumbar',r.g!=='arp'&&r.pat.some(t=>'DUx'.includes(t.s)));bar.classList.toggle('editing',editing);
 bar.innerHTML=r.pat.map((t,i)=>{const [c,b]=count(r,i);const cls=['slot'];if(i%r.sub===0)cls.push('beat');if(i%(r.sub*r.beats)===0)cls.push('bar1');if(t.s==='-')cls.push('rest');if(t.a)cls.push('accd');
 return '<button class="'+cls.join(' ')+'" data-i="'+i+'" tabindex="'+(editing?0:-1)+'" aria-label="'+t.s+'"><span class="acc">'+(t.a?'&gt;':'')+'</span><span class="sym">'+symHTML(t)+'</span>'+(r.g!=='arp'?'<span class="sil'+(t.a?' b':'')+'">'+esc(r.sil?(r.sil[i]||''):autoSil(t))+'</span>':'')+'<span class="cnt'+(b?' b':'')+'">'+c+'</span></button>'}).join('');
 const fing=r.pat.some(t=>FINGER.has(t.s)),strum=r.pat.some(t=>'DUx'.includes(t.s)),hasT=r.pat.some(t=>t.s==='T');
