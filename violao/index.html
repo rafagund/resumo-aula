@@ -1848,8 +1848,8 @@ function renderChart(){const bars=drillBars(),rows=[];for(let i=0;i<bars.length;
 let o='<div class="cvph"><span>'+(dCust?esc(dCust.title||'Campo Harmônico')+' · '+esc(dLabel()):'Exercício de Mudança '+(dpre+1)+' · '+esc(STYLE[dpre]||'Rock'))+'</span><b>'+bars.length+' compassos</b></div>';
 rows.forEach((r,ri)=>{const last=ri===rows.length-1;o+='<div class="cvrow">'+(ri===0?'<div class="cvts">'+'<b>'+mNum()+'</b><i></i><b>'+mDen()+'</b>'+'</div>':'<div class="cvts cvts0"></div>');
 for(let j=0;j<4;j++){const bi=ri*4+j,ch=r[j],le=j===3&&last;if(!ch){o+='<div class="cvbar'+(le?' cvle':'')+'"></div>';continue}
-const rp=dCust&&!dCust.tags&&bi>0&&ch.length&&bars[bi-1]&&bars[bi-1].join('|')===ch.join('|');
-o+='<div class="cvbar'+(ch.length>1?' two':'')+(le?' cvle':'')+'" data-bar="'+bi+'">'+(rp?'<span class="cvrep" aria-label="Repete o acorde">%</span>':ch.length?ch.map(chordHTML).join('<span style="width:.3em"></span>'):SW)+(dCust&&dCust.tags?'<span class="cvtag">'+[0,1,2,3,4,5].slice(0,METER).map(q=>bi*METER+q).filter(t=>t%dPer()===0&&t/dPer()<dCust.items.length).map(t=>esc(dCust.tags[t/dPer()]||'')).join(' · ')+'</span>':'')+'</div>'}
+const tg=k=>dCust&&dCust.tags?[0,1,2,3,4,5].slice(0,METER).map(q=>k*METER+q).filter(t=>t%dPer()===0&&t/dPer()<dCust.items.length).map(t=>dCust.tags[t/dPer()]||'').join('|'):'';const rp=dCust&&bi>0&&ch.length&&bars[bi-1]&&bars[bi-1].join('|')===ch.join('|')&&(!dCust.tags||(tg(bi)!==''&&tg(bi)===tg(bi-1)));
+o+='<div class="cvbar'+(ch.length>1?' two':'')+(le?' cvle':'')+'" data-bar="'+bi+'">'+(rp?'<span class="cvrep" aria-label="Repete o acorde">%</span>':ch.length?ch.map(chordHTML).join('<span style="width:.3em"></span>'):SW)+(dCust&&dCust.tags&&!rp?'<span class="cvtag">'+[0,1,2,3,4,5].slice(0,METER).map(q=>bi*METER+q).filter(t=>t%dPer()===0&&t/dPer()<dCust.items.length).map(t=>esc(dCust.tags[t/dPer()]||'')).join(' · ')+'</span>':'')+'</div>'}
 o+=last?'<div class="cvend" aria-label="Ritornello"><span class="rk"></span><span class="rt"></span><span class="rd"><i></i><i></i></span></div>':'<div></div>';o+='</div>'});
 $('#dchart').innerHTML=$('#mchart').innerHTML=o}
 function markBar(i){document.querySelectorAll('#dchart [data-bar],#mchart [data-bar]').forEach(x=>x.classList.toggle('on',+x.dataset.bar===i))}
@@ -2552,7 +2552,7 @@ const EB=[];document.querySelectorAll('#mtb .tbar,#dtb .tbar,#cvtb .tbar').forEa
 function syncBtns(){EB.forEach(b=>{b.setAttribute('aria-pressed',edit);b.querySelector('small').textContent=edit?'Concluir':'Editar'})}
 /* mudanças */
 function mItem(name){return dItems().find(x=>x.n===name)||null}
-function markM(){if(selM&&!mItem(selM))selM=null;['#mchart','#dchart'].forEach(id=>{const ch=$(id);if(!ch)return;const B=[...ch.querySelectorAll('.cvbar')];let k=selM?selMB:-1;if(selM&&(k<0||k>=B.length||barCh(ch,B[k])!==selM))k=B.findIndex(b=>barCh(ch,b)===selM);B.forEach((b,i)=>{b.classList.toggle('sel',i===k);b.querySelectorAll('.cs[data-ch]').forEach(x=>x.classList.toggle('sel',i===k))})})}
+let lastD;function markM(){const dk=dCust||('p'+dpre);if(lastD!==undefined&&dk!==lastD){selM=null;selMB=-1}lastD=dk;if(selM&&!mItem(selM))selM=null;['#mchart','#dchart'].forEach(id=>{const ch=$(id);if(!ch)return;const B=[...ch.querySelectorAll('.cvbar')];let k=selM?selMB:-1;if(selM&&(k<0||k>=B.length||barCh(ch,B[k])!==selM))k=B.findIndex(b=>barCh(ch,b)===selM);B.forEach((b,i)=>{b.classList.toggle('sel',i===k);b.querySelectorAll('.cs[data-ch]').forEach(x=>x.classList.toggle('sel',i===k))})})}
 function pickHTML(name,list,cur){return '<div class="shpk-h"><b>Formas de '+chordHTML(name)+'</b><small>Escolha como fazer este acorde. A escolha fica salva neste aparelho.</small></div><div class="shpk-l">'+list.map(a=>'<button type="button" data-k="'+esc(a.k)+'" aria-pressed="'+(a.k===cur)+'"><span class="shpk-d">'+chd(a.c,name)+'</span><small>'+esc(a.lab)+'</small></button>').join('')+'</div>'}
 function pickM(){if(!edit){pkM.hidden=true;return}if(!selM){pkM.hidden=false;pkM.innerHTML='<p class="shpk-hint">Toque num acorde da cifra para trocar a forma.</p>';return}
  const it=mItem(selM);if(!it){pkM.hidden=true;return}const base=it.base,L=chAlts(selM,base);pkM.hidden=false;pkM.innerHTML=pickHTML(selM,L,chOv('m',selM)||'base');placeM()}
@@ -2826,8 +2826,9 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
   if((dCust.title==='CAGED'||dCust.title==='Acordes com sétima')&&dCust.items){
    const items=dCust.items.slice(),seen=new Set(),base=[];items.forEach(x=>{const k=x.tag||x.n;if(!seen.has(k)){seen.add(k);base.push(x)}});
    const nm=x=>dCust.title==='CAGED'?(x.tag||x.n).replace('Forma de ',''):x.n,cb=[];
-   for(let i=0;i+1<base.length;i++)cb.push({l:lab([nm(base[i]),nm(base[i+1])]),items:[base[i],base[i],base[i+1],base[i+1]]});
-   if(base.length>2)cb.push({l:lab([nm(base[base.length-1]),nm(base[0])]),items:[base[base.length-1],base[base.length-1],base[0],base[0]]});
+   const pr=(a,b)=>dCust.title==='CAGED'?[a,a,b,b,a,a,b,b]:[a,a,b,b];
+   for(let i=0;i+1<base.length;i++)cb.push({l:lab([nm(base[i]),nm(base[i+1])]),items:pr(base[i],base[i+1])});
+   if(base.length>2)cb.push({l:lab([nm(base[base.length-1]),nm(base[0])]),items:pr(base[base.length-1],base[0])});
    X={kind:'it',t:dCust.title,full:{l:dCust.label,items},cb,j:-1};return}
   if(!dCust.items&&!dCust.title&&dCust.names&&/Campo/.test(h2())){
    const b=dCust.names.slice(0,7);if(b.length<7){X=null;return}
