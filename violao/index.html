@@ -2818,6 +2818,32 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
  document.addEventListener('click',e=>{const b=e.target.closest('#l1pract,#l2pract,#l3pract,#l9pract');if(!b)return;e.stopImmediatePropagation();e.preventDefault();open(b.id.replace('pract',''),-1)},true);
  $('#mpre').addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(!b||!LCX)return;e.stopPropagation();const was=typeof dplaying!=='undefined'&&dplaying;open(LCX.k,+b.dataset.lk);if(was)$('#dplay').click()},true);
  $('#mclose').addEventListener('click',()=>{LCX=null})})();
+/* Pares de acordes primeiro, depois todos juntos: CAGED, Acordes com sétima e Campo Harmônico (Rafael 10/12) */
+(()=>{let X=null;const lab=a=>a.join(' · '),h2=()=>((document.querySelector('#mstudy .sthead h2')||{}).textContent||'');
+ const cap=()=>{if(!dCust){X=null;return}
+  if(X&&X.kind==='it'&&dCust.title===X.t)return;
+  if(X&&X.kind==='ch'&&!dCust.items&&dCust.ton===X.ton&&dCust.mode===X.mode)return;
+  if((dCust.title==='CAGED'||dCust.title==='Acordes com sétima')&&dCust.items){
+   const items=dCust.items.slice(),seen=new Set(),base=[];items.forEach(x=>{const k=x.tag||x.n;if(!seen.has(k)){seen.add(k);base.push(x)}});
+   const nm=x=>dCust.title==='CAGED'?(x.tag||x.n).replace('Forma de ',''):x.n,cb=[];
+   for(let i=0;i+1<base.length;i++)cb.push({l:lab([nm(base[i]),nm(base[i+1])]),items:[base[i],base[i],base[i+1],base[i+1]]});
+   if(base.length>2)cb.push({l:lab([nm(base[base.length-1]),nm(base[0])]),items:[base[base.length-1],base[base.length-1],base[0],base[0]]});
+   X={kind:'it',t:dCust.title,full:{l:dCust.label,items},cb,j:-1};return}
+  if(!dCust.items&&!dCust.title&&dCust.names&&/Campo/.test(h2())){
+   const b=dCust.names.slice(0,7);if(b.length<7){X=null;return}
+   const P=[[0,3],[0,4],[3,4],[0,5],[1,4],[5,3]],Q=[[0,3,4,0],[0,5,3,4],[1,4,0,0]];
+   const cb=P.map(a=>({l:lab(a.map(i=>b[i])),names:[b[a[0]],b[a[0]],b[a[1]],b[a[1]]]})).concat(Q.map(a=>({l:lab(a[3]===a[2]?a.slice(0,3).map(i=>b[i]):a.map(i=>b[i])),names:a.map(i=>b[i])})));
+   X={kind:'ch',ton:dCust.ton,mode:dCust.mode,full:{names:dCust.names.slice()},cb,j:-1};return}
+  X=null};
+ const paint=()=>{if(!X)return;$('#mpre').innerHTML='<button class="chip" data-cx="-1" aria-pressed="'+(X.j<0)+'">Exercícios de Fixação</button>'+X.cb.map((c,i)=>'<button class="chip" data-cx="'+i+'" aria-pressed="'+(X.j===i)+'">'+c.l+'</button>').join('')};
+ const open=j=>{if(!X)return;X.j=j;try{dstop()}catch(e){}
+  if(X.kind==='it'){const c=j<0?{l:X.full.l,items:X.full.items}:{l:X.cb[j].l,items:X.cb[j].items};window.rvListPractice(X.t,j<0?X.full.l:X.cb[j].l,c.items)}
+  else{dCust=Object.assign({},dCust,{names:(j<0?X.full.names:X.cb[j].names).slice()});dOff=0;renderDrill(0)}
+  paint()};
+ const _rd=renderDrill;renderDrill=function(){const r=_rd.apply(this,arguments);cap();paint();return r};
+ $('#mpre').addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(!b||!X)return;e.stopPropagation();const was=typeof dplaying!=='undefined'&&dplaying;open(+b.dataset.cx);if(was)$('#dplay').click()},true);
+ $('#mclose').addEventListener('click',()=>{X=null},true)})();
+
 /* Repertório: Cadastrar nova música abre a pasta do Drive (com reserva via window.open) */
 
 
