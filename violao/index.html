@@ -2787,7 +2787,7 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
  let LCX=null;const lab=s=>s.split(' ').join(' · ');
  const open=(k,j)=>{const o=LS[k];if(!o||!window.rvListPractice)return;LCX={k,j,t:o.t};
   if(j<0)window.rvListPractice(o.t,o.t,o.L.map(c=>({n:c.n,c})));
-  else{const it=o.cb[j].split(' ').map(n=>({n,c:find(n)})).filter(x=>x.c);window.rvListPractice(o.t,o.t+' · '+lab(o.cb[j]),it)}
+  else{const it=o.cb[j].split(' ').flatMap(n=>[n,n]).map(n=>({n,c:find(n)})).filter(x=>x.c);window.rvListPractice(o.t,o.t+' · '+lab(o.cb[j]),it)}
   LCX={k,j,t:o.t};paint()};
  const paint=()=>{if(!LCX||!dCust||dCust.title!==LCX.t)return;const o=LS[LCX.k];
   $('#mpre').innerHTML='<button class="chip" data-lk="-1" aria-pressed="'+(LCX.j<0)+'">Exercícios de Fixação</button>'+o.cb.map((c,i)=>'<button class="chip" data-lk="'+i+'" aria-pressed="'+(LCX.j===i)+'">'+lab(c)+'</button>').join('')};
