@@ -1604,7 +1604,7 @@ const SH=[
 {id:'Em',f:'Mi',q:'m',base:4,rel:[0,2,2,0,0,0],fg:[1,3,4,1,1,1],lab:'Menor'},
 {id:'E7',f:'Mi',q:'7',base:4,rel:[0,2,0,1,0,0],fg:[1,3,1,2,1,1],lab:'Sétima'},
 {id:'Em7',f:'Mi',q:'m7',base:4,rel:[0,2,0,0,0,0],fg:[1,3,1,1,1,1],lab:'Menor com 7ª'},
-{id:'A',f:'Lá',q:'',base:9,rel:[null,0,2,2,2,0],fg:[0,1,3,3,3,1],lab:'Maior'},
+{id:'A',f:'Lá',q:'',base:9,rel:[null,0,2,2,2,0],fg:[0,1,2,3,4,1],lab:'Maior'},
 {id:'Am',f:'Lá',q:'m',base:9,rel:[null,0,2,2,1,0],fg:[0,1,3,4,2,1],lab:'Menor'},
 {id:'A7',f:'Lá',q:'7',base:9,rel:[null,0,2,0,2,0],fg:[0,1,3,1,4,1],lab:'Sétima'},
 {id:'Am7',f:'Lá',q:'m7',base:9,rel:[null,0,2,0,1,0],fg:[0,1,3,1,2,1],lab:'Menor com 7ª'}];
@@ -1658,7 +1658,7 @@ SH.forEach(sh=>{if(sh.q!==p.q)return;const n=((p.pc-sh.base)%12+12)%12;if(n<1)re
 const key=c=>JSON.stringify(c.fr),out=[];L.forEach(x=>{const d=out.find(y=>key(y.c)===key(x.c));if(!d)out.push(Object.assign({},x));else if(x.k.startsWith('rs:')&&!/corda/.test(d.lab))d.lab+=' · '+(x.lab.replace('Fundamental na ',''))});return out}
 /* formas móveis com a fundamental na 6ª, 5ª ou 4ª corda (índice 0, 1, 2) */
 const RSV=[{'':[[0,2,2,1,0,0],[1,3,4,2,1,1],1],'m':[[0,2,2,0,0,0],[1,3,4,1,1,1],1],'7':[[0,2,0,1,0,0],[1,3,1,2,1,1],1],'m7':[[0,2,0,0,0,0],[1,3,1,1,1,1],1],'7M':[[0,null,1,1,0,null],[1,'',3,4,2,'']],'m7(♭5)':[[0,null,0,0,-1,null],[2,'',3,4,1,'']],'°7':[[0,null,-1,0,-1,null],[2,'',1,3,1,'']],'°':[[0,1,2,0,null,null],[1,2,3,1,'','']],'+':[[0,3,2,1,1,null],[1,4,3,2,2,'']],'m(7M)':[[0,null,1,0,0,null],[1,'',3,2,2,'']],'7M(♯5)':[[0,null,1,1,1,null],[1,'',2,3,4,'']]},
-{'':[[null,0,2,2,2,0],['',1,3,3,3,1],1],'m':[[null,0,2,2,1,0],['',1,3,4,2,1],1],'7':[[null,0,2,0,2,0],['',1,3,1,4,1],1],'m7':[[null,0,2,0,1,0],['',1,3,1,2,1],1],'7M':[[null,0,2,1,2,null],['',1,3,2,4,'']],'m7(♭5)':[[null,0,1,0,1,null],['',1,3,2,4,'']],'°7':[[null,0,1,-1,1,null],['',2,3,1,4,'']],'°':[[null,0,1,2,1,null],['',1,2,4,3,'']],'+':[[null,0,-1,-2,-2,null],['',4,3,1,1,'']],'m(7M)':[[null,0,2,1,1,null],['',1,4,2,3,'']],'7M(♯5)':[[null,0,3,1,2,null],['',1,4,2,3,'']]},
+{'':[[null,0,2,2,2,0],['',1,2,3,4,1],1],'m':[[null,0,2,2,1,0],['',1,3,4,2,1],1],'7':[[null,0,2,0,2,0],['',1,3,1,4,1],1],'m7':[[null,0,2,0,1,0],['',1,3,1,2,1],1],'7M':[[null,0,2,1,2,null],['',1,3,2,4,'']],'m7(♭5)':[[null,0,1,0,1,null],['',1,3,2,4,'']],'°7':[[null,0,1,-1,1,null],['',2,3,1,4,'']],'°':[[null,0,1,2,1,null],['',1,2,4,3,'']],'+':[[null,0,-1,-2,-2,null],['',4,3,1,1,'']],'m(7M)':[[null,0,2,1,1,null],['',1,4,2,3,'']],'7M(♯5)':[[null,0,3,1,2,null],['',1,4,2,3,'']]},
 {'':[[null,null,0,2,3,2],['','',1,2,4,3]],'m':[[null,null,0,2,3,1],['','',1,3,4,2]],'7':[[null,null,0,2,1,2],['','',1,3,2,4]],'m7':[[null,null,0,2,1,1],['','',1,3,2,2]],'7M':[[null,null,0,2,2,2],['','',1,3,3,3]],'m7(♭5)':[[null,null,0,1,1,1],['','',1,2,2,2]],'°7':[[null,null,0,1,0,1],['','',1,3,2,4]],'°':[[null,null,0,1,3,1],['','',1,2,4,3]],'+':[[null,null,0,3,3,2],['','',1,3,4,2]],'m(7M)':[[null,null,0,2,2,1],['','',1,3,4,2]],'7M(♯5)':[[null,null,0,3,2,2],['','',1,4,2,3]]}];
 function rsQ(q){q=String(q).replace(/b/g,'♭').replace(/#/g,'♯').replace(/^maj7$|^M7$/,'7M').replace(/^dim7?$/,'°').replace(/^aug$/,'+');return q}
 function rsVoice(p,si){let q=rsQ(p.q);const T=RSV[si];let v=T[q];if(!v&&q==='°'&&si===0)v=T['°'];if(!v)return null;
@@ -2473,7 +2473,7 @@ b.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 6h18M3 10h18M3 14h18M3 18h18"/
 /* forma aberta: rel = casas na posição aberta, fo = dedos na aberta, fm = dedos movida (pestana com o 1), rt = cordas com a tônica, bs = baixo, ba = corda inicial da pestana */
 const CG=[
 {l:'C',f:'Dó',base:0,rel:[null,3,2,0,1,0],fo:['',3,2,'',1,''],fm:['',4,3,1,2,1],rt:[1,4],bs:1,ba:2},
-{l:'A',f:'Lá',base:9,rel:[null,0,2,2,2,0],fo:['','',1,2,3,''],fm:['',1,3,3,3,1],rt:[1,3],bs:1,ba:1},
+{l:'A',f:'Lá',base:9,rel:[null,0,2,2,2,0],fo:['','',1,2,3,''],fm:['',1,2,3,4,1],rt:[1,3],bs:1,ba:1},
 {l:'G',f:'Sol',base:7,rel:[3,2,0,0,0,3],fo:[2,1,'','','',3],fm:[3,2,1,1,1,4],rt:[0,3,5],bs:0,ba:2},
 {l:'E',f:'Mi',base:4,rel:[0,2,2,1,0,0],fo:['',2,3,1,'',''],fm:[1,3,4,2,1,1],rt:[0,2,5],bs:0,ba:0},
 {l:'D',f:'Ré',base:2,rel:[null,null,0,2,3,2],fo:['','','',1,3,2],fm:['','',1,2,4,3],rt:[2,4],bs:2,ba:-1}];
