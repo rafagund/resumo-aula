@@ -2395,7 +2395,7 @@ const chTom=(()=>{const bar=$('#mtb .tbar');if(!bar)return ()=>{};const el=docum
 $('#mclose').addEventListener('click',()=>{if(!chSave)return;dCust=null;dOff=chSave.off;store.set('doff',dOff);$('#dper').value=chSave.per;chSave=null;const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent='Estudo de mudanças';renderDrill(0)});
 /* Praticar em Campo Harmônico, Acordes com sétima e Formas móveis (usa a tela do Estudo de mudanças) */
 (()=>{const go=(title,label,items)=>{if(!items.length)return;try{dstop()}catch(e){}if(!chSave)chSave={off:dOff,per:$('#dper').value};dOff=0;
- const it=items.length%2?items.concat(items[items.length-1]):items;dCust={ton:(it[0].n.match(/^[A-G][#b♭♯]?/)||['C'])[0],mode:'',label,title,items:it,names:it.map(x=>x.n)};if(it.some(x=>x.tag))dCust.tags=it.map(x=>x.tag||'');$('#dper').value='4';
+ const it=items.slice();while(it.length%4)it.push(it[it.length-1]);dCust={ton:(it[0].n.match(/^[A-G][#b♭♯]?/)||['C'])[0],mode:'',label,title,items:it,names:it.map(x=>x.n)};if(it.some(x=>x.tag))dCust.tags=it.map(x=>x.tag||'');$('#dper').value='4';
  const h=document.querySelector('#mstudy .sthead h2');if(h)h.textContent=title;openM()};
  const cp=$('#ch-pract');if(cp)cp.addEventListener('click',()=>chPractice());
  const c7=$('#c7pract');if(c7)c7.addEventListener('click',()=>{const L=c7cur();go('Acordes com sétima','Tônica na '+c7rs+'ª corda',L.map(c=>({n:c.n,c})))});
