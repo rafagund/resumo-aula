@@ -2545,7 +2545,7 @@ const CG=[
 {l:'E',f:'Mi',base:4,rel:[0,2,2,1,0,0],fo:['',2,3,1,'',''],fm:[1,3,4,2,1,1],rt:[0,2,5],bs:0,ba:0},
 {l:'D',f:'Ré',base:2,rel:[null,null,0,2,3,2],fo:['','','',1,3,2],fm:['','',1,2,4,3],rt:[2,4],bs:2,ba:-1}];
 const KEYS=[0,1,2,3,4,5,6,7,8,9,10,11];
-let key=+store.get('cg_key',0);if(!(key>=0&&key<12))key=0;let sel=-1;
+let key=+store.get('cg_key',0);if(!(key>=0&&key<12))key=0;let sel=-1;/* padrão: uma forma selecionada (Forma de Sol), como Rafael pediu 10/12 */{const d0=CG.findIndex(x=>x.f==='Sol'),d=+store.get('cg_sel',d0);sel=d>=0&&d<CG.length?d:d0}
 const kname=pc=>nm(pc,FLATK.has(pc));
 const off=s=>(key-s.base+12)%12;
 const toC=(s,n)=>{const fr=s.rel.map(r=>r===null?null:n+r);let fg,barre=null;
@@ -2572,7 +2572,7 @@ function neck(){const W=1100,FR=15,ML=70,MR=20,top=58,sh=34,H=top+5*sh+58,fw=(W-
  const seen={},IV={0:'1',4:'3',7:'5'};occ.forEach(o2=>{const cc=sel>=0?toC(o2.s,o2.n):null;o2.fr.forEach((f,k)=>{if(f===null)return;const id=k+'-'+f;if(seen[id])return;seen[id]=1;const pc=((OPEN[k]+f-key)%12+12)%12,rt=pc===0,x=X(f),y=Y(k);
   const fgl=cc?(cc.fg[k]!==''&&cc.fg[k]!=null?String(cc.fg[k]):(cc.barre&&f===cc.barre.f&&k>=cc.barre.a?'1':'')):(IV[pc]||'');
   o+='<g class="fgn" data-m="'+(OPEN[k]+f)+'"><circle cx="'+x+'" cy="'+y+'" r="12.5" fill="'+(rt?'#b3343e':'#f2f2f2')+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" font-weight="800" fill="'+(rt?'#fff':'#141414')+'">'+fgl+'</text></g>'})});
- const s=$c('#cg-svg');s.setAttribute('viewBox','0 0 '+W+' '+H);s.innerHTML=o;const al=$c('#cg-all');if(al){al.hidden=sel<0;if(sel>=0)al.querySelector('b').textContent='Forma de '+CG[sel].f}}
+ const s=$c('#cg-svg');s.setAttribute('viewBox','0 0 '+W+' '+H);s.innerHTML=o;if(sel>=0)store.set('cg_sel',sel);const al=$c('#cg-all');if(al){al.hidden=sel<0;if(sel>=0)al.querySelector('b').textContent='Forma de '+CG[sel].f}}
 function render(){v.querySelectorAll('#cg-keys .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===key));const K=kname(key);
  $c('#cg-shapes').innerHTML=list().map(x=>'<button class="shape'+(sel===x.i?' cgsel':'')+'" data-i="'+x.i+'"><b>'+K+'</b>'+chd(toC(x.s,x.n),K)+'<small>Forma de '+x.s.f+' · '+casa(x.n)+'</small></button>').join('');
  neck();if(typeof renderAcVideos==='function')try{renderAcVideos()}catch(e){}}
