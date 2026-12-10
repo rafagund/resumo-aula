@@ -1100,6 +1100,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 /* Rafael 10/12: tirar o chip Formas móveis + título/descrição da página Pestanas */
 #sp-pestanas{display:none!important}
+
+/* Rafael 10/12: mais combinações nas listas; a fileira de chips rola de lado sem passar por baixo do X */
+@media (min-width:901px){#mstudy #mpre{overflow-x:auto;scrollbar-width:none;justify-content:safe center!important;padding:4px 140px 4px 20px!important}#mstudy #mpre::-webkit-scrollbar{display:none}#mstudy #mpre .chip{flex:none!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2801,9 +2804,9 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
 /* listas de acordes: combinações de troca dentro da prática da lista (Rafael 09/12) */
 (()=>{const ALL=[].concat(CL1,CL2,CL3,CL9),find=n=>ALL.find(c=>c.n===n);
  const LS={l1:{t:'Lista de acordes I',L:CL1,cb:['A D','A E','D E','Em D','D A','E D','E A D A','D A E A','Em D A E']},
-  l2:{t:'Lista de acordes II',L:CL2,cb:['C G','Am F','C Am F G','G C D7 G','C C9 F C','Bm G D A7']},
-  l3:{t:'Lista de acordes III',L:CL3,cb:['Dm G7','C Dm G7 C','Am Dm E7 Am','Em Am B7 Em','A D E7 A']},
-  l9:{t:'Acordes com 9',L:CL9,cb:['C9 G9','D9 A9','E9 A9','C9 F9 G9 C9','D9 G9 A9 D9','E9 A9 B9 E9']}};
+  l2:{t:'Lista de acordes II',L:CL2,cb:['C G','G C','C Am','Am F','F G','C F','G D7','D7 G','A7 D7','Bm G','C Am F G','G C D7 G','C C9 F C','Bm G D A7']},
+  l3:{t:'Lista de acordes III',L:CL3,cb:['Dm G7','G7 C','Am Dm','Am E7','E7 Am','Em B7','B7 Em','A E7','E7 A','C Dm G7 C','Am Dm E7 Am','Em Am B7 Em','A D E7 A']},
+  l9:{t:'Acordes com 9',L:CL9,cb:['C9 G9','G9 C9','C9 F9','F9 G9','D9 A9','A9 D9','D9 G9','E9 A9','A9 E9','B9 E9','C9 F9 G9 C9','D9 G9 A9 D9','E9 A9 B9 E9']}};
  let LCX=null;const lab=s=>s.split(' ').join(' · ');
  const open=(k,j)=>{const o=LS[k];if(!o||!window.rvListPractice)return;LCX={k,j,t:o.t};
   if(j<0)window.rvListPractice(o.t,o.t,o.L.map(c=>({n:c.n,c})));
