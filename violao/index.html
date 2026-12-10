@@ -673,7 +673,7 @@ html:not([data-dock=bottom]) .dockgrip{margin-bottom:16px}
 .tlv .tlhint{color:var(--muted);font-size:14px;text-align:center;margin:0;line-height:1.5}
 .tlv .tllab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
 /* afinador */
-#tn-gauge{width:min(520px,100%);height:auto;display:block}
+#tn-gauge{width:max(200px,min(520px,100%,calc((100vh - 480px - var(--dockh,0px)) * 1.78)));height:auto;display:block;margin-left:auto;margin-right:auto}
 #tn-gauge .tk{stroke:#555;stroke-width:2;stroke-linecap:round}
 #tn-gauge .tk.big{stroke:#888;stroke-width:3}
 #tn-gauge .tk.mid{stroke:#f5c542;stroke-width:4}
