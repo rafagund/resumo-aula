@@ -1089,14 +1089,12 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 .pchart .cvbar.on>.cs,.pchart .cvbar.on>.cvrep{transform:scale(1.22);text-shadow:0 0 18px rgba(245,197,66,.45);animation:cvpop .55s cubic-bezier(.25,1.5,.45,1)}
 @keyframes cvpop{0%{transform:scale(.9)}50%{transform:scale(1.42)}100%{transform:scale(1.22)}}
 .pchart .cvbar.on::before{animation:cvring .55s ease-out}@keyframes cvring{0%{transform:translate(-50%,-50%) scale(.8)}50%{transform:translate(-50%,-50%) scale(1.12)}100%{transform:translate(-50%,-50%) scale(1)}}
-@media (prefers-reduced-motion:reduce){.pchart .cvbar.on>.cs,.pchart .cvbar.on>.cvrep{animation:none}}
 
 /* moldura da tela pulsando com os tempos (Rafael 10/12) */
 .scrfx{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 3px rgba(245,197,66,.85),inset 0 0 60px 10px rgba(245,197,66,.35)}
 .scrfx.p{animation:scrp .45s ease-out}.scrfx.p1{animation:scrp1 .6s ease-out}
 @keyframes scrp{0%{opacity:.55}100%{opacity:0}}
 @keyframes scrp1{0%{opacity:1;box-shadow:inset 0 0 0 5px rgba(245,197,66,.95),inset 0 0 90px 18px rgba(245,197,66,.45)}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.scrfx{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
