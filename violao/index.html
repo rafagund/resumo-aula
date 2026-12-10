@@ -2998,10 +2998,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 (()=>{const fx=document.createElement('div');fx.className='scrfx';fx.setAttribute('aria-hidden','true');document.body.appendChild(fx);
  const pulse=strong=>{if(!document.querySelector('.study:not([hidden])'))return;fx.classList.remove('p','p1');void fx.offsetWidth;fx.classList.add(strong?'p1':'p')};
  const mo=new MutationObserver(ms=>{for(const m of ms){const t=m.target;
-  if(m.type==='attributes'&&t.parentElement&&/^(mbeats|dbeats|rsbeats|stbeats|cvbeats)$/.test(t.parentElement.id)){dirty.add(t.parentElement);continue}
-  if(m.type==='childList'&&t.classList&&t.classList.contains('cntin')&&t.textContent){pulse(t.textContent==='1')}}
-  dirty.forEach(c=>{const on=[...c.children].filter(d=>d.classList.contains('on')).length,was=last.get(c)||0;last.set(c,on);if(on&&on!==was)pulse(on===1)});dirty.clear()});
- const dirty=new Set(),last=new WeakMap();
- mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true,childList:true})})();
+  if(m.type==='childList'&&t.classList&&t.classList.contains('cntin')&&t.textContent){pulse(t.textContent==='1')}}});
+ mo.observe(document.body,{subtree:true,childList:true})})();
 </script>
 </body></html>
