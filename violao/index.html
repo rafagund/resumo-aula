@@ -1097,17 +1097,6 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 @keyframes scrp1{0%{opacity:1;box-shadow:inset 0 0 0 5px rgba(245,197,66,.95),inset 0 0 90px 18px rgba(245,197,66,.45)}100%{opacity:0}}
 
 
-/* Faixa de seções colada na borda de cima (Rafael 10/12, referência da barra preta): ícone + nome das páginas do grupo atual */
-.secbar{position:sticky;top:0;z-index:31;height:44px;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3.4vw,52px);margin:-26px calc(-1*max(3vw,16px)) 0;padding:0 max(3vw,16px);background:#000;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-.secbar::-webkit-scrollbar{display:none}
-.secbar button{display:inline-flex;align-items:center;gap:8px;flex:none;background:none;border:0;padding:6px 2px;color:#8d8d89;font:600 15px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;cursor:pointer;transition:color .15s}
-.secbar button:hover{color:#d8d8d4}
-.secbar button.on{color:#fff}
-.secbar button.on svg{color:var(--acc)}
-.secbar svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.secbar+.topbar,.secbar~.topbar{top:44px;margin-top:0}
-body:has(.study:not([hidden])) .secbar{visibility:hidden}
-@media (max-width:700px){.secbar{height:40px;justify-content:flex-start;gap:20px}.secbar button{font-size:13.5px;gap:6px}.secbar svg{width:17px;height:17px}.secbar+.topbar,.secbar~.topbar{top:40px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2927,7 +2916,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 
 /* ao abrir uma seção: título inteiro no topo, barra superior recolhida e Praticar visível (tela de aula) */
 (()=>{const place=()=>{const v=[...document.querySelectorAll('section.view')].find(x=>!x.hidden);if(!v||document.querySelector('.study:not([hidden])'))return;const h=v.querySelector('.head h2')||v.querySelector('h2');if(!h)return;
- const tb=document.querySelector('.topbar');const sb=document.querySelector('.secbar');const top=h.getBoundingClientRect().top+scrollY-10-(sb&&sb.offsetParent?sb.offsetHeight:0);const mx=document.documentElement.scrollHeight-innerHeight;const y=Math.max(0,Math.min(mx,top));
+ const tb=document.querySelector('.topbar');const top=h.getBoundingClientRect().top+scrollY-10;const mx=document.documentElement.scrollHeight-innerHeight;const y=Math.max(0,Math.min(mx,top));
  if(y>0&&tb)tb.classList.add('tbhide');else if(tb)tb.classList.remove('tbhide');scrollTo(0,y)};
  const t0=tab;tab=function(){const r=t0.apply(this,arguments);requestAnimationFrame(()=>requestAnimationFrame(place));setTimeout(place,350);return r};try{window.tab=tab}catch(e){}
  setTimeout(place,900)})();
@@ -3015,19 +3004,5 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
  mo.observe(document.body,{subtree:true,childList:true})})();
 
 
-/* Faixa de seções no topo: mostra as páginas do grupo atual, com a atual destacada (Rafael 10/12) */
-(()=>{const tb=document.querySelector('.topbar'),tabs=document.querySelector('.tabs');if(!tb||!tabs)return;
- const bar=document.createElement('nav');bar.className='secbar';bar.setAttribute('aria-label','Seções');tb.parentNode.insertBefore(bar,tb);
- let key='';
- const render=()=>{const cur=tabs.querySelector('button[data-tab][aria-selected=true]')||tabs.querySelector('button[data-tab]');if(!cur)return;
-  let a=cur;while(a.previousElementSibling&&!a.previousElementSibling.classList.contains('ncap'))a=a.previousElementSibling;
-  const g=[];for(let e=a;e&&!e.classList.contains('ncap');e=e.nextElementSibling)if(e.matches('button[data-tab]'))g.push(e);
-  const k=g.map(b=>b.dataset.tab+':'+((b.querySelector('.tl')||b).textContent.trim())).join('|')+'#'+cur.dataset.tab;if(k===key)return;key=k;
-  bar.innerHTML='';g.forEach(b=>{const x=document.createElement('button');x.type='button';x.dataset.go=b.dataset.tab;if(b===cur){x.className='on';x.setAttribute('aria-current','page')}
-   const sv=b.querySelector('svg');if(sv)x.appendChild(sv.cloneNode(true));const sp=document.createElement('span');sp.textContent=(b.querySelector('.tl')||b).textContent.trim();x.appendChild(sp);bar.appendChild(x)});
-  const on=bar.querySelector('.on');if(on&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2};
- bar.addEventListener('click',e=>{const x=e.target.closest('[data-go]');if(!x)return;const b=tabs.querySelector('button[data-tab="'+x.dataset.go+'"]');if(b)b.click()});
- new MutationObserver(()=>requestAnimationFrame(render)).observe(tabs,{subtree:true,attributes:true,attributeFilter:['aria-selected'],childList:true,characterData:true});
- render()})();
 </script>
 </body></html>
