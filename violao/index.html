@@ -1444,7 +1444,7 @@ const chipsOf=L=>L.map(([p,i])=>'<button class="chip" data-s="'+i+'" aria-presse
 if(t==='acordes'){/* listas separadas por nível (Rafael 10/12) */const all=ps.map((p,i)=>[p,i]),lv=p=>ACLV[p.firstElementChild.textContent]??1,cur=lv(ps[k]);
  $('#sp-'+t).classList.add('lvmode');$('#sp-'+t).innerHTML='<div class="chips aclv">'+ACLVN.map((n,j)=>'<button class="chip" data-lv="'+j+'" aria-pressed="'+(j===cur)+'">'+n+'</button>').join('')+'</div><div class="chips acsec">'+chipsOf(all.filter(([p])=>lv(p)===cur))+'</div>';return}
 $('#sp-'+t).innerHTML=chipsOf(ps.map((p,i)=>[p,i]))}
-const ACLVN=['Iniciante','Intermediário','Avançado'],ACLV={'Lista de acordes I':0,'Lista de acordes II':0,'Acordes abertos':0,'Lista de acordes III':1,'Acordes com 9':1,'Acordes suspensos':1,'Acordes com sétima':2};
+const ACLVN=['Iniciante','Intermediário','Avançado'],ACLV={'Lista de acordes I':0,'Lista de acordes II':0,'Acordes abertos':1,'Lista de acordes III':1,'Acordes com 9':1,'Acordes suspensos':1,'Acordes com sétima':2};
 function setSec(t,k){SEC[t]=k;store.set('sec_'+t,k);applySec(t);renderSide();window.scrollTo({top:0,behavior:'smooth'})}
 ['acordes','pestanas'].forEach(t=>{$('#sp-'+t).addEventListener('click',e=>{const l=e.target.closest('[data-lv]');if(l){const i=secPanels(t).findIndex(p=>(ACLV[p.firstElementChild.textContent]??1)===+l.dataset.lv);if(i>=0)setSec(t,i);return}const b=e.target.closest('[data-s]');if(b)setSec(t,+b.dataset.s)});applySec(t)});
 let curTab='acordes',subOpen=true;
