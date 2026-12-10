@@ -1507,7 +1507,7 @@ function drBar(t,bpm,rid,bar){const L=drPick(rid,bpm),P=60/bpm,Ps=60/L.bpm,T=L.b
   src.start(Math.max(st,ac.currentTime),Math.max(0,L.c0+o*Ps-PR),len+.002);DR.nodes.push(src);src.onended=()=>{const k=DR.nodes.indexOf(src);if(k>=0)DR.nodes.splice(k,1)}}}
 function drStop(){DR.nodes.forEach(n=>{try{n.stop()}catch(e){}});DR.nodes=[]}
 /* um tempo do metrônomo: com bateria ligada, no 1º tempo de cada compasso da bateria entra o compasso gravado; senão, o clique */
-/* Vanera e Bossa: só violão por enquanto (Rafael 10/12) */const DR_MUTE={vanera:1,bossa:1};
+/* Vanera e Bossa: só violão por enquanto (Rafael 10/12) */const DR_MUTE={vanera:1,bossa:1,funk:1};
 function tick(t,bt,rid,bpm,hi){if(!DR.busy)drPrep();if(DR.on&&DR_MUTE[rid])return;const r=drHas(rid)&&drRid(rid);if(r){const B=drPick(rid,bpm).beats;if(bt%B===0)drBar(t,bpm,rid,Math.floor(bt/B));return}click(t,hi)}
 function click(t,hi){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hi?1600:1000;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(master);o.start(t);o.stop(t+.06)}
 /* contagem de um compasso em branco antes de todo exercício */
