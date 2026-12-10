@@ -1152,7 +1152,7 @@ html[data-ui=light] .aprc{background-color:#000}@media(min-width:901px){#v-ritmo
 <div class="mobile-pick" id="mpick"></div>
 <div class="head"><div style="display:grid;gap:8px"><div class="meta" id="smeta"></div><h2 id="sname">Pop</h2></div></div>
 <div class="cols">
-<div class="panel sub"><div class="vapr"><div class="vcol"><h3 class="vah">Vídeo do professor</h3><div class="video" id="video"></div></div><div class="acol" id="acol"><h3 class="vah">Apreciação</h3><aside class="aprc" id="aprc" aria-label="Apreciação"></aside></div></div></div>
+<div class="panel sub"><div class="vapr"><div class="vcol"><h3 class="vah">Vídeo do Professor</h3><div class="video" id="video"></div></div><div class="acol" id="acol"><h3 class="vah">Apreciação</h3><aside class="aprc" id="aprc" aria-label="Apreciação"></aside></div></div></div>
 <div class="panel sub rsugg" hidden>
 <h3 hidden>Como tocar</h3><p class="note" id="stip" hidden></p>
 <h3>Músicas para praticar</h3><div class="songs" id="ssongs"></div>
@@ -2913,7 +2913,7 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
 
 
 /* Apreciação (ao lado do vídeo do professor) e Exercícios de Fixação (dentro da prática do ritmo): áudios do professor em audio/ */
-(function(){const APR={valsa:['Entrada','Exemplo 1','Exemplo 2'],country:['Entrada','Exemplo 1','Exemplo 2'],guarania:['Entrada','Exemplo 1','Exemplo 2'],reggae:['Entrada','Exemplo 1','Exemplo 2']};
+(function(){const APR={valsa:['Exemplo 1','Exemplo 2','Exemplo 3'],country:['Exemplo 1','Exemplo 2','Exemplo 3'],guarania:['Exemplo 1','Exemplo 2','Exemplo 3'],reggae:['Exemplo 1','Exemplo 2','Exemplo 3']};
  const FIX={country:['Contagem','Letra','Canta: Bem-te-vi'],valsa:['Contagem','Letra'],guarania:['Contagem','Letra'],rock:['Contagem','Letra'],funk:['Contagem','Letra'],reggae:['Contagem','Letra'],balada:['Contagem','Letra'],baiao:['Contagem','Letra 1','Letra 2']};
  const PI='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>',PA='<svg viewBox="0 0 20 20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg>';
  const au=new Audio();au.preload='none';let curSrc='',host=null;
