@@ -1090,6 +1090,13 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 @keyframes cvpop{0%{transform:scale(.9)}50%{transform:scale(1.42)}100%{transform:scale(1.22)}}
 .pchart .cvbar.on::before{animation:cvring .55s ease-out}@keyframes cvring{0%{transform:translate(-50%,-50%) scale(.8)}50%{transform:translate(-50%,-50%) scale(1.12)}100%{transform:translate(-50%,-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.pchart .cvbar.on>.cs,.pchart .cvbar.on>.cvrep{animation:none}}
+
+/* moldura da tela pulsando com os tempos (Rafael 10/12) */
+.scrfx{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 3px rgba(245,197,66,.85),inset 0 0 60px 10px rgba(245,197,66,.35)}
+.scrfx.p{animation:scrp .45s ease-out}.scrfx.p1{animation:scrp1 .6s ease-out}
+@keyframes scrp{0%{opacity:.55}100%{opacity:0}}
+@keyframes scrp1{0%{opacity:1;box-shadow:inset 0 0 0 5px rgba(245,197,66,.95),inset 0 0 90px 18px rgba(245,197,66,.45)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.scrfx{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2988,5 +2995,15 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 })();
 
 }
+
+/* moldura da tela acompanha a contagem e os tempos das práticas (Rafael 10/12) */
+(()=>{const fx=document.createElement('div');fx.className='scrfx';fx.setAttribute('aria-hidden','true');document.body.appendChild(fx);
+ const pulse=strong=>{if(!document.querySelector('.study:not([hidden])'))return;fx.classList.remove('p','p1');void fx.offsetWidth;fx.classList.add(strong?'p1':'p')};
+ const mo=new MutationObserver(ms=>{for(const m of ms){const t=m.target;
+  if(m.type==='attributes'&&t.parentElement&&/^(mbeats|dbeats|rsbeats|stbeats|cvbeats)$/.test(t.parentElement.id)){dirty.add(t.parentElement);continue}
+  if(m.type==='childList'&&t.classList&&t.classList.contains('cntin')&&t.textContent){pulse(t.textContent==='1')}}
+  dirty.forEach(c=>{const on=[...c.children].filter(d=>d.classList.contains('on')).length,was=last.get(c)||0;last.set(c,on);if(on&&on!==was)pulse(on===1)});dirty.clear()});
+ const dirty=new Set(),last=new WeakMap();
+ mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true,childList:true})})();
 </script>
 </body></html>
