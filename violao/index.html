@@ -2516,7 +2516,7 @@ const hsel=i=>{if(sel===i)return;sel=i;neck();$c('#cg-shapes').querySelectorAll(
 $c('#cg-shapes').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('[data-i]');if(c)hsel(+c.dataset.i)});
 $c('#cg-shapes').onclick=e=>{if(e.target.closest('.fgn'))return;const c=e.target.closest('[data-i]');if(!c)return;hsel(+c.dataset.i);open(+c.dataset.i)};
 $c('#cg-svg').addEventListener('click',e=>{if(e.target.closest('.fgn'))return;const g=e.target.closest('.cgr');if(!g)return;sel=sel===+g.dataset.i?-1:+g.dataset.i;render();if(sel<0)return;const card=$c('#cg-shapes [data-i="'+sel+'"]');if(card)card.scrollIntoView({block:'nearest',behavior:'smooth'})});
-$c('#cgpract').addEventListener('click',()=>{const K=kname(key);if(window.rvListPractice){const L=list(),Q=L.concat(L.slice(1,4).reverse());window.rvListPractice('CAGED','Tom de '+K,Q.map(x=>({n:K,c:toC(x.s,x.n),tag:'Forma de '+x.s.f})))}});
+$c('#cgpract').addEventListener('click',()=>{const K=kname(key);if(window.rvListPractice){const L=list(),Q=L.concat(Array(Math.max(0,8-L.length)).fill(L[L.length-1]));window.rvListPractice('CAGED','Tom de '+K,Q.map(x=>({n:K,c:toC(x.s,x.n),tag:'Forma de '+x.s.f})))}});
 render();
 const t1=tab;tab=t=>{if(t==='caged'){try{stop();dstop();estop()}catch(e){}
  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===t));
