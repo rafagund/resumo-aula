@@ -1086,8 +1086,9 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 
 /* animação ao chegar no compasso (Rafael 10/12) */
 .pchart .cvbar>.cs,.pchart .cvbar>.cvrep{transition:transform .25s ease}
-.pchart .cvbar.on>.cs,.pchart .cvbar.on>.cvrep{transform:scale(1.12);animation:cvpop .38s cubic-bezier(.3,1.6,.5,1)}
-@keyframes cvpop{0%{transform:scale(1)}55%{transform:scale(1.24)}100%{transform:scale(1.12)}}
+.pchart .cvbar.on>.cs,.pchart .cvbar.on>.cvrep{transform:scale(1.22);text-shadow:0 0 18px rgba(245,197,66,.45);animation:cvpop .55s cubic-bezier(.25,1.5,.45,1)}
+@keyframes cvpop{0%{transform:scale(.9)}50%{transform:scale(1.42)}100%{transform:scale(1.22)}}
+.pchart .cvbar.on::before{animation:cvring .55s ease-out}@keyframes cvring{0%{transform:translate(-50%,-50%) scale(.8)}50%{transform:translate(-50%,-50%) scale(1.12)}100%{transform:translate(-50%,-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.pchart .cvbar.on>.cs,.pchart .cvbar.on>.cvrep{animation:none}}
 </style>
 
