@@ -1146,7 +1146,7 @@ section.view>.head .hdesc{margin-left:auto;margin-right:auto}
 <button role="tab" data-tab="acordes" title="Acordes" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M5 13h14M9.7 3v18M14.3 3v18"/><circle cx="12" cy="10.5" r="1.6" fill="currentColor"/><circle cx="16.6" cy="15.6" r="1.6" fill="currentColor"/></svg><span class="tl">Acordes</span></button>
 <button role="tab" data-tab="ritmos" title="Ritmos" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M8 3v14M16 7v14"/><path d="M4 13l4 5 4-5M12 11l4-5 4 5"/></svg><span class="tl">Ritmos</span></button>
 <button role="tab" data-tab="pestanas" title="Pestanas" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M5 13h14M9.7 3v18M14.3 3v18"/><path d="M6 8h12" stroke-width="3.4"/></svg><span class="tl">Pestanas</span></button>
-<button role="tab" data-tab="arpejo" title="Arpejo/Dedilhado" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 18c3-9 5-12 8-12s5 3 8 12"/><circle cx="4" cy="18" r="1.8" fill="currentColor"/><circle cx="9" cy="9" r="1.8" fill="currentColor"/><circle cx="15" cy="9" r="1.8" fill="currentColor"/><circle cx="20" cy="18" r="1.8" fill="currentColor"/></svg><span class="tl">Arpejo<span class="tlx">/Dedilhado</span></span></button>
+<button role="tab" data-tab="arpejo" title="Dedilhado" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 18c3-9 5-12 8-12s5 3 8 12"/><circle cx="4" cy="18" r="1.8" fill="currentColor"/><circle cx="9" cy="9" r="1.8" fill="currentColor"/><circle cx="15" cy="9" r="1.8" fill="currentColor"/><circle cx="20" cy="18" r="1.8" fill="currentColor"/></svg><span class="tl">Dedilhado</span></button>
 <button role="tab" data-tab="escalas" title="Escalas" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/><circle cx="7" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="7" r="2" fill="currentColor"/><circle cx="16" cy="17" r="2" fill="currentColor"/></svg><span class="tl">Escalas</span></button>
 </nav>
 <div class="cap" id="rcap">RITMOS</div>
@@ -2202,9 +2202,9 @@ const q=$('#qsrch'),res=$('#qres');let hits=[],hi=0;
 function index(){const L=[];
  ['acordes','pestanas'].forEach(t=>secPanels(t).forEach((p,i)=>{const sec=p.firstElementChild.textContent;p.querySelectorAll('.shape').forEach((b,j)=>{const n=b.querySelector('b'),f=b.querySelector('small');if(!n)return;
   L.push({g:'Acordes',l:n.textContent,s:(f?f.textContent+' · ':'')+sec,k:n.textContent+' '+(f?f.textContent:'')+' '+sec,go:()=>{tab(t);setSec(t,i);const bb=secPanels(t)[i].querySelectorAll('.shape')[j];if(bb)bb.click()}})})}));
- R.forEach(r=>{const a=(r.g||'rit')==='arp';L.push({g:a?'Arpejo/Dedilhado':'Ritmos',l:r.name,s:a?'Arpejo':'Ritmo',k:r.name+(a?' arpejo dedilhado':' ritmo batida'),go:()=>{tab(a?'arpejo':'ritmos');select(r.id)}})});
+ R.forEach(r=>{const a=(r.g||'rit')==='arp';L.push({g:a?'Dedilhado':'Ritmos',l:r.name,s:a?'Dedilhado':'Ritmo',k:r.name+(a?' arpejo dedilhado':' ritmo batida'),go:()=>{tab(a?'arpejo':'ritmos');select(r.id)}})});
  [...$('#escale').options].forEach(o=>L.push({g:'Escalas',l:o.textContent,s:'Escala',k:o.textContent+' escala',go:()=>{tab('escalas');const s=$('#escale');s.value=o.value;s.dispatchEvent(new Event('change'))}}));
- [['inicio','Início'],['acordes','Acordes'],['pestanas','Pestanas'],['escalas','Escalas'],['ritmos','Ritmos'],['arpejo','Arpejo/Dedilhado']].forEach(([k,l])=>L.push({g:'Seções',l,s:'Seção',k:l,go:()=>tab(k)}));
+ [['inicio','Início'],['acordes','Acordes'],['pestanas','Pestanas'],['escalas','Escalas'],['ritmos','Ritmos'],['arpejo','Dedilhado']].forEach(([k,l])=>L.push({g:'Seções',l,s:'Seção',k:l,go:()=>tab(k)}));
  return L}
 function draw(){const v=norm(q.value.trim());if(!v){res.hidden=true;return}
  const L=index().filter(x=>norm(x.k).split(/\s+/).some(w=>w.startsWith(v))||norm(x.l).startsWith(v)||norm(x.k).includes(v));
@@ -2226,7 +2226,7 @@ head('#v-pestanas','Aprender','Formas com pestana pelo braço, com prática de m
 const sh=document.createElement('div');sh.className='head';sh.innerHTML='<div style="display:grid;gap:8px"><h2>Escalas</h2></div>';$('#v-escalas').prepend(sh);
 head('#v-escalas','Aprender','Desenhos da escala no braço do violão, para ouvir, ver os graus e praticar no tempo.');
 const re=head('#v-ritmos','Ritmos','');$('#v-ritmos .head').after($('#mpick'));
-const tab0=tab;tab=t=>{tab0(t);if(re)re.textContent=t==='arpejo'?'Arpejo/Dedilhado':'Executar · Ritmos'};
+const tab0=tab;tab=t=>{tab0(t);if(re)re.textContent=t==='arpejo'?'Dedilhado':'Executar · Ritmos'};
 /* 4. início no formato "explorar" */
 const vi=$('#v-inicio'),hx=document.createElement('div');hx.className='hx';
 const rit=R.filter(r=>(r.g||'rit')==='rit'),arp=R.filter(r=>r.g==='arp');
