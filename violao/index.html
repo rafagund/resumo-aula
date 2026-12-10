@@ -1724,7 +1724,9 @@ const CL3=[
 {n:'Dm',full:'Ré menor',fr:[null,null,0,2,3,1],fg:['','','',2,3,1],bass:2,ima:[3,4,5],root:[2]},
 {n:'G7',full:'Sol Maior com 7ª',fr:[3,2,0,0,0,1],fg:[3,2,'','','',1],bass:0,ima:[3,4,5],root:[0]},
 {n:'E7',full:'Mi Maior com 7ª',fr:[0,2,0,1,0,0],fg:['',2,'',1,'',''],bass:0,ima:[2,3,4],root:[0]},
-{n:'B7',full:'Si Maior com 7ª',fr:[null,2,1,2,0,2],fg:['',2,1,3,'',4],bass:1,ima:[3,4,5],root:[1]}];
+{n:'B7',full:'Si Maior com 7ª',fr:[null,2,1,2,0,2],fg:['',2,1,3,'',4],bass:1,ima:[3,4,5],root:[1]},
+{n:'F',full:'Fá Maior',fr:[1,3,3,2,1,1],fg:[1,3,4,2,'',''],barre:{f:1,a:0,b:5},bass:0,ima:[3,4,5],root:[0]},
+{n:'Bm',full:'Si menor',fr:[null,2,4,4,3,2],fg:['',1,3,4,2,''],barre:{f:2,a:1,b:5},bass:1,ima:[3,4,5],root:[1]}];
 const CL9=[
 {n:'C9',full:'Dó com 9ª',fr:[0,3,2,0,3,3],fg:['',2,1,'',3,4],bass:1,ima:[3,4,5],root:[1]},
 {n:'D9',full:'Ré com 9ª',fr:[0,0,0,2,3,0],fg:['','','',1,2,''],bass:2,ima:[3,4,5],root:[2]},
@@ -2885,7 +2887,7 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
 (()=>{const ALL=[].concat(CL1,CL2,CL3,CL9,...CLA.map(g=>g.L)),find=n=>ALL.find(c=>c.n===n);
  const LS={l1:{t:'Lista de acordes I',L:CL1,cb:['A D','A E','D E','Em D','D A','E D','E A D A','D A E A','Em D A E']},
   l2:{t:'Lista de acordes II',L:CL2,cb:['C G','G C','C Am','Am F','F G','C F','G D7','D7 G','A7 D7','Bm G','C Am F G','G C D7 G','C C9 F C','Bm G D A7']},
-  l3:{t:'Lista de acordes III',L:CL3,cb:['Dm G7','G7 C','Am Dm','Am E7','E7 Am','Em B7','B7 Em','A E7','E7 A','C Dm G7 C','Am Dm E7 Am','Em Am B7 Em','A D E7 A']},
+  l3:{t:'Lista de acordes III',L:CL3,cb:['Dm G7','G7 C','Am Dm','Am E7','E7 Am','Em B7','B7 Em','A E7','E7 A','C Dm G7 C','Am Dm E7 Am','Em Am B7 Em','A D E7 A','C F','F C','D Bm','Bm D','C F G C','D Bm G A']},
   l9:{t:'Acordes com 9',L:CL9,cb:['C9 G9','G9 C9','C9 F9','F9 G9','D9 A9','A9 D9','D9 G9','E9 A9','A9 E9','B9 E9','C9 F9 G9 C9','D9 G9 A9 D9','E9 A9 B9 E9']},
   ls:{t:'Acordes suspensos',L:CLS,cb:['D Dsus4','Dsus4 D','D Dsus2','Dsus2 D','A Asus4','Asus4 A','A Asus2','Asus2 A','E Esus4','Esus4 E','D Dsus4 Dsus2 D','A Asus4 Asus2 A','E Esus4 E A']}};
  Object.defineProperty(LS,'la',{get(){const g=CLA[claG],N=g.L.map(c=>c.n),cb=[];for(let i=0;i<N.length;i++){const a=N[i],b=N[(i+1)%N.length];if(N.length>2||i===0)cb.push(a+' '+b)}
