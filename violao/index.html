@@ -1095,6 +1095,15 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 .scrfx.p{animation:scrp .45s ease-out}.scrfx.p1{animation:scrp1 .6s ease-out}
 @keyframes scrp{0%{opacity:.55}100%{opacity:0}}
 @keyframes scrp1{0%{opacity:1;box-shadow:inset 0 0 0 5px rgba(245,197,66,.95),inset 0 0 90px 18px rgba(245,197,66,.45)}100%{opacity:0}}
+
+/* Cabeçalho da página no estilo da referência (Rafael 10/12): Voltar e Buscar em pílulas acima do título */
+.pgnav{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:6px 0 22px}
+.pgnav button{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:14px;border:1px solid var(--line-2,#363636);background:var(--card-2,rgba(255,255,255,.06));color:var(--fg);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.25),0 4px 14px rgba(0,0,0,.18);transition:background .15s,border-color .15s,transform .15s}
+.pgnav button:hover{border-color:var(--acc);background:rgba(255,255,255,.1)}
+.pgnav button:active{transform:translateY(1px)}
+.pgnav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html[data-theme=light] .pgnav button{background:#fff;border-color:#e4e4e0;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05)}
+@media (max-width:700px){.pgnav{margin:2px 0 14px}.pgnav button{height:40px;padding:0 14px;font-size:14px;border-radius:12px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2914,7 +2923,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 
 /* ao abrir uma seção: título inteiro no topo, barra superior recolhida e Praticar visível (tela de aula) */
 (()=>{const place=()=>{const v=[...document.querySelectorAll('section.view')].find(x=>!x.hidden);if(!v||document.querySelector('.study:not([hidden])'))return;const h=v.querySelector('.head h2')||v.querySelector('h2');if(!h)return;
- const tb=document.querySelector('.topbar');const top=h.getBoundingClientRect().top+scrollY-10;const mx=document.documentElement.scrollHeight-innerHeight;const y=Math.max(0,Math.min(mx,top));
+ const tb=document.querySelector('.topbar');const pn=v.querySelector('.pgnav');const top=(pn&&pn.offsetParent?pn:h).getBoundingClientRect().top+scrollY-(pn&&pn.offsetParent?14:10);const mx=document.documentElement.scrollHeight-innerHeight;const y=Math.max(0,Math.min(mx,top));
  if(y>0&&tb)tb.classList.add('tbhide');else if(tb)tb.classList.remove('tbhide');scrollTo(0,y)};
  const t0=tab;tab=function(){const r=t0.apply(this,arguments);requestAnimationFrame(()=>requestAnimationFrame(place));setTimeout(place,350);return r};try{window.tab=tab}catch(e){}
  setTimeout(place,900)})();
@@ -3000,5 +3009,23 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
  const mo=new MutationObserver(ms=>{for(const m of ms){const t=m.target;
   if(m.type==='childList'&&t.classList&&t.classList.contains('cntin')&&t.textContent){pulse(t.textContent==='1')}}});
  mo.observe(document.body,{subtree:true,childList:true})})();
+
+/* Cabeçalho da página: pílulas Voltar / Buscar acima do título (Rafael 10/12) */
+(()=>{const hist=[];let cur=null,back=false;
+ const en=()=>document.documentElement.lang==='en';
+ const nav=document.createElement('div');nav.className='pgnav';nav.setAttribute('data-noi18n','1');
+ nav.innerHTML='<button type="button" class="pg-back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span></span></button><button type="button" class="pg-srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span></span></button>';
+ const go=t=>{try{(window.tab||tab)(t)}catch(e){}};
+ nav.querySelector('.pg-back').onclick=()=>{let t=hist.pop();while(t&&t===cur)t=hist.pop();back=true;go(t||'inicio')};
+ nav.querySelector('.pg-srch').onclick=()=>{document.querySelectorAll('.tbhide').forEach(e=>e.classList.remove('tbhide'));const q=document.getElementById('qsrch');if(q){q.focus();q.select&&q.select()}};
+ const sel=()=>{const b=document.querySelector('.tabs button[aria-selected=true]');return b&&b.dataset.tab};
+ const place=()=>{nav.querySelector('.pg-back span').textContent=en()?'Back':'Voltar';nav.querySelector('.pg-srch span').textContent=en()?'Search':'Buscar';
+  const h=[...document.querySelectorAll('.head')].find(h=>h.offsetParent&&h.querySelector('h2'));
+  if(!h||sel()==='inicio'){nav.remove();return}
+  if(nav.nextElementSibling!==h)h.parentNode.insertBefore(nav,h)};
+ const upd=()=>{const t=sel();if(t&&t!==cur){if(cur&&!back)hist.push(cur);if(hist.length>30)hist.shift();back=false;cur=t}requestAnimationFrame(place)};
+ const tb=document.querySelector('.tabs');if(tb)new MutationObserver(upd).observe(tb,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+ new MutationObserver(()=>requestAnimationFrame(place)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ cur=sel();setTimeout(place,300)})();
 </script>
 </body></html>
