@@ -3185,6 +3185,25 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 </script>
 <script src="drums.js" async></script>
 
+<script>
+/* Contas do site via Firebase Auth (REST), projeto everfinger-2674a. Só vale em noteyou.com.br; o app no Claude já é privado. */
+(()=>{if(!/(^|\.)noteyou\.com\.br$/.test(location.hostname))return;
+ const K='AIzaSyCBU6eeAyDri59c18ah2VB11V1NNh-U-jw',IT='https://identitytoolkit.googleapis.com/v1/accounts:',TK='rv_auth';
+ const mail=u=>u.includes('@')?u:u+'@noteyou.com.br';
+ const get=()=>{try{return JSON.parse(localStorage.getItem(TK)||sessionStorage.getItem(TK)||'null')}catch(e){return null}};
+ const put=(d,keep)=>{try{localStorage.removeItem(TK);sessionStorage.removeItem(TK);(keep?localStorage:sessionStorage).setItem(TK,JSON.stringify(d))}catch(e){}};
+ const post=async(url,body,form)=>{const r=await fetch(url,{method:'POST',headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'},body:form?body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'erro');return j};
+ window.RV_AUTH={
+  async login(u,p,keep){const j=await post(IT+'signInWithPassword?key='+K,{email:mail(u),password:p,returnSecureToken:true});put({e:j.email,r:j.refreshToken,t:Date.now()},keep)},
+  async reset(u){await post(IT+'sendOobCode?key='+K,{requestType:'PASSWORD_RESET',email:mail(u)})},
+  async current(){const d=get();if(!d||!d.r)return false;
+   try{const j=await post('https://securetoken.googleapis.com/v1/token?key='+K,'grant_type=refresh_token&refresh_token='+encodeURIComponent(d.r),1);d.r=j.refresh_token||d.r;d.t=Date.now();put(d,!!localStorage.getItem(TK));return true}
+   catch(e){return !navigator.onLine||!/TOKEN|USER|INVALID/.test(e.message)}},
+  logout(){try{localStorage.removeItem(TK);sessionStorage.removeItem(TK)}catch(e){}location.hash='';location.reload()},
+  user(){const d=get();return d&&d.e}};
+ window.rvLogout=()=>window.RV_AUTH.logout();
+})();
+</script>
 <!-- Login (Rafael 11/12): tela de entrada com usuário e senha. Fica desligada até escolher como as contas funcionam; prévia com #login no endereço -->
 <style>
 #rvlogin{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg,#050505);padding:24px;overflow:auto}
@@ -3208,6 +3227,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 #rvlogin .lg-msg.ok{color:var(--muted)}
 #rvlogin .lg-pw{position:relative}
 #rvlogin .lg-pw input{width:100%;box-sizing:border-box;padding-right:64px}
+.topbar .lg-out{font:inherit;font-size:13px;color:var(--muted);background:transparent;border:1px solid var(--line-2,#363636);border-radius:999px;padding:6px 12px;cursor:pointer;margin-left:8px;flex:none}.topbar .lg-out:hover{color:var(--fg)}
 #rvlogin .lg-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
 </style>
 <div id="rvlogin" hidden role="dialog" aria-modal="true" aria-labelledby="lg-t">
@@ -3236,9 +3256,10 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
  box.querySelector('#lg-form').onsubmit=async e=>{e.preventDefault();const u=box.querySelector('#lg-user').value.trim(),p=box.querySelector('#lg-pass').value,k=box.querySelector('#lg-keep').checked;
   if(!u||!p){msg('Preencha usuário e senha.');return}
   if(!A()){msg('Login ainda não ativado nesta versão.');return}
-  msg('Entrando…',1);try{await A().login(u,p,k);msg('');hide()}catch(err){msg('Usuário ou senha incorretos.')}};
+  msg('Entrando…',1);try{await A().login(u,p,k);msg('');hide();addOut()}catch(err){msg(/TOO_MANY/.test(err.message)?'Muitas tentativas. Tente de novo em alguns minutos.':/Failed to fetch|NetworkError/.test(err.message)?'Sem conexão. Tente de novo.':'Usuário ou senha incorretos.')}};
  window.rvLogin={show,hide};
- const chk=async()=>{if(location.hash==='#login'){show();return}const a=A();if(!a)return;try{if(!(await a.current()))show()}catch(e){show()}};
+ const addOut=()=>{const a=A();if(!a||document.querySelector('.lg-out'))return;const tb=document.querySelector('.topbar');if(!tb)return;const b=document.createElement('button');b.type='button';b.className='lg-out';b.textContent='Sair';b.title=a.user?('Sair de '+(a.user()||'')):'Sair';b.onclick=()=>a.logout();tb.appendChild(b)};
+ const chk=async()=>{if(location.hash==='#login'){show();return}const a=A();if(!a)return;try{if(!(await a.current()))show();else addOut()}catch(e){show()}};
  chk();addEventListener('hashchange',chk);
 })();
 </script>
