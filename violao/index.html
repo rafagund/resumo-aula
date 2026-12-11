@@ -467,6 +467,37 @@ html[data-dock=right] #cview:not([data-mode=prac]){right:var(--sw)}
 /* início */
 .hx{display:grid;gap:40px}
 .hx-sec{display:grid;gap:14px}
+/* Trilhas (Rafael 11/12) */
+#v-trilhas{display:flex;flex-direction:column;gap:clamp(22px,3vh,36px)}
+#v-trilhas .trrow{display:grid;gap:4px;min-width:0}
+#v-trilhas .trnv{display:inline-flex;align-items:center;gap:10px}#v-trilhas .trnv::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--n)}
+#v-trilhas .trwrap{position:relative;min-width:0}
+#v-trilhas .trsc{display:flex;gap:clamp(10px,1vw,16px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;padding:18px 4px 22px;margin:0 -4px}
+#v-trilhas .trsc::-webkit-scrollbar{display:none}
+#v-trilhas .trc,#v-trilhas .trk{position:relative;flex:none;scroll-snap-align:start;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;padding:0;cursor:pointer;text-align:left;color:#f2f2f2;font-family:Inter,system-ui,sans-serif;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),linear-gradient(180deg,#1d1c1a,#0b0b0b);transition:transform .22s ease,box-shadow .22s ease,border-color .22s;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#v-trilhas .trc{width:clamp(150px,13.5vw,220px);aspect-ratio:2/3}
+#v-trilhas .trk{width:clamp(220px,19vw,300px);aspect-ratio:16/9}
+#v-trilhas .trart{position:absolute;inset:0 0 38% 0;display:grid;place-items:center;padding:12px}
+#v-trilhas .trk .trart{inset:0 0 0 52%}
+#v-trilhas .trart i{font-style:normal;font-weight:800;letter-spacing:-.03em;color:var(--c);font-size:clamp(28px,2.6vw,44px);line-height:1;text-align:center;text-shadow:0 2px 18px color-mix(in srgb,var(--c) 40%,transparent)}
+#v-trilhas .trk .trart i{font-size:clamp(22px,1.8vw,32px)}
+#v-trilhas .trtx{position:absolute;left:0;right:0;bottom:0;display:grid;gap:4px;padding:14px 14px 16px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6) 30%,rgba(0,0,0,.85))}
+#v-trilhas .trk .trtx{top:0;right:46%;align-content:end;background:none}
+#v-trilhas .trtx small{font:700 10px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+#v-trilhas .trtx b{font-size:clamp(15px,1.1vw,18px);font-weight:700;letter-spacing:-.01em;line-height:1.2}
+#v-trilhas .trmore{display:grid;gap:10px;max-height:0;opacity:0;overflow:hidden;transition:max-height .25s ease,opacity .2s}
+#v-trilhas .trmore span{font-size:12.5px;line-height:1.4;color:#cfcfca}
+#v-trilhas .trmore em{font-style:normal;justify-self:start;display:inline-flex;align-items:center;gap:6px;background:#f2f2f2;color:#111;font:700 12.5px Inter,system-ui,sans-serif;padding:7px 14px;border-radius:999px}
+#v-trilhas .trmore em svg{width:11px;height:11px}
+@media (hover:hover){#v-trilhas .trc:hover,#v-trilhas .trc:focus-visible{transform:scale(1.06);z-index:2;border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+#v-trilhas .trc:hover .trmore,#v-trilhas .trc:focus-visible .trmore{max-height:160px;opacity:1}
+#v-trilhas .trk:hover{transform:scale(1.04);z-index:2;border-color:color-mix(in srgb,var(--c) 60%,transparent)}}
+#v-trilhas .trar{position:absolute;top:18px;bottom:22px;z-index:3;width:44px;border:0;cursor:pointer;color:#fff;font-size:34px;line-height:1;display:grid;place-items:center}
+#v-trilhas .trar.r{right:-4px;border-radius:0 14px 14px 0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.75))}
+#v-trilhas .trar.l{left:-4px;border-radius:14px 0 0 14px;background:linear-gradient(270deg,transparent,rgba(0,0,0,.75))}
+#v-trilhas .trar[hidden]{display:none}
+@media (max-width:900px){#v-trilhas .trar{display:none}#v-trilhas .trc{width:44vw;max-width:200px}#v-trilhas .trk{width:72vw}}
+
 .hx-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .hx-h h3{margin:0;font-size:20px;font-weight:650;letter-spacing:-.02em}
 .hx-h p{margin:4px 0 0;color:var(--muted);font-size:14px}
@@ -2605,6 +2636,79 @@ const t1=tab;tab=t=>{if(t==='caged'){try{stop();dstop();estop()}catch(e){}
  document.querySelectorAll('main.content > .view').forEach(x=>x.hidden=x.id!=='v-caged');store.set('tab',t);curTab=t;if(innerWidth<=900){scrollTo(0,0);nav.scrollLeft=Math.max(0,b.offsetLeft-nav.clientWidth/2)}return}
  v.hidden=true;t1(t)};
 if(store.get('tab','')==='caged')tab('caged');
+})();
+
+/* Trilhas por nível (Rafael 11/12): fileiras de pôsteres como numa plataforma de cursos. Para mudar o que cada nível tem, edite só a lista TRILHAS abaixo.
+   Campos: id único · cat categoria · t título · d descrição · g desenho grande do pôster · tab seção · p painel (Acordes/Pestanas) · r ritmo · e escala */
+window.TRILHAS=[
+{nv:'Iniciante',d:'Primeiros acordes, ritmos básicos e as ferramentas para estudar sozinho.',itens:[
+ {id:'l1',cat:'Acordes',t:'Lista de acordes I',d:'Os primeiros acordes abertos, com som, diagrama e prática de troca.',g:'C · G',tab:'acordes',p:'Lista de acordes I'},
+ {id:'l2',cat:'Acordes',t:'Lista de acordes II',d:'Mais acordes abertos, maiores e menores, para tocar as primeiras músicas.',g:'Am',tab:'acordes',p:'Lista de acordes II'},
+ {id:'country',cat:'Ritmos',t:'Country',d:'Baixo e batida em 2 tempos, o ritmo mais simples para começar.',g:'T ↓',tab:'ritmos',r:'country'},
+ {id:'valsa',cat:'Ritmos',t:'Valsa',d:'Ritmo em 3 tempos: baixo no 1 e duas batidas.',g:'3/4',tab:'ritmos',r:'valsa'},
+ {id:'guarania',cat:'Ritmos',t:'Guarânia',d:'Ritmo em 3 tempos com o balanço da música paraguaia e sertaneja.',g:'3/4',tab:'ritmos',r:'guarania'},
+ {id:'pop',cat:'Ritmos',t:'Pop',d:'A batida ↓ ↓↑ ↑↓↑ que serve para a maioria das músicas.',g:'↓↑',tab:'ritmos',r:'pop'},
+ {id:'afinador',cat:'Ferramentas',t:'Afinador',d:'Afine o violão pelo microfone antes de cada estudo.',g:'♪',tab:'afinador'},
+ {id:'metronomo',cat:'Ferramentas',t:'Metrônomo',d:'Estude no tempo e aumente o andamento aos poucos.',g:'♩=60',tab:'metronomo'},
+ {id:'rep-i',cat:'Repertório',t:'Músicas do nível Iniciante',d:'Músicas com os acordes e ritmos deste nível para praticar.',g:'♫',tab:'repertorio'}]},
+{nv:'Intermediário',d:'Pestanas, novos acordes, mais ritmos, dedilhado e as primeiras escalas.',itens:[
+ {id:'l3',cat:'Acordes',t:'Lista de acordes III',d:'Acordes com pestana, como F e Bm, e as trocas mais comuns.',g:'F · Bm',tab:'acordes',p:'Lista de acordes III'},
+ {id:'ab',cat:'Acordes',t:'Acordes abertos',d:'Formas abertas para enriquecer o som do violão.',g:'E',tab:'acordes',p:'Acordes abertos'},
+ {id:'c9',cat:'Acordes',t:'Acordes com 9',d:'A nona que dá cor aos acordes maiores e menores.',g:'add9',tab:'acordes',p:'Acordes com 9'},
+ {id:'sus',cat:'Acordes',t:'Acordes suspensos',d:'sus2 e sus4, e como resolver no acorde maior.',g:'sus4',tab:'acordes',p:'Acordes suspensos'},
+ {id:'pest',cat:'Pestanas',t:'Pestanas',d:'Formas móveis com pestana pelo braço, na forma de Mi e de Lá.',g:'I',tab:'pestanas'},
+ {id:'rock',cat:'Ritmos',t:'Rock',d:'Batida firme em colcheias, com acentos.',g:'↓↓',tab:'ritmos',r:'rock'},
+ {id:'funk',cat:'Ritmos',t:'Funk',d:'Semicolcheias e abafado para o groove.',g:'↓x',tab:'ritmos',r:'funk'},
+ {id:'fox',cat:'Ritmos',t:'Fox',d:'Batidas alternadas ↓↑ em todo o compasso.',g:'↓↑↓↑',tab:'ritmos',r:'fox'},
+ {id:'reggae',cat:'Ritmos',t:'Reggae',d:'A batida no contratempo, característica do reggae.',g:'·↑',tab:'ritmos',r:'reggae'},
+ {id:'balada',cat:'Ritmos',t:'Balada',d:'Ritmo em 6/8 para baladas e músicas lentas.',g:'6/8',tab:'ritmos',r:'balada'},
+ {id:'baiao',cat:'Ritmos',t:'Baião',d:'O ritmo nordestino com baixo e batida sincopados.',g:'T ↓',tab:'ritmos',r:'baiao'},
+ {id:'vanera',cat:'Ritmos',t:'Vanera',d:'O ritmo gaúcho, animado e dançante.',g:'2/4',tab:'ritmos',r:'vanera'},
+ {id:'dedilhado',cat:'Dedilhado',t:'Principais Fórmulas',d:'Os dedilhados mais usados, com polegar, indicador, médio e anelar.',g:'P I M A',tab:'arpejo',r:'dedilhado'},
+ {id:'esc-M',cat:'Escalas',t:'Escala maior',d:'A base de toda a harmonia, no braço e no tempo.',g:'1 2 3',tab:'escalas',e:'M'},
+ {id:'esc-pm',cat:'Escalas',t:'Pentatônica menor',d:'A escala mais usada em rock, blues e pop.',g:'5',tab:'escalas',e:'pm'},
+ {id:'esc-pM',cat:'Escalas',t:'Pentatônica maior',d:'Som alegre, muito usado no country e no sertanejo.',g:'5',tab:'escalas',e:'pM'},
+ {id:'rep-m',cat:'Repertório',t:'Músicas do nível Intermediário',d:'Músicas com pestanas e os ritmos deste nível.',g:'♫',tab:'repertorio'}]},
+{nv:'Avançado',d:'O braço todo: CAGED, campo harmônico, tétrades e ritmos sofisticados.',itens:[
+ {id:'c7',cat:'Acordes',t:'Acordes com sétima',d:'Tétrades: 7, 7M, m7 e m7(b5) em todas as tônicas.',g:'7M',tab:'acordes',p:'Acordes com sétima'},
+ {id:'caged',cat:'CAGED',t:'CAGED',d:'As cinco formas abertas pelo braço, em qualquer tom.',g:'C A G E D',tab:'caged'},
+ {id:'campo',cat:'Harmonia',t:'Campo Harmônico',d:'Tríades e tétrades, tom maior e modos menores.',g:'I IV V',tab:'quintas'},
+ {id:'bossa',cat:'Ritmos',t:'Bossa Nova',d:'A batida da bossa, com baixo e acordes separados.',g:'B F',tab:'ritmos',r:'bossa'},
+ {id:'esc-m',cat:'Escalas',t:'Menor natural',d:'A relativa menor, com as mesmas notas da maior.',g:'♭3',tab:'escalas',e:'m'},
+ {id:'esc-bl',cat:'Escalas',t:'Blues',d:'Pentatônica menor com a blue note.',g:'♭5',tab:'escalas',e:'bl'},
+ {id:'rep-a',cat:'Repertório',t:'Músicas do nível Avançado',d:'Músicas com tétrades, ritmos avançados e transposição.',g:'♫',tab:'repertorio'}]}];
+(function(){const nav=document.querySelector('.tabs'),main=document.querySelector('main.content');if(!nav||!main)return;
+const CC={Acordes:'#dcc49c',Ritmos:'#e0646c',Escalas:'#3ddc84',Ferramentas:'#9fb4c7',Repertório:'#c79fd8',Pestanas:'#e0a15a',Dedilhado:'#e07f9a',CAGED:'#dcc49c',Harmonia:'#7fc4c4'};
+const NVC=['#3ddc84','#dcc49c','#e0646c'];
+const b=document.createElement('button');b.setAttribute('role','tab');b.dataset.tab='trilhas';b.title='Trilhas';b.setAttribute('aria-selected','false');
+b.innerHTML='<svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="5" height="16" rx="1.4"/><rect x="10" y="4" width="5" height="16" rx="1.4"/><path d="M17.5 5.2l3 .8-3.6 14-3-.8"/></svg><span class="tl">Trilhas</span>';
+{const q=nav.querySelector('[data-tab=inicio]');if(q)q.after(b);else nav.prepend(b)}
+const v=document.createElement('section');v.className='view tlv trv';v.id='v-trilhas';v.hidden=true;main.appendChild(v);
+const all=()=>window.TRILHAS.flatMap((L,j)=>L.itens.map(x=>({...x,nv:L.nv,j})));
+const poster=x=>{const c=CC[x.cat]||'#dcc49c';return '<button class="trc" data-id="'+esc(x.id)+'" style="--c:'+c+'"><span class="trart"><i>'+esc(x.g||x.t)+'</i></span><span class="trtx"><small>'+esc(x.cat)+'</small><b>'+esc(x.t)+'</b><span class="trmore"><span>'+esc(x.d||'')+'</span><em>Acessar <svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></em></span></span></button>'};
+const row=(h,p,cards,cls)=>'<section class="trrow'+(cls?' '+cls:'')+'"><div class="hx-h"><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div><div class="trwrap"><button class="trar l" aria-label="Voltar" hidden>‹</button><div class="trsc">'+cards+'</div><button class="trar r" aria-label="Avançar">›</button></div></section>';
+function render(){const A=all(),rec=(store.get('trl_rec',[])||[]).map(id=>A.find(x=>x.id===id)).filter(Boolean);
+ v.innerHTML='<div class="head"><div style="display:grid;gap:8px"><div class="eyb">Seu espaço</div><h2>Trilhas</h2><p class="hdesc">Escolha o seu nível e siga a trilha: cada etapa abre o conteúdo certo do curso.</p></div></div>'+
+ (rec.length?row('Continue de onde parou','',rec.map(x=>'<button class="trk" data-id="'+esc(x.id)+'" style="--c:'+(CC[x.cat]||'#dcc49c')+'"><span class="trart"><i>'+esc(x.g||x.t)+'</i></span><span class="trtx"><small>'+esc(x.nv)+' · '+esc(x.cat)+'</small><b>'+esc(x.t)+'</b></span></button>').join(''),'trcont'):'')+
+ window.TRILHAS.map((L,j)=>row('<span class="trnv" style="--n:'+NVC[j%3]+'">'+esc(L.nv)+'</span>',esc(L.d||''),L.itens.map(poster).join(''))).join('');
+ v.querySelectorAll('.trsc').forEach(upd)}
+function upd(sc){const w=sc.parentElement;w.querySelector('.trar.l').hidden=sc.scrollLeft<8;w.querySelector('.trar.r').hidden=sc.scrollLeft>=sc.scrollWidth-sc.clientWidth-8}
+v.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('trsc'))upd(e.target)},true);
+function go(x){const r=(store.get('trl_rec',[])||[]).filter(i=>i!==x.id);r.unshift(x.id);store.set('trl_rec',r.slice(0,8));
+ try{subOpen=true}catch(e){}tab(x.tab);
+ if(x.p&&(x.tab==='acordes'||x.tab==='pestanas')){const i=secPanels(x.tab).findIndex(p=>p.firstElementChild.textContent===x.p);if(i>=0)setSec(x.tab,i)}
+ if(x.r)select(x.r);
+ if(x.e){const s=$('#escale');if(s){s.value=x.e;s.dispatchEvent(new Event('change'))}}
+ window.scrollTo(0,0);setTimeout(render,400)}
+v.addEventListener('click',e=>{const a=e.target.closest('.trar');if(a){const sc=a.parentElement.querySelector('.trsc');sc.scrollBy({left:(a.classList.contains('l')?-1:1)*sc.clientWidth*.85,behavior:'smooth'});return}
+ const c=e.target.closest('[data-id]');if(!c)return;const x=all().find(y=>y.id===c.dataset.id);if(x)go(x)});
+addEventListener('resize',()=>v.querySelectorAll('.trsc').forEach(upd));
+render();
+const t1=tab;tab=t=>{if(t==='trilhas'){try{stop();dstop();estop()}catch(e){}
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===t));
+ document.querySelectorAll('main.content > .view').forEach(x=>x.hidden=x.id!=='v-trilhas');store.set('tab',t);curTab=t;render();if(innerWidth<=900){scrollTo(0,0);nav.scrollLeft=Math.max(0,b.offsetLeft-nav.clientWidth/2)}return}
+ v.hidden=true;t1(t)};
+if(store.get('tab','')==='trilhas')tab('trilhas');
 })();
 
 /* títulos dos ritmos em grafia normal (os chips seguem em caixa alta) */
