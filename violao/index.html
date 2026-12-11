@@ -3184,4 +3184,62 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 
 </script>
 <script src="drums.js" async></script>
+
+<!-- Login (Rafael 11/12): tela de entrada com usuário e senha. Fica desligada até escolher como as contas funcionam; prévia com #login no endereço -->
+<style>
+#rvlogin{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg,#050505);padding:24px;overflow:auto}
+#rvlogin[hidden]{display:none}
+#rvlogin .lg-box{width:min(400px,100%);display:grid;gap:18px}
+#rvlogin .lg-brand{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:8px}
+#rvlogin .lg-brand svg{width:64px;height:64px}
+#rvlogin .lg-brand b{font-size:28px;letter-spacing:-.01em}
+#rvlogin .lg-brand small{color:var(--muted);font-size:14px}
+#rvlogin form{display:grid;gap:14px;border:1px solid var(--line-2,#363636);border-radius:16px;padding:24px}
+#rvlogin h2{margin:0 0 4px;font-size:20px;text-align:center}
+#rvlogin label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+#rvlogin input[type=text],#rvlogin input[type=password],#rvlogin input[type=email]{font:inherit;font-size:15px;color:var(--fg);background:transparent;border:1px solid var(--line-2,#363636);border-radius:12px;padding:12px 14px;outline:none}
+#rvlogin input:focus{border-color:var(--fg)}
+#rvlogin .lg-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+#rvlogin .lg-keep{display:flex;align-items:center;gap:8px;color:var(--fg);cursor:pointer}
+#rvlogin .lg-keep input{accent-color:#f4f4f2;width:16px;height:16px}
+#rvlogin .lg-link{background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#rvlogin .lg-go{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:999px;padding:13px;background:var(--pill,#f4f4f2);color:var(--pill-ink,#161616);cursor:pointer;margin-top:4px}
+#rvlogin .lg-msg{min-height:18px;font-size:13px;color:#e0646c;text-align:center;margin:0}
+#rvlogin .lg-msg.ok{color:var(--muted)}
+#rvlogin .lg-pw{position:relative}
+#rvlogin .lg-pw input{width:100%;box-sizing:border-box;padding-right:64px}
+#rvlogin .lg-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}
+</style>
+<div id="rvlogin" hidden role="dialog" aria-modal="true" aria-labelledby="lg-t">
+ <div class="lg-box">
+  <div class="lg-brand"><span class="lg-ic"></span><b>Everfinger</b><small>Fundamentos do Violão</small></div>
+  <form id="lg-form" novalidate>
+   <h2 id="lg-t">Entrar</h2>
+   <label>E-mail ou usuário<input type="text" id="lg-user" autocomplete="username" required></label>
+   <label>Senha<span class="lg-pw"><input type="password" id="lg-pass" autocomplete="current-password" required><button type="button" class="lg-eye" aria-label="Mostrar senha">Mostrar</button></span></label>
+   <div class="lg-row"><label class="lg-keep"><input type="checkbox" id="lg-keep" checked>Manter conectado</label><button type="button" class="lg-link" id="lg-forgot">Esqueci minha senha</button></div>
+   <button type="submit" class="lg-go">Entrar</button>
+   <p class="lg-msg" id="lg-msg" aria-live="polite"></p>
+  </form>
+ </div>
+</div>
+<script>
+(()=>{const box=document.getElementById('rvlogin');if(!box)return;
+ const ic=document.querySelector('.brand svg');if(ic)box.querySelector('.lg-ic').appendChild(ic.cloneNode(true));
+ /* window.RV_AUTH = {login(user,pass,keep)->Promise, reset(user)->Promise, current()->bool}. Sem RV_AUTH a tela só aparece como prévia (#login). */
+ const A=()=>window.RV_AUTH||null,msg=(t,ok)=>{const m=box.querySelector('#lg-msg');m.textContent=t||'';m.classList.toggle('ok',!!ok)};
+ const show=()=>{box.hidden=false;document.documentElement.style.overflow='hidden';setTimeout(()=>box.querySelector('#lg-user').focus(),50)};
+ const hide=()=>{box.hidden=true;document.documentElement.style.overflow=''};
+ box.querySelector('.lg-eye').onclick=e=>{const p=box.querySelector('#lg-pass'),v=p.type==='password';p.type=v?'text':'password';e.target.textContent=v?'Ocultar':'Mostrar'};
+ box.querySelector('#lg-forgot').onclick=async()=>{const u=box.querySelector('#lg-user').value.trim();if(!u){msg('Digite seu e-mail para recuperar a senha.');return}
+  if(!A()){msg('Login ainda não ativado nesta versão.');return}try{await A().reset(u);msg('Enviamos um e-mail para redefinir sua senha.',1)}catch(e){msg('Não foi possível enviar. Confira o e-mail.')}};
+ box.querySelector('#lg-form').onsubmit=async e=>{e.preventDefault();const u=box.querySelector('#lg-user').value.trim(),p=box.querySelector('#lg-pass').value,k=box.querySelector('#lg-keep').checked;
+  if(!u||!p){msg('Preencha usuário e senha.');return}
+  if(!A()){msg('Login ainda não ativado nesta versão.');return}
+  msg('Entrando…',1);try{await A().login(u,p,k);msg('');hide()}catch(err){msg('Usuário ou senha incorretos.')}};
+ window.rvLogin={show,hide};
+ const chk=async()=>{if(location.hash==='#login'){show();return}const a=A();if(!a)return;try{if(!(await a.current()))show()}catch(e){show()}};
+ chk();addEventListener('hashchange',chk);
+})();
+</script>
 </body></html>
