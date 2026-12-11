@@ -3081,7 +3081,7 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 /* Rolagem com encaixe: ou a página mostra o título, ou o conteúdo começa limpo no topo, sem título ou texto cortado (Rafael 10/12) */
 (()=>{let last=scrollY,tm=0,lock=0;
  const view=()=>[...document.querySelectorAll('section.view')].find(x=>!x.hidden);
- const target=()=>{const v=view();if(!v||document.querySelector('.study:not([hidden])'))return 0;const h=v.querySelector(':scope>.head');if(!h||!h.offsetHeight)return 0;
+ const target=()=>{const v=view();if(!v||document.querySelector('.study:not([hidden])'))return 0;if(v.id==='v-inicio'){const pr0=v.querySelector('.hx-prof'),pr=pr0&&(pr0.firstElementChild||pr0);if(!pr||!pr.offsetHeight)return 0;const mx=document.documentElement.scrollHeight-innerHeight;return Math.max(0,Math.min(mx,Math.round(pr.getBoundingClientRect().top+scrollY-24)))}const h=v.querySelector(':scope>.head');if(!h||!h.offsetHeight)return 0;
   const hb=h.getBoundingClientRect().bottom;let best=null;
   for(const c of v.children){if(c===h||c.classList.contains('snapsp')||!c.offsetHeight)continue;const ps=getComputedStyle(c).position;if(ps==='fixed'||ps==='absolute')continue;let t;if(ps==='sticky'){const o=c.style.position;c.style.position='static';t=c.getBoundingClientRect().top;c.style.position=o}else t=c.getBoundingClientRect().top;if(t>=hb-1&&(best===null||t<best))best=t}
   const y=(best===null?hb:best)+scrollY-14;
@@ -3092,8 +3092,8 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
  const home=()=>{const v=view(),h=v&&v.querySelector(':scope>.head h2');return h?Math.max(0,Math.round(h.getBoundingClientRect().top+scrollY-10)):0};
  let g0=null;const settle=dir=>{const T=target(),P=home(),y=scrollY,st=g0;g0=null;if(T-P<24)return;if(y<=P+2){auto(1);return}if(y>=T-2){if(dir>0&&st!==null&&st<T-2&&y<T+220)go(T);return}if(dir>0)go(T);else{go(P);auto(1)}};
  addEventListener('scroll',()=>{const y=scrollY,dir=y-last;if(Math.abs(dir)>0.5)settle.dir=dir>0?1:-1;if(Date.now()<lock){last=y;return}if(g0===null)g0=last;last=y;clearTimeout(tm);tm=setTimeout(()=>settle(settle.dir||1),140)},{passive:true});
- let at=0;const auto=soft=>{if(soft&&at)return;clearTimeout(at);at=setTimeout(()=>{at=0;const v=view();if(!v||document.querySelector('.study:not([hidden])'))return;const T=target(),P=home();if(T-P<24||scrollY>P+30)return;go(T)},(view()||{}).id==='v-ritmos'&&!document.querySelector('[data-tab=arpejo][aria-selected=true]')?2000:5000)};
- const t0=tab;tab=function(){lock=Date.now()+1200;const r=t0.apply(this,arguments);auto();return r};try{window.tab=tab}catch(e){}
+ let at=0;const auto=soft=>{if(soft&&at)return;clearTimeout(at);at=setTimeout(()=>{at=0;const v=view();if(!v||v.id==='v-inicio'||document.querySelector('.study:not([hidden])'))return;const T=target(),P=home();if(T-P<24||scrollY>P+30)return;go(T)},2000)};
+ const t0=tab;tab=function(){lock=Date.now()+1200;const r=t0.apply(this,arguments);if((view()||{}).id==='v-inicio')scrollTo(0,0);auto();return r};try{window.tab=tab}catch(e){}
  addEventListener('load',auto);document.addEventListener('click',e=>{if(!e.target.closest('#mpick .chip[data-id]'))return;lock=Date.now()+1200;setTimeout(()=>{const P=home();if(Math.abs(scrollY-P)>2)go(P);auto()},60)},true);document.addEventListener('click',()=>setTimeout(()=>{if(scrollY<=home()+30)auto(1)},450));
  const fade=()=>{const v=view(),h=v&&v.querySelector(':scope>.head');if(!h)return;h.classList.toggle('hdgone',h.getBoundingClientRect().top<-2&&!document.querySelector('.study:not([hidden])'))};
  addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);document.addEventListener('click',()=>setTimeout(fade,400));
