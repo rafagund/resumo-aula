@@ -2614,7 +2614,7 @@ const APOST=[["Marcha Soldado","Tradicional","country",1,1,"M2"],["Escravos de J
  APOST.forEach(([t,a,r,ls,lv,md])=>{const hit=MUS.filter(m=>k(m.t)===k(t)&&(!a||a==='Tradicional'||a==='Folclore'||k(m.a)===k(a)||!m.a));
   if(hit.length)hit.forEach(m=>{if(r)m.r=r;m.ap=ls;m.md=md});else MUS.push({t,a,lv,r:r||'pop',ap:ls,md})})}
 /* ritmo corrigido pelo Rafael (12/12) */
-const RFIX={'Trem Bala':'baiao','Trevo (Tu)':'baiao'};MUS.forEach(m=>{if(RFIX[m.t])m.r=RFIX[m.t]});
+const RFIX={'Trem Bala':'baiao','Trevo (Tu)':'baiao','Evidências':'funk','Gostava Tanto de Você':'bossa'};MUS.forEach(m=>{if(RFIX[m.t])m.r=RFIX[m.t]});
 window.rvMUS=MUS;
 const LV=['Todas','Iniciante','Intermediário','Avançado'];
 const RIT=[['','TODOS']].concat(R.filter(r=>(r.g||'rit')==='rit').map(r=>[r.id,r.name]));
