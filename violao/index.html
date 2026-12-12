@@ -503,6 +503,13 @@ html[data-dock=right] #cview:not([data-mode=prac]){right:var(--sw)}
 #v-trilhas .trq .trmore{position:absolute;inset:1px;max-height:none;margin:0;padding:14px 16px;align-content:center;gap:8px;background:#0d0d0c;border-radius:inherit;transition:opacity .2s}#v-trilhas .trq .trmore b{font:600 14.5px Inter,system-ui,sans-serif;color:var(--fg)}#v-trilhas .trq .trmore span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}html[data-ui=light] #v-trilhas .trq .trmore{background:#000}
 #v-trilhas .trq .trmore span{font-size:12.5px;color:var(--muted)}
 #v-trilhas .trsc{padding:12px 4px 14px}.lvtag{justify-self:center;align-self:center;display:inline-flex;align-items:center;gap:7px;margin:0 auto 2px;padding:3px 11px 3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent);color:var(--c);font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.04em;width:max-content}.lvtag i{width:7px;height:7px;border-radius:50%;background:var(--c)}html.haslv main.content{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--lvc) 75%,transparent)}
+/* quadradinhos dos conteúdos no formato das Trilhas: borda esquerda e nome na cor do nível (Rafael 12/12) */
+html.haslv .view .shape{box-shadow:inset 3px 0 0 var(--lvc),inset 0 0 0 1px rgba(255,255,255,.1)!important}
+html.haslv .view .shape:hover{box-shadow:inset 3px 0 0 var(--lvc),inset 0 0 0 1px color-mix(in srgb,var(--lvc) 55%,transparent)!important}
+html.haslv .view .shape>b{color:var(--lvc)}
+html.haslv #bar .slot{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--lvc) 85%,transparent);border-radius:8px}
+html.haslv #v-repertorio .rp-item{border-left:3px solid var(--lvc)}
+html.haslv .aprc{border-left:3px solid var(--lvc)}
 #v-trilhas .trcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);align-items:start}
 #v-trilhas .trcol{display:grid;gap:12px;min-width:0;padding-top:12px;border-top:3px solid var(--c)}
 #v-trilhas .trcol .hx-h p{min-height:2.8em}
