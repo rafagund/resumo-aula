@@ -1700,7 +1700,7 @@ renderVideo();
 }catch(e){}})();
 
 /* ---------- abas ---------- */
-function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));const v0=t==='arpejo'?'ritmos':t;['ritmos','acordes','pestanas','escalas','inicio'].forEach(v=>$('#v-'+v).hidden=v!==v0);stop();dstop();estop();store.set('tab',t);curTab=t;
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));const v0=t==='arpejo'?'ritmos':t;['ritmos','acordes','pestanas','escalas','inicio'].forEach(v=>$('#v-'+v).hidden=v!==v0);stop();dstop();estop();store.set('tab',t);curTab=t;document.documentElement.dataset.vt=t;
 const side=t==='ritmos'||t==='arpejo';$('#rcap').hidden=true;
 if(side){const g=t==='arpejo'?'arp':'rit';if(g!==grp||(cur.g||'rit')!==g){grp=g;const last=store.get('r_'+g,g==='arp'?'arpejo4':'pop');cur=R.find(r=>r.id===last&&inG(r))||R.find(inG);renderList();renderStage()}}
 renderSide();if(t==='escalas')drawNeck()}
@@ -3614,4 +3614,15 @@ h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border
  addEventListener('resize',kick);document.addEventListener('click',()=>setTimeout(kick,60),true);addEventListener('scroll',kick,{passive:true});
  setInterval(draw,700);setTimeout(draw,300)})();
 </script>
+<style id="dedone">/* Dedilhado numa tela: título, mapa, conteúdo e Praticar (Rafael, item 7) */
+@media(min-width:901px){html[data-vt=arpejo] #v-ritmos #stage{margin-top:clamp(8px,1.6vh,18px)!important;padding-top:clamp(6px,1.2vh,14px)!important;padding-bottom:0!important}
+html[data-vt=arpejo] #v-ritmos #stage>#bar{padding-top:4px!important;padding-bottom:0!important}
+html[data-vt=arpejo] #v-ritmos #stage>#bar .slot{padding:clamp(4px,1vh,14px) 0!important}
+html[data-vt=arpejo] #v-ritmos #estatus:empty{display:none}
+html[data-vt=arpejo] #v-ritmos #stage>#bar .slot .sym{height:clamp(52px,9vh,86px)!important}
+html[data-vt=arpejo] #v-ritmos .panel.sub:has(.vapr){padding-top:clamp(0px,.8vh,10px)!important;padding-bottom:clamp(0px,.6vh,8px)!important}
+html[data-vt=arpejo] #v-ritmos .vapr .drop{padding-top:clamp(8px,1.4vh,22px)!important;padding-bottom:clamp(8px,1.4vh,22px)!important}
+html[data-vt=arpejo] #v-ritmos .vapr .matrow{margin-top:8px!important}
+html[data-vt=arpejo] #v-ritmos .aprc .arow{padding-top:clamp(5px,.9vh,10px)!important;padding-bottom:clamp(5px,.9vh,10px)!important}}
+</style>
 </body></html>
