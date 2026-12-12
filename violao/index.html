@@ -3239,13 +3239,16 @@ function fxPick(rid,n,t){const r0=rid==='pop'?'rock':rid,L=[fxGrid(rid,n,0)].con
   if(lastEl)lastEl.classList.remove('cnton');if(!el)return;void el.offsetWidth;el.classList.add('cnton');lastEl=el}
  requestAnimationFrame(loop)})();
 /* Exemplos no YouTube por ritmo (item 4): músicas do Repertório (apostila primeiro, depois Iniciante); YTEX[rid] = [{t,a,url}] fixa vídeos escolhidos pelo professor */
-const YTEX={fox:[null,null,{t:'Dias Melhores',a:'Jota Quest'}]};/* null = escolha automática */
+const YTEX={fox:[null,null,{t:'Dias Melhores',a:'Jota Quest'}],balada:[{t:'Ele é Exaltado',a:''},{t:'Pós',a:'Felipe & Rodrigo'},null]};/* null = escolha automática */
+const YTX={reggae:[{t:'O Nosso Santo Bateu',a:'Matheus & Kauan'}]};/* exemplos do YouTube a mais, depois dos áudios da Apreciação */
 (function(){const YI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#e0262b"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/></svg>';
  const yq=m=>'https://www.youtube.com/results?search_query='+encodeURIComponent((m.t.replace(/\s*\((vers[aã]o\s*\d+|facilitado)\)\s*/i,' ')+' '+(m.a&&!/Tradicional|Folclore/.test(m.a)?m.a:'')).replace(/\s+/g,' ').trim());
  function pick(id){const M=(window.rvMUS||[]).filter(m=>m.r===id&&m.t);const sc=m=>(m.ap?0:10)+(m.lv||3)+(m.url?-.5:0);const X=YTEX[id]||[],fx=X.filter(Boolean).map(x=>x.t);const au=M.filter(m=>fx.indexOf(m.t)<0).sort((a,b)=>sc(a)-sc(b)||a.t.localeCompare(b.t,'pt'));const out=[];for(let i=0;i<3;i++)out.push(X[i]||au.shift()||null);return out}
+ function extra(id){const ap=document.getElementById('aprc');if(!ap)return;ap.querySelectorAll('.yx').forEach(x=>x.remove());const X=YTX[id];if(!X)return;let n=ap.querySelectorAll('.arow').length;
+  X.forEach(m=>{const a=document.createElement('a');a.className='arow ayt yx';a.target='_blank';a.rel='noopener';a.href=m.url||yq(m);a.title='Abrir no YouTube';a.innerHTML='<span class="ai">'+YI+'</span><span class="at"><b>Exemplo '+(++n)+'</b><small>'+esc(m.t)+(m.a?' · '+esc(m.a):'')+'</small></span>';ap.appendChild(a)})}
  function draw(id){/* Rafael 12/12: sem seção nova; os "Em breve" da Apreciação viram exemplos do YouTube */
-  const off=[...document.querySelectorAll('#aprc .arow.aoff')];if(!off.length)return;let r;try{r=R.find(x=>x.id===id)}catch(e){}if(!r||(r.g||'rit')!=='rit')return;const L=pick(id);
-  off.forEach(row=>{const i=+((/Exemplo (\d)/.exec(row.textContent)||[])[1]||0)-1;const m=L[i];if(i<0||!m)return;const a=document.createElement('a');a.className='arow ayt';a.target='_blank';a.rel='noopener';a.href=m.url&&/youtu/.test(m.url)?m.url:yq(m);a.title='Abrir no YouTube';
+  try{extra(id)}catch(e){}const off=[...document.querySelectorAll('#aprc .arow.aoff')];if(!off.length)return;let r;try{r=R.find(x=>x.id===id)}catch(e){}if(!r||(r.g||'rit')!=='rit')return;const L=pick(id);
+  off.forEach(row=>{const i=+((/Exemplo (\d)/.exec(row.textContent)||[])[1]||0)-1;const m=L[i];if(i<0||!m)return;const a=document.createElement('a');a.className='arow ayt';a.target='_blank';a.rel='noopener';a.href=m.url&&/^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(m.url)?m.url:yq(m);a.title='Abrir no YouTube';
    a.innerHTML='<span class="ai">'+YI+'</span><span class="at"><b>Exemplo '+(i+1)+'</b><small>'+esc(m.t.replace(/\s*\(facilitado\)/i,''))+(m.a&&!/Tradicional|Folclore/.test(m.a)?' · '+esc(m.a):'')+'</small></span>';row.replaceWith(a)})}
  const go=()=>{try{draw(cur.id)}catch(e){}};
  const w=()=>{if(window.rvAud&&!rvAud._yt){const o=rvAud.render;rvAud.render=id=>{o(id);try{draw(id)}catch(e){}};rvAud._yt=1}};w();setTimeout(()=>{w();go()},0);
