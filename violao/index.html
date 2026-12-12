@@ -3528,6 +3528,10 @@ main.content>.view>.head h2{display:inline-block;justify-self:center;width:max-c
 .mmf{display:flex!important;flex-direction:column;align-items:center;width:100%;gap:0!important}.mmf>.mmrow{justify-content:center!important}
 .mmf>span.mmlab{display:inline-block;margin-top:30px;padding:7px 22px;border:1px solid var(--mml);border-radius:999px;background:var(--side,#141414);color:var(--fg);font-size:15px;font-weight:600;position:relative;z-index:1}
 .controls:has(>.mmf){justify-content:center;width:100%}
+.mmlast{margin-bottom:26px!important}
+.mmcol>.mmrow{align-self:center!important;margin-left:auto!important;margin-right:auto!important}.controls.mmcol{flex-direction:column!important;align-items:center!important;gap:0!important;width:100%}
+.mmcol>.mmsel{align-self:center!important;margin-left:auto!important;margin-right:auto!important;display:flex!important;flex-direction:column;align-items:center;gap:6px;margin-top:30px;padding:8px 18px 12px;border:1px solid var(--mml);border-radius:22px;background:var(--side,#141414);position:relative;z-index:1;font-weight:600;color:var(--fg)}
+.mmcol>.mmsel select{border-radius:999px;text-align:center}
 .mmsvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 .mmrow{justify-content:center!important;justify-self:center!important}#v-repertorio>.mmsvg{z-index:13}.app .view .mmpar.mmpar,.mmpar{justify-items:center!important;justify-content:center!important;justify-self:stretch!important;width:auto!important}
 .mmsvg path{fill:none;stroke-width:2;stroke-linecap:round}
@@ -3543,9 +3547,9 @@ h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border
   [...v.querySelectorAll('.chip')].forEach(c=>{if(!c.offsetParent||c.closest('.study,.mmno,.trme,.matmenu'))return;const p=c.parentElement;if(p.closest('.head'))return;set.add(p)});
   /* estável: ignora a margem que o próprio mapa adiciona (senão a fileira entra e sai e a página treme) e fileiras ao lado de select/rótulo */
   const tp=p=>p.getBoundingClientRect().top-(p.classList.contains('mmrow')?30:0);
-  const labOk=p=>{const pa=p.parentElement;return pa.classList.contains('f')&&!pa.querySelector('select,input')&&[...pa.children].length===2&&pa.firstElementChild.tagName==='SPAN'};
+  const labOk=p=>{const pa=p.parentElement;if(pa.classList.contains('controls')&&[...pa.children].length===2&&p.previousElementSibling&&p.previousElementSibling.matches('label.f')&&p.previousElementSibling.querySelector('select'))return true;return pa.classList.contains('f')&&!pa.querySelector('select,input')&&[...pa.children].length===2&&pa.firstElementChild.tagName==='SPAN'};
   let L=[...set].filter(p=>labOk(p)||(!p.parentElement.querySelector(':scope>select,:scope>label,:scope>.f')&&!p.closest('.controls'))).map(p=>({p,t:tp(p)})).filter(o=>o.t>hb-4).sort((a,b)=>a.t-b.t);
-  const out=[];let lim=hb+150;for(const o of L){if(o.t>lim)break;out.push(o.p);lim=o.p.getBoundingClientRect().bottom+90}
+  const out=[];let lim=hb+150;for(const o of L){if(o.t>lim+(labOk(o.p)?260:0))break;out.push(o.p);lim=o.p.getBoundingClientRect().bottom+90}
   [...v.querySelectorAll('.mmrow')].forEach(r=>{if(r.offsetParent&&!out.includes(r))out.push(r)});
   return out.sort((a,b)=>tp(a)-tp(b)).slice(0,3)}
  function colorOf(c){if(c.dataset.lv!=null&&c.dataset.lv!=='')return NV[(+c.dataset.lv)%3];
@@ -3558,12 +3562,13 @@ h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border
   const h2=v.querySelector(':scope>.head h2');let sv=v.querySelector(':scope>.mmsvg');
   if(v.id==='v-inicio'){if(sv)sv.remove();drawIni(v);return}
   if(!h2){if(sv)sv.remove();return}
-  const rows=rowsOf(v);v.querySelectorAll('.mmrow').forEach(r=>{if(!rows.includes(r))r.classList.remove('mmrow')});rows.forEach(r=>{r.classList.add('mmrow');const pa=r.parentElement;if(pa&&pa!==v&&!pa.classList.contains('mmpar')&&[...pa.children].filter(c=>c.offsetParent).every(c=>c.classList.contains('chips')))pa.classList.add('mmpar')});
+  const rows=rowsOf(v);v.querySelectorAll('.mmrow').forEach(r=>{if(!rows.includes(r))r.classList.remove('mmrow')});v.querySelectorAll('.mmlast').forEach(r=>{if(r!==rows[rows.length-1])r.classList.remove('mmlast')});if(rows.length)rows[rows.length-1].classList.add('mmlast');rows.forEach(r=>{r.classList.add('mmrow');const pa=r.parentElement;if(pa&&pa!==v&&!pa.classList.contains('mmpar')&&[...pa.children].filter(c=>c.offsetParent).every(c=>c.classList.contains('chips')))pa.classList.add('mmpar')});
   const vr=v.getBoundingClientRect(),X=x=>Math.round(x-vr.left)+.5,Y=y=>Math.round(y-vr.top)+.5;
   const gone=v.querySelector(':scope>.head.hdgone');
   const hd=v.querySelector(':scope>.head').getBoundingClientRect();const nx=(()=>{let e=h2.nextElementSibling;while(e&&!e.offsetParent)e=e.nextElementSibling;if(!e){const pa=h2.parentElement;if(pa!==v.querySelector(':scope>.head')){e=pa.nextElementSibling}}return e})();
   const nb=nx&&nx.getBoundingClientRect();
   const seg=(x,y0,y1)=>{if(nb&&y0<=nb.top&&y1>nb.bottom&&nb.height>0)return 'M'+X(x)+' '+Y(y0)+'V'+Y(nb.top-6)+'M'+X(x)+' '+Y(hd.bottom+8)+'V'+Y(Math.max(y1,hd.bottom+8));return 'M'+X(x)+' '+Y(y0)+'V'+Y(y1)};
+  const elb=(x0,y0,x1,y1)=>Math.abs(x0-x1)<2?seg(x0,y0,y1):seg(x0,y0,y1-16)+'M'+X(x0)+' '+Y(y1-16)+'H'+X(x1)+'V'+Y(y1);
   const P=[];const hb=h2.getBoundingClientRect();let px=(hb.left+hb.right)/2,py=hb.bottom;
   const G=[];rows.forEach(r=>{const b=r.getBoundingClientRect(),g=G.find(g=>g.some(o=>{const q=o.getBoundingClientRect();return b.top<q.bottom-4&&b.bottom>q.top+4}));if(g)g.push(r);else G.push([r])});
   for(const grp of G){const cs=grp.flatMap(r=>[...r.querySelectorAll(':scope>.chip,:scope>button,:scope>[role=tab]')].filter(c=>c.offsetParent));if(!cs.length)continue;
@@ -3571,8 +3576,12 @@ h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border
     const d=best==null?0:Math.round(px-best);const nd=Math.abs(d)<=90?d:0;if(nd!==sh){r.dataset.mmsh=nd;r.style.translate=nd?nd+'px 0':''}}
    const rr=cs.map(c=>c.getBoundingClientRect());const top=Math.min(...rr.map(b=>b.top));const ft=new Map();cs.forEach((c,i)=>{const k=c.parentElement;ft.set(k,Math.min(ft.has(k)?ft.get(k):1e9,rr[i].top))});
    const fl=i=>rr[i].top<ft.get(cs[i].parentElement)+8;
+   const sel=grp.length===1&&grp[0].parentElement.classList.contains('controls')&&grp[0].previousElementSibling&&grp[0].previousElementSibling.matches('label.f')&&grp[0].previousElementSibling.querySelector('select')?grp[0].previousElementSibling:null;
+   if(sel){sel.classList.add('mmsel');grp[0].parentElement.classList.add('mmcol');const lb=sel.getBoundingClientRect(),nx=(lb.left+lb.right)/2;P.push([elb(px,py,nx,lb.top),null,gone&&py===hb.bottom]);px=nx;py=lb.bottom}
    const lab=grp.length===1&&grp[0].parentElement.classList.contains('f')?grp[0].previousElementSibling:null;
-   if(lab&&lab.tagName==='SPAN'){lab.classList.add('mmlab');grp[0].parentElement.classList.add('mmf');const lb=lab.getBoundingClientRect();P.push([seg(px,py,lb.top),null,gone&&py===hb.bottom]);px=(lb.left+lb.right)/2;py=lb.bottom}
+   if(lab&&lab.tagName==='SPAN'){const f=grp[0].parentElement,ctl=f.parentElement,pre=f.previousElementSibling;lab.classList.add('mmlab');f.classList.add('mmf');
+    const nodes=[];if(pre&&pre.matches('label.f')&&pre.querySelector('select')){pre.classList.add('mmsel');if(ctl.classList.contains('controls'))ctl.classList.add('mmcol');nodes.push(pre)}nodes.push(lab);
+    for(const n of nodes){const lb=n.getBoundingClientRect(),nx=(lb.left+lb.right)/2;P.push([elb(px,py,nx,lb.top),null,gone&&py===hb.bottom]);px=nx;py=lb.bottom}}
    const ys=top-14;P.push([seg(px,py,ys),null,gone&&py===hb.bottom&&!lab]);
    const xs=cs.map((c,i)=>fl(i)?(rr[i].left+rr[i].right)/2:null).filter(x=>x!=null);P.push(['M'+X(Math.min(...xs,px))+' '+Y(ys)+'H'+X(Math.max(...xs,px)),null]);
    cs.forEach((c,i)=>{const b=rr[i];if(!fl(i))return;P.push(['M'+X((b.left+b.right)/2)+' '+Y(ys)+'V'+Y(b.top),colorOf(c)])});
