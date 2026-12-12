@@ -3528,6 +3528,9 @@ main.content>.view>.head h2{display:inline-block;justify-self:center;width:max-c
 .mmsvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 .mmrow{justify-content:center!important;justify-self:center!important}#v-repertorio>.mmsvg{z-index:13}.app .view .mmpar.mmpar,.mmpar{justify-items:center!important;justify-content:center!important;justify-self:stretch!important;width:auto!important}
 .mmsvg path{fill:none;stroke-width:2;stroke-linecap:round}
+.mmsec{position:relative}.mmsec .hx-h{justify-content:center!important;text-align:center}.mmsec .hx-h>div{margin:0 auto}
+h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border-radius:999px;background:var(--side,#141414);position:relative;z-index:1}
+.mmgrid{margin-top:34px!important;position:relative;z-index:1}
 </style>
 <script>
 (function(){const NV=['#3ddc84','#f5c542','#e0646c'];
@@ -3546,7 +3549,8 @@ main.content>.view>.head h2{display:inline-block;justify-self:center;width:max-c
  function draw(){const v=[...document.querySelectorAll('main.content>.view')].find(x=>!x.hidden);if(!v)return;
   document.querySelectorAll('.mmsvg').forEach(s=>{if(s.parentElement!==v)s.remove()});
   const h2=v.querySelector(':scope>.head h2');let sv=v.querySelector(':scope>.mmsvg');
-  if(!h2||v.id==='v-inicio'){if(sv)sv.remove();return}
+  if(v.id==='v-inicio'){if(sv)sv.remove();drawIni(v);return}
+  if(!h2){if(sv)sv.remove();return}
   const rows=rowsOf(v);v.querySelectorAll('.mmrow').forEach(r=>{if(!rows.includes(r))r.classList.remove('mmrow')});rows.forEach(r=>{r.classList.add('mmrow');const pa=r.parentElement;if(pa&&pa!==v&&!pa.classList.contains('mmpar')&&[...pa.children].filter(c=>c.offsetParent).every(c=>c.classList.contains('chips')))pa.classList.add('mmpar')});
   const vr=v.getBoundingClientRect(),X=x=>Math.round(x-vr.left)+.5,Y=y=>Math.round(y-vr.top)+.5;
   const gone=v.querySelector(':scope>.head.hdgone');
@@ -3569,6 +3573,20 @@ main.content>.view>.head h2{display:inline-block;justify-self:center;width:max-c
   const key=P.map(p=>p.join('|')).join(';')+vr.width+'x'+vr.height;if(key===last&&sv)return;last=key;
   if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','mmsvg');sv.setAttribute('aria-hidden','true');v.prepend(sv)}
   sv.innerHTML=P.map(([d,c,hid])=>'<path d="'+d+'" style="stroke:'+(c||'var(--mml)')+(c?';opacity:.8':'')+(hid?';opacity:0':'')+'"/>').join('')}
+ /* Início: TRILHAS DO CURSO como mapa mental (Rafael 12/12): título num quadro, ramos até cada cartão, na cor dos níveis do cartão */
+ let lastI='';
+ function drawIni(v){const c0=v.querySelector('.hx-link.hxlv');if(!c0)return;const grid=c0.parentElement,sec=grid.closest('section')||grid.parentElement;const h=sec.querySelector('h3,h2');if(!h)return;
+  h.classList.add('mmh');sec.classList.add('mmsec');grid.classList.add('mmgrid');
+  const cs=[...grid.children].filter(c=>c.offsetParent);if(!cs.length)return;const sr=sec.getBoundingClientRect(),X=x=>Math.round(x-sr.left)+.5,Y=y=>Math.round(y-sr.top)+.5;
+  const hb=h.getBoundingClientRect(),rr=cs.map(c=>c.getBoundingClientRect()),top=Math.min(...rr.map(b=>b.top)),fl=rr.map(b=>b.top<top+8),ys=top-16,hx=(hb.left+hb.right)/2;
+  const xs=rr.filter((b,i)=>fl[i]).map(b=>(b.left+b.right)/2);
+  let out='<defs>',P='<path d="M'+X(hx)+' '+Y(hb.bottom)+'V'+Y(ys)+'M'+X(Math.min(...xs,hx))+' '+Y(ys)+'H'+X(Math.max(...xs,hx))+'" style="stroke:var(--mml)"/>';
+  cs.forEach((c,i)=>{if(!fl[i])return;const b=rr[i],x=(b.left+b.right)/2;const col=(getComputedStyle(c).getPropertyValue('--lvg').match(/#[0-9a-fA-F]{3,8}/g)||[]);
+   if(col.length>1){out+='<linearGradient id="mmg'+i+'" x1="0" y1="0" x2="0" y2="1">'+col.map((k,j)=>'<stop offset="'+(j/(col.length-1))+'" stop-color="'+k+'"/>').join('')+'</linearGradient>';
+    P+='<rect x="'+(X(x)-1.5)+'" y="'+Y(ys)+'" width="2" height="'+Math.max(1,Math.round(b.top-ys))+'" fill="url(#mmg'+i+')" opacity=".85"/>'}
+   else P+='<path d="M'+X(x)+' '+Y(ys)+'V'+Y(b.top)+'" style="stroke:'+(col[0]||'var(--mml)')+';opacity:.85"/>'});
+  out+='</defs>'+P;if(out===lastI&&sec.querySelector(':scope>.mmsvg'))return;lastI=out;
+  let sv=sec.querySelector(':scope>.mmsvg');if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','mmsvg');sv.setAttribute('aria-hidden','true');sec.prepend(sv)}sv.innerHTML=out}
  const kick=()=>requestAnimationFrame(draw);
  addEventListener('resize',kick);document.addEventListener('click',()=>setTimeout(kick,60),true);addEventListener('scroll',kick,{passive:true});
  setInterval(draw,700);setTimeout(draw,300)})();
