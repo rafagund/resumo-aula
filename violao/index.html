@@ -3053,7 +3053,7 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
  const au=new Audio();au.preload='none';let curSrc='',host=null;
  const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
  function paint(){document.querySelectorAll('[data-asrc]').forEach(b=>{const on=b.dataset.asrc===curSrc&&!au.paused;b.classList.toggle('on',on);const i=b.querySelector('.ai');if(i)i.innerHTML=on?PA:PI});
-  document.querySelectorAll('.aprog').forEach(pg=>{const act=pg.dataset.for===curSrc;pg.hidden=!act;if(act){pg.querySelector('i').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';pg.querySelector('span').textContent=fmt(au.currentTime)+' / '+fmt(au.duration)}})}
+  document.querySelectorAll('.aprog').forEach(pg=>{const act=pg.dataset.for===curSrc;pg.hidden=!act;if(act){fitPg(pg);pg.querySelector('i').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';pg.querySelector('span').textContent=fmt(au.currentTime)+' / '+fmt(au.duration)}})}
  ['play','pause','timeupdate','loadedmetadata','ended'].forEach(e=>au.addEventListener(e,paint));
  function play(src){if(curSrc===src&&!au.paused){au.pause();return}if(curSrc!==src){curSrc=src;au.src=src}
   if(typeof stop==='function'&&src.indexOf('/fix-')>=0){try{stop()}catch(e){}}au.play().catch(()=>{})}
@@ -3068,6 +3068,10 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
  try{render(cur.id)}catch(e){}
  new MutationObserver(()=>{const v=document.getElementById('v-ritmos');if(v&&v.hidden&&curSrc.indexOf('/apr-')>=0&&!au.paused){/* continua tocando ao trocar de seção? não */au.pause()}}).observe(document.getElementById('v-ritmos')||document.body,{attributes:true,attributeFilter:['hidden']})})();
 
+/* barra e tempo da Fixação com a mesma largura da fileira de botões de cima (Rafael 12/12) */
+function fitPg(pg){const f=pg.closest('.fixbox');if(!f)return;const c=[...f.querySelectorAll('.fxl,.fxc')].filter(x=>x.offsetParent);if(!c.length)return;const tp=c[0].offsetTop,row=c.filter(x=>Math.abs(x.offsetTop-tp)<6);
+ const l=Math.min(...row.map(x=>x.getBoundingClientRect().left)),r=Math.max(...row.map(x=>x.getBoundingClientRect().right));const w=Math.round(r-l)+'px';pg.style.maxWidth='none';pg.style.width=w;pg.style.flex='0 0 '+w;pg.style.margin='0 calc((100% - '+w+') / 2)'}
+addEventListener('resize',()=>document.querySelectorAll('.fixbox .aprog:not([hidden])').forEach(fitPg));
 /* Volume separado nas práticas: Violão e Bateria (Rafael ajusta o equilíbrio conforme o aluno) */
 (function(){const IC='<svg viewBox="0 0 20 20"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7c1.2 1.6 1.2 4.4 0 6M15.4 5c2.2 2.8 2.2 7.2 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
  let pop=null;function close(){if(pop){pop.remove();pop=null;document.removeEventListener('pointerdown',out,true)}}function out(e){if(pop&&!pop.contains(e.target)&&!e.target.closest('.tb-mixb'))close()}
