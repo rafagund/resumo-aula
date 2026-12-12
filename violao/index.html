@@ -3233,9 +3233,10 @@ const YTEX={};
  const w=()=>{if(window.rvAud&&!rvAud._yt){const o=rvAud.render;rvAud.render=id=>{o(id);try{draw(id)}catch(e){}};rvAud._yt=1}};w();setTimeout(()=>{w();go()},0);
  document.addEventListener('click',e=>{if(e.target.closest('#mpick .chip,.tabs [data-tab=ritmos]'))setTimeout(go,60)})})();
 /* Letra de apoio (Rafael, item 5): sílabas embaixo do quadro das setas, fora dele, só com o botão Letra armado; a sílaba da vez acende no andamento */
+/* LETRA[rid] ou LETRA['rid@n'] para o áudio fix-rid-n.mp3 (Baião tem Letra 1 = @2 e Letra 2 = @3) */
 const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-','lo','A-','ma-','re-','lo']};
 (function(){const el=document.createElement('div');el.id='ltrow';el.className='ltrow';el.hidden=true;let key='',lastI=-2;
- function build(r){const L=LETRA[r.id],toks=(r.p||'').trim().split(/\s+/);key=r.id+'|'+r.p;lastI=-2;
+ function build(r,n){const L=LETRA[r.id+'@'+n]||LETRA[r.id],toks=(r.p||'').trim().split(/\s+/);key=r.id+'|'+r.p+'|'+n;lastI=-2;
   if(!L){el.innerHTML='<span class="ltsoon">Letra de apoio em breve</span>';el.classList.add('soon');return}
   el.classList.remove('soon');let k=0;el.innerHTML=toks.map((t,i)=>{const rest=/^[-–]$/.test(t);const w=rest?'':(L[k++]||'');const acc=/>/.test(t);
    return '<span class="lts'+(acc?' acc':'')+(rest?' rest':'')+'" data-i="'+i+'">'+(w?'<b>'+esc(w.replace(/-$/,''))+'</b>'+(/-$/.test(w)?'<i>-</i>':''):'')+'</span>'}).join('')}
@@ -3245,7 +3246,7 @@ const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-',
  function loop(){requestAnimationFrame(loop);const rs=document.getElementById('rstudy');const ch=document.querySelector('#fixbox .fxc.armed');
   const show=!!(rs&&!rs.hidden&&ch&&/Letra/.test(ch.textContent));if(!show){if(!el.hidden)el.hidden=true;return}
   const bar=document.querySelector('#rstudy #bar');if(!bar)return;if(el.previousElementSibling!==bar)bar.after(el);
-  let r;try{r=cur}catch(e){return}if(!r)return;if(key!==r.id+'|'+r.p)build(r);if(el.hidden)el.hidden=false;fit(bar);
+  let r;try{r=cur}catch(e){return}if(!r)return;const fn=(/-(\d+)\.mp3/.exec(ch.dataset.asrc||'')||[])[1]||'2';if(key!==r.id+'|'+r.p+'|'+fn)build(r,fn);if(el.hidden)el.hidden=false;fit(bar);
   const au=window.rvFixAu;let i=-1;const m=au&&!au.paused&&/fix-([a-z]+)-([2-9])\.mp3/.exec(au.src||'');const g=m&&typeof CNTSYNC!=='undefined'&&CNTSYNC[m[1]];
   if(g&&m[1]===r.id){const sub=r.sub||2,n=(r.p||'').trim().split(/\s+/).length,t=au.currentTime,st=Math.max(g.s||0,g.a+g.C*g.P-.15);
    if(t>=st){const pos=(t-g.a)/g.P*sub+.08;i=((Math.floor(pos)%n)+n)%n}}
