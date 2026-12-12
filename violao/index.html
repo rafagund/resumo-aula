@@ -2729,7 +2729,7 @@ function render(){const A=all(),rec=(store.get('trl_rec',[])||[]).map(id=>A.find
  /* perfil do aluno (Rafael 12/12): nível Iniciante, Intermediário ou Avançado. Vem da compra quando a oferta tem nível; senão o aluno escolhe. 3 = professor, vê tudo */
  (()=>{const m=meNv(),a=window.RV_AUTH,em=a&&a.user?a.user():'';if(m.n===3)return '<div class="trme"><b>Seu perfil</b><span>Professor · acesso a todos os níveis</span>'+(em?'<small>'+esc(em)+'</small>':'')+'</div>';
   return '<div class="trme"><b>Seu nível</b>'+window.TRILHAS.slice(0,3).map((L,j)=>'<button type="button" class="trlv'+(m.n===j?' on':'')+'" data-lv="'+j+'" style="--c:'+NVC[j%3]+'"'+(m.fix?' disabled':'')+' aria-pressed="'+(m.n===j)+'">'+esc(L.nv)+'</button>').join('')+'<small>'+(m.fix?'Nível definido pela sua compra.':m.n==null?'Escolha o seu nível para destacar a sua trilha.':'Você pode trocar quando quiser.')+(em?' · '+esc(em):'')+'</small></div>'})()+
- (rec.length?sec('Continue de onde parou','',rec.map(x=>sq(x,x.nv+' · '+x.cat)).join(''),'trcont'):'')+
+ (rec.length?sec('Continuar Estudo','',rec.map(x=>sq(x,x.nv+' · '+x.cat)).join(''),'trcont'):'')+
  /* três colunas verticais, uma por nível (Rafael 12/12) */
  '<div class="trcols">'+window.TRILHAS.map((L,j)=>'<section class="trcol'+(meNv().n===j?' me':'')+'" style="--c:'+NVC[j%3]+'"><div class="hx-h"><div><h3><span class="trnv" style="--n:'+NVC[j%3]+'">'+esc(L.nv)+'</span></h3><p>'+esc(L.d||'')+'</p></div></div><div class="trlist">'+L.itens.map(x=>sq({...x,j},x.cat)).join('')+'</div></section>').join('')+'</div>';
  v.querySelectorAll('.trsc').forEach(upd)}
