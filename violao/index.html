@@ -1445,10 +1445,10 @@ bases:[]},
 tip:'O polegar marca o baixo em todos os tempos, sem parar (tônica e quinta). Os dedos i, m e a pinçam juntos as três cordas agudas nas síncopes. Use acordes com sétima: Am7, Dm7, G7, C7M.',
 songs:['Garota de Ipanema','Chega de Saudade','Corcovado'],
 bases:[['60 BPM','1KTq43wOGAeGHJbDGyKjEGsLs8ftnq-9T'],['70 BPM','1WV0xK0kbjj2tcRsf-c2cBuzO2p-w0L_L'],['80 BPM','1v2x0EHmYImyuG5SjUHefsz1CTv9ItHV7'],['90 BPM','1PGoSx2MwenRUGIrMAiTiIGi5wZ7CJOXX'],['Pasta','F:1A-s6NHas3CFrfNmS5bP7roy9g8GehdAo']]},
-{id:'arpejo4',g:'arp',name:'Arpejo P I M A',lvl:'i',beats:4,bars:1,sub:2,bpm:70,p:'p i m a p i m a',
+{id:'arpejo4',g:'arp',name:'Dedilhado P I M A',lvl:'i',beats:4,bars:1,sub:2,bpm:70,p:'p i m a p i m a',
 tip:'P no baixo do acorde, depois I, M e A em sequência nas cordas 3, 2 e 1. Repita sem pausa, mantendo o mesmo volume em todas as notas. Conte "1 e 2 e 3 e 4 e".',
 songs:[],bases:[]},
-{id:'arpejo3',g:'arp',name:'Arpejo em 3/4',lvl:'i',beats:3,bars:1,sub:2,bpm:70,p:'p i m a m i',
+{id:'arpejo3',g:'arp',name:'Dedilhado em 3/4',lvl:'i',beats:3,bars:1,sub:2,bpm:70,p:'p i m a m i',
 tip:'Compasso 3/4, bom para valsas e guarânias: P no baixo, I M A subindo e M I descendo. Conte "1 e 2 e 3 e".',
 songs:[],bases:[]},
 {id:'dedilhado',g:'arp',name:'Principais Fórmulas',lvl:'i',beats:4,bars:1,sub:2,bpm:70,p:'p i m i a i m i',
@@ -2930,7 +2930,7 @@ const D={
 'Músicas do professor, por ritmo e nível. Escolha o ritmo e toque na música para abrir no Chordify.':"Teacher's chord charts, by rhythm and level. Choose the rhythm and tap a song to open and download the chart.",'Buscar música ou artista':'Search song or artist','Nenhuma música encontrada':'No songs found','O professor ainda vai indicar músicas para este filtro.':'The teacher will still add songs for this filter.','Ebook - Repertório':'Ebook - Repertoire','Cadastrar nova música':'Add new song','Cole o link compartilhado do Drive':'Paste the shared Drive link','Salvar e abrir':'Save and open','Link do Drive':'Drive link','Música':'Song','Artista':'Artist','Nível':'Level','Ritmo':'Rhythm','Cancelar':'Cancel',
 'Violão · Acorde':'Guitar · Chord','No braço':'On the neck','Acorde no braço do violão':'Chord on the guitar neck','Acorde anterior':'Previous chord','Próximo acorde':'Next chord','Tocar o acorde':'Play the chord','Informações':'Information','Estrutura':'Structure','Tipo':'Type','Baixo':'Bass','Digitação':'Fingering','Dificuldade':'Difficulty','Dica':'Tip','Fácil':'Easy','Médio':'Medium','Difícil':'Hard','Tríade maior':'Major triad','Tríade menor':'Minor triad','Tríade diminuta':'Diminished triad','Tríade aumentada':'Augmented triad','Maior com sétima':'Major seventh','Dominante com sétima':'Dominant seventh','Diminuto com sétima':'Diminished seventh','Pressione as cordas perto do traste, com a ponta dos dedos, para um som limpo.':'Press the strings close to the fret with your fingertips for a clean sound.','Não toque':"Don't play",
 'Formas de':'Shapes of','Escolha como fazer este acorde. A escolha fica salva neste aparelho.':'Choose how to play this chord. The choice is saved on this device.','Padrão':'Standard','Aberto':'Open','Toque num acorde da cifra para trocar a forma.':'Tap a chord in the chart to change its shape.','Agora:':'Now:','· Próximo:':'· Next:','Próximo:':'Next:',
-'Arpejo P I M A':'P I M A arpeggio','Arpejo em 3/4':'Arpeggio in 3/4','Principais Fórmulas':'Main patterns','P I M A · 3 padrões':'P I M A · 3 patterns',
+'Dedilhado P I M A':'P I M A fingerpicking','Dedilhado em 3/4':'Fingerpicking in 3/4','Principais Fórmulas':'Main patterns','P I M A · 3 padrões':'P I M A · 3 patterns',
 'P no baixo do acorde, depois I, M e A em sequência nas cordas 3, 2 e 1. Repita sem pausa, mantendo o mesmo volume em todas as notas.':'P on the chord bass, then I, M and A in sequence on strings 3, 2 and 1. Repeat without pausing, keeping the same volume on every note.',
 'Compasso 3/4, bom para valsas e guarânias: P no baixo, I M A subindo e M I descendo. Conte "1 e 2 e 3 e".':'3/4 time, good for waltzes and guaranias: P on the bass, I M A going up and M I coming down. Count "1 & 2 & 3 &".',
 'p = polegar na corda do baixo (6ª, 5ª ou 4ª, conforme o acorde), i = 3ª corda, m = 2ª, a = 1ª. Dedos perto das cordas e som igual em todas as notas.':'p = thumb on the bass string (6th, 5th or 4th, depending on the chord), i = 3rd string, m = 2nd, a = 1st. Fingers close to the strings and even sound on every note.',
@@ -3538,9 +3538,12 @@ h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border
  const isRow=el=>el&&el.offsetParent&&el.querySelectorAll(':scope>.chip,:scope>button,:scope>[role=tab]').length>=1;
  function rowsOf(v){const h=v.querySelector(':scope>.head');if(!h)return [];const hb=h.getBoundingClientRect().bottom;const set=new Set();
   [...v.querySelectorAll('.chip')].forEach(c=>{if(!c.offsetParent||c.closest('.study,.mmno,.trme,.matmenu'))return;const p=c.parentElement;if(p.closest('.head'))return;set.add(p)});
-  let L=[...set].map(p=>({p,t:p.getBoundingClientRect().top})).filter(o=>o.t>hb-4).sort((a,b)=>a.t-b.t);
-  const out=[];let lim=hb+150;for(const o of L){if(o.t>lim)break;out.push(o.p);lim=o.p.getBoundingClientRect().bottom+150-60}
-  return out.slice(0,3)}
+  /* estável: ignora a margem que o próprio mapa adiciona (senão a fileira entra e sai e a página treme) e fileiras ao lado de select/rótulo */
+  const tp=p=>p.getBoundingClientRect().top-(p.classList.contains('mmrow')?30:0);
+  let L=[...set].filter(p=>!p.parentElement.querySelector(':scope>select,:scope>label,:scope>.f')&&!p.closest('.controls')).map(p=>({p,t:tp(p)})).filter(o=>o.t>hb-4).sort((a,b)=>a.t-b.t);
+  const out=[];let lim=hb+150;for(const o of L){if(o.t>lim)break;out.push(o.p);lim=o.p.getBoundingClientRect().bottom+90}
+  [...v.querySelectorAll('.mmrow')].forEach(r=>{if(r.offsetParent&&!out.includes(r))out.push(r)});
+  return out.sort((a,b)=>tp(a)-tp(b)).slice(0,3)}
  function colorOf(c){if(c.dataset.lv!=null&&c.dataset.lv!=='')return NV[(+c.dataset.lv)%3];
   const m=/r=([a-z]+)/.exec(c.dataset.r?'r='+c.dataset.r:'');if(m){const j=lvOfR(m[1]);if(j>=0)return NV[j%3]}
   if(c.closest('#mpick')){const id=c.dataset.id||c.dataset.rid||'';const j=lvOfR(id);if(j>=0)return NV[j%3]}
@@ -3560,6 +3563,8 @@ h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border
   const P=[];const hb=h2.getBoundingClientRect();let px=(hb.left+hb.right)/2,py=hb.bottom;
   const G=[];rows.forEach(r=>{const b=r.getBoundingClientRect(),g=G.find(g=>g.some(o=>{const q=o.getBoundingClientRect();return b.top<q.bottom-4&&b.bottom>q.top+4}));if(g)g.push(r);else G.push([r])});
   for(const grp of G){const cs=grp.flatMap(r=>[...r.querySelectorAll(':scope>.chip,:scope>button,:scope>[role=tab]')].filter(c=>c.offsetParent));if(!cs.length)continue;
+   if(grp.length===1){const r=grp[0],sh=parseFloat(r.dataset.mmsh||0);let best=null;cs.forEach(c=>{const b=c.getBoundingClientRect();if(b.left-sh<=px&&b.right-sh>=px){best=(b.left+b.right)/2-sh}});
+    const d=best==null?0:Math.round(px-best);const nd=Math.abs(d)<=90?d:0;if(nd!==sh){r.dataset.mmsh=nd;r.style.translate=nd?nd+'px 0':''}}
    const rr=cs.map(c=>c.getBoundingClientRect());const top=Math.min(...rr.map(b=>b.top));const ft=new Map();cs.forEach((c,i)=>{const k=c.parentElement;ft.set(k,Math.min(ft.has(k)?ft.get(k):1e9,rr[i].top))});
    const fl=i=>rr[i].top<ft.get(cs[i].parentElement)+8;
    const ys=top-14;P.push([seg(px,py,ys),null,gone&&py===hb.bottom]);
