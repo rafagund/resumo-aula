@@ -70,7 +70,8 @@ export default {
       if (nivel != null) {
         let at = {};
         try { at = JSON.parse(user.customAttributes || '{}'); } catch (e) {}
-        if (at.nivel == null || nivel > at.nivel) { at.nivel = nivel; mud.customAttributes = JSON.stringify(at); }
+        // a compra mais recente manda: troca de plano para cima ou para baixo muda o nível
+        if (at.nivel !== nivel) { at.nivel = nivel; mud.customAttributes = JSON.stringify(at); }
       }
       if (Object.keys(mud).length > 1) await fb.atualizar(mud);
       if (user.disabled) await enviarEmailSenha(env, email);

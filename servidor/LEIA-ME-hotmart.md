@@ -37,11 +37,23 @@ O servidor é o arquivo `hotmart-worker.js`, rodando grátis na Cloudflare (onde
 ## 5. Testar de verdade
 Faça uma compra com um cupom de 100% (ou o menor preço) com outro e-mail seu. Em 1 minuto chega o e-mail "crie sua senha", e o aluno aparece em Firebase → Authentication → Usuários. Reembolse e confira que ele fica **Desativado**.
 
-## Níveis (opcional)
-O app tem "Seu nível" em Trilhas. Sem nada configurado, o aluno escolhe. Se cada nível for uma oferta diferente na Hotmart, crie a variável `NIVEIS` no Worker, por exemplo:
-`{"codigoOfertaIniciante":0,"codigoOfertaIntermediario":1,"codigoOfertaAvancado":2,"codigoOfertaProfessor":3}`
-(0 Iniciante, 1 Intermediário, 2 Avançado, 3 Professor). Pode usar o ID do produto no lugar do código da oferta. Aí o nível vem da compra e o aluno não troca.
-Hoje o nível só destaca a trilha do aluno; não bloqueia conteúdo dos outros níveis.
+## Níveis (planos mensais)
+Plano do aluno por nível, R$ 10 a mais a cada nível:
+
+| Nível | Preço | Número em NIVEIS |
+|---|---|---|
+| Iniciante | R$ 47/mês | 0 |
+| Intermediário | R$ 57/mês | 1 |
+| Avançado | R$ 67/mês | 2 |
+| Professor (opcional) | a definir | 3 |
+
+1. Na Hotmart, no produto Everfinger (assinatura mensal), crie uma **oferta** para cada nível com esses preços. Cada oferta tem um **código** (aparece no link de checkout, depois de `off=`).
+2. No Worker, crie a variável `NIVEIS` (Texto) com os códigos, por exemplo:
+   `{"abc123":0,"def456":1,"ghi789":2}`
+3. Pronto: quem compra recebe o nível da oferta. Se trocar de plano, vale o da compra mais recente. Cada renovação mensal aprovada mantém o acesso; cancelamento da assinatura desativa a conta.
+4. Os botões da página de vendas apontam para o link de cada oferta.
+
+Sem `NIVEIS`, o aluno escolhe o nível sozinho em Trilhas.
 
 ## Se algo falhar
 Worker → **Logs** (Observabilidade) mostra cada aviso da Hotmart. Quando o servidor dá erro, a Hotmart tenta de novo sozinha. Em último caso, crie o aluno à mão como antes.
