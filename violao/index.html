@@ -3233,7 +3233,7 @@ const YTEX={};
  const w=()=>{if(window.rvAud&&!rvAud._yt){const o=rvAud.render;rvAud.render=id=>{o(id);try{draw(id)}catch(e){}};rvAud._yt=1}};w();setTimeout(()=>{w();go()},0);
  document.addEventListener('click',e=>{if(e.target.closest('#mpick .chip,.tabs [data-tab=ritmos]'))setTimeout(go,60)})})();
 /* Letra de apoio (Rafael, item 5): sílabas embaixo do quadro das setas, fora dele, só com o botão Letra armado; a sílaba da vez acende no andamento */
-const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-','lo','Bri-','ga-','dei-','ro']};
+const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-','lo','A-','ma-','re-','lo']};
 (function(){const el=document.createElement('div');el.id='ltrow';el.className='ltrow';el.hidden=true;let key='',lastI=-2;
  function build(r){const L=LETRA[r.id],toks=(r.p||'').trim().split(/\s+/);key=r.id+'|'+r.p;lastI=-2;
   if(!L){el.innerHTML='<span class="ltsoon">Letra de apoio em breve</span>';el.classList.add('soon');return}
