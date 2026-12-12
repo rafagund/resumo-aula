@@ -3239,7 +3239,7 @@ function fxPick(rid,n,t){const r0=rid==='pop'?'rock':rid,L=[fxGrid(rid,n,0)].con
   if(lastEl)lastEl.classList.remove('cnton');if(!el)return;void el.offsetWidth;el.classList.add('cnton');lastEl=el}
  requestAnimationFrame(loop)})();
 /* Exemplos no YouTube por ritmo (item 4): músicas do Repertório (apostila primeiro, depois Iniciante); YTEX[rid] = [{t,a,url}] fixa vídeos escolhidos pelo professor */
-const YTEX={fox:[null,null,{t:'Dias Melhores',a:'Jota Quest'}],balada:[{t:'Ele é Exaltado',a:''},{t:'Pós',a:'Felipe & Rodrigo'},null],pop:[null,{t:'As It Was',a:'Harry Styles'},null]};/* null = escolha automática */
+const YTEX={fox:[null,null,{t:'Dias Melhores',a:'Jota Quest'}],balada:[{t:'Ele é Exaltado',a:''},{t:'Pós',a:'Felipe Rodrigues'},null],pop:[null,{t:'As It Was',a:'Harry Styles'},null]};/* null = escolha automática */
 const YTX={reggae:[{t:'O Nosso Santo Bateu',a:'Matheus & Kauan'}]};/* exemplos do YouTube a mais, depois dos áudios da Apreciação */
 (function(){const YI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#e0262b"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/></svg>';
  const yq=m=>'https://www.youtube.com/results?search_query='+encodeURIComponent((m.t.replace(/\s*\((vers[aã]o\s*\d+|facilitado)\)\s*/i,' ')+' '+(m.a&&!/Tradicional|Folclore/.test(m.a)?m.a:'')).replace(/\s+/g,' ').trim());
