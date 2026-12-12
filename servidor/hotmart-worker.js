@@ -1,0 +1,146 @@
+/*
+ * Everfinger · recebe o Webhook da Hotmart e libera ou bloqueia o acesso do aluno no Firebase.
+ * Roda como um Cloudflare Worker (grátis). Cole este arquivo inteiro no editor do Worker.
+ *
+ * Compra aprovada  -> cria a conta (ou reativa) e manda o e-mail "crie sua senha".
+ * Cancelamento, reembolso, pedido de reembolso, chargeback -> desativa a conta (o app volta para a tela de login).
+ *
+ * Variáveis do Worker (Settings > Variables and Secrets):
+ *   HOTTOK            (segredo) o código hottok da tela de Webhook da Hotmart
+ *   FIREBASE_SA       (segredo) o conteúdo inteiro do arquivo .json da conta de serviço do Firebase
+ *   FIREBASE_API_KEY  (texto)   a chave pública do app: AIzaSyCBU6eeAyDri59c18ah2VB11V1NNh-U-jw
+ *   PRODUTOS          (texto, opcional) IDs dos produtos Hotmart do Everfinger, separados por vírgula.
+ *                     Vazio = aceita qualquer produto que o Webhook enviar.
+ *   NIVEIS            (texto, opcional) liga uma oferta ou produto a um nível, por exemplo
+ *                     {"abc123":0,"def456":1,"ghi789":2,"prof01":3}
+ *                     0 Iniciante, 1 Intermediário, 2 Avançado, 3 Professor (vê tudo).
+ */
+
+const LIBERA = new Set(['PURCHASE_APPROVED', 'PURCHASE_COMPLETE']);
+const BLOQUEIA = new Set(['PURCHASE_CANCELED', 'PURCHASE_REFUNDED', 'PURCHASE_CHARGEBACK', 'PURCHASE_PROTEST', 'SUBSCRIPTION_CANCELLATION']);
+const IT = 'https://identitytoolkit.googleapis.com/v1/';
+
+export default {
+  async fetch(req, env) {
+    if (req.method === 'GET') return new Response('Everfinger webhook ativo.');
+    if (req.method !== 'POST') return new Response('Método não aceito', { status: 405 });
+
+    let ev;
+    try { ev = await req.json(); } catch (e) { return new Response('JSON inválido', { status: 400 }); }
+
+    const hottok = req.headers.get('x-hotmart-hottok') || ev.hottok || '';
+    if (!env.HOTTOK || hottok !== env.HOTTOK) return new Response('hottok inválido', { status: 401 });
+
+    const nome = ev.event || '';
+    const d = ev.data || {};
+    const email = String((d.buyer && d.buyer.email) || (d.subscriber && d.subscriber.email) || (d.user && d.user.email) || '').trim().toLowerCase();
+    const produto = String((d.product && d.product.id) || '');
+    const oferta = String((d.purchase && d.purchase.offer && d.purchase.offer.code) || '');
+
+    if (!LIBERA.has(nome) && !BLOQUEIA.has(nome)) return ok('ignorado: ' + nome);
+    if (!email) return ok('sem e-mail');
+    if (/@example\.(com|org)$/.test(email)) return ok('teste da Hotmart recebido: ' + nome);
+    const lista = String(env.PRODUTOS || '').split(',').map(s => s.trim()).filter(Boolean);
+    if (lista.length && produto && !lista.includes(produto)) return ok('outro produto: ' + produto);
+
+    try {
+      const sa = JSON.parse(env.FIREBASE_SA);
+      const fb = await firebase(sa);
+      const user = await fb.buscar(email);
+
+      if (BLOQUEIA.has(nome)) {
+        if (user && !user.disabled) await fb.atualizar({ localId: user.localId, disableUser: true });
+        return ok('bloqueado: ' + email);
+      }
+
+      let niveis = {};
+      try { niveis = JSON.parse(env.NIVEIS || '{}'); } catch (e) {}
+      const nivel = oferta in niveis ? niveis[oferta] : produto in niveis ? niveis[produto] : null;
+      const nomeAluno = (d.buyer && d.buyer.name) || '';
+
+      if (!user) {
+        const novo = await fb.criar({ email, password: senhaAleatoria(), displayName: nomeAluno || undefined, emailVerified: true });
+        if (nivel != null) await fb.atualizar({ localId: novo.localId, customAttributes: JSON.stringify({ nivel }) });
+        await enviarEmailSenha(env, email);
+        return ok('criado: ' + email);
+      }
+
+      const mud = { localId: user.localId };
+      if (user.disabled) mud.disableUser = false;
+      if (nivel != null) {
+        let at = {};
+        try { at = JSON.parse(user.customAttributes || '{}'); } catch (e) {}
+        // a compra mais recente manda: troca de plano para cima ou para baixo muda o nível
+        if (at.nivel !== nivel) { at.nivel = nivel; mud.customAttributes = JSON.stringify(at); }
+      }
+      if (Object.keys(mud).length > 1) await fb.atualizar(mud);
+      if (user.disabled) await enviarEmailSenha(env, email);
+      return ok('liberado: ' + email);
+    } catch (e) {
+      // 500 faz a Hotmart tentar de novo mais tarde.
+      return new Response('erro: ' + e.message, { status: 500 });
+    }
+  },
+};
+
+function ok(t) { return new Response(t, { status: 200 }); }
+
+function senhaAleatoria() {
+  const b = new Uint8Array(24); crypto.getRandomValues(b);
+  return b64u(b);
+}
+
+async function enviarEmailSenha(env, email) {
+  const r = await fetch(IT + 'accounts:sendOobCode?key=' + env.FIREBASE_API_KEY, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Referer: 'https://noteyou.com.br/violao/' },
+    body: JSON.stringify({ requestType: 'PASSWORD_RESET', email }),
+  });
+  if (!r.ok) throw new Error('e-mail de senha: ' + (await r.text()));
+}
+
+async function firebase(sa) {
+  const tk = await tokenGoogle(sa);
+  const base = IT + 'projects/' + sa.project_id + '/accounts';
+  const call = async (url, body) => {
+    const r = await fetch(url, { method: 'POST', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((j.error && j.error.message) || ('HTTP ' + r.status));
+    return j;
+  };
+  return {
+    async buscar(email) { const j = await call(base + ':lookup', { email: [email] }); return (j.users && j.users[0]) || null; },
+    criar: body => call(base, body),
+    atualizar: body => call(base + ':update', body),
+  };
+}
+
+async function tokenGoogle(sa) {
+  const agora = Math.floor(Date.now() / 1000);
+  const enc = o => b64u(new TextEncoder().encode(JSON.stringify(o)));
+  const cab = enc({ alg: 'RS256', typ: 'JWT' });
+  const corpo = enc({
+    iss: sa.client_email,
+    scope: 'https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/identitytoolkit',
+    aud: 'https://oauth2.googleapis.com/token',
+    iat: agora, exp: agora + 3600,
+  });
+  const pem = sa.private_key.replace(/-----[^-]+-----/g, '').replace(/\s/g, '');
+  const chave = await crypto.subtle.importKey('pkcs8', Uint8Array.from(atob(pem), c => c.charCodeAt(0)),
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
+  const ass = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', chave, new TextEncoder().encode(cab + '.' + corpo));
+  const jwt = cab + '.' + corpo + '.' + b64u(new Uint8Array(ass));
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer&assertion=' + jwt,
+  });
+  const j = await r.json();
+  if (!j.access_token) throw new Error('token Google: ' + JSON.stringify(j));
+  return j.access_token;
+}
+
+function b64u(bytes) {
+  let s = ''; for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
