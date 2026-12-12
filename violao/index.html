@@ -3525,6 +3525,9 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 main.content>.view{position:relative}
 main.content>.view>.head h2{display:inline-block;justify-self:center;width:max-content;max-width:100%;padding:.16em .62em .2em;border:1px solid var(--mml);border-radius:999px;background:var(--side,#141414);position:relative;z-index:1}
 .mmrow{margin-top:30px!important;position:relative;z-index:1}
+.mmf{display:flex!important;flex-direction:column;align-items:center;width:100%;gap:0!important}.mmf>.mmrow{justify-content:center!important}
+.mmf>span.mmlab{display:inline-block;margin-top:30px;padding:7px 22px;border:1px solid var(--mml);border-radius:999px;background:var(--side,#141414);color:var(--fg);font-size:15px;font-weight:600;position:relative;z-index:1}
+.controls:has(>.mmf){justify-content:center;width:100%}
 .mmsvg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 .mmrow{justify-content:center!important;justify-self:center!important}#v-repertorio>.mmsvg{z-index:13}.app .view .mmpar.mmpar,.mmpar{justify-items:center!important;justify-content:center!important;justify-self:stretch!important;width:auto!important}
 .mmsvg path{fill:none;stroke-width:2;stroke-linecap:round}
@@ -3540,7 +3543,8 @@ h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border
   [...v.querySelectorAll('.chip')].forEach(c=>{if(!c.offsetParent||c.closest('.study,.mmno,.trme,.matmenu'))return;const p=c.parentElement;if(p.closest('.head'))return;set.add(p)});
   /* estável: ignora a margem que o próprio mapa adiciona (senão a fileira entra e sai e a página treme) e fileiras ao lado de select/rótulo */
   const tp=p=>p.getBoundingClientRect().top-(p.classList.contains('mmrow')?30:0);
-  let L=[...set].filter(p=>!p.parentElement.querySelector(':scope>select,:scope>label,:scope>.f')&&!p.closest('.controls')).map(p=>({p,t:tp(p)})).filter(o=>o.t>hb-4).sort((a,b)=>a.t-b.t);
+  const labOk=p=>{const pa=p.parentElement;return pa.classList.contains('f')&&!pa.querySelector('select,input')&&[...pa.children].length===2&&pa.firstElementChild.tagName==='SPAN'};
+  let L=[...set].filter(p=>labOk(p)||(!p.parentElement.querySelector(':scope>select,:scope>label,:scope>.f')&&!p.closest('.controls'))).map(p=>({p,t:tp(p)})).filter(o=>o.t>hb-4).sort((a,b)=>a.t-b.t);
   const out=[];let lim=hb+150;for(const o of L){if(o.t>lim)break;out.push(o.p);lim=o.p.getBoundingClientRect().bottom+90}
   [...v.querySelectorAll('.mmrow')].forEach(r=>{if(r.offsetParent&&!out.includes(r))out.push(r)});
   return out.sort((a,b)=>tp(a)-tp(b)).slice(0,3)}
@@ -3567,7 +3571,9 @@ h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border
     const d=best==null?0:Math.round(px-best);const nd=Math.abs(d)<=90?d:0;if(nd!==sh){r.dataset.mmsh=nd;r.style.translate=nd?nd+'px 0':''}}
    const rr=cs.map(c=>c.getBoundingClientRect());const top=Math.min(...rr.map(b=>b.top));const ft=new Map();cs.forEach((c,i)=>{const k=c.parentElement;ft.set(k,Math.min(ft.has(k)?ft.get(k):1e9,rr[i].top))});
    const fl=i=>rr[i].top<ft.get(cs[i].parentElement)+8;
-   const ys=top-14;P.push([seg(px,py,ys),null,gone&&py===hb.bottom]);
+   const lab=grp.length===1&&grp[0].parentElement.classList.contains('f')?grp[0].previousElementSibling:null;
+   if(lab&&lab.tagName==='SPAN'){lab.classList.add('mmlab');grp[0].parentElement.classList.add('mmf');const lb=lab.getBoundingClientRect();P.push([seg(px,py,lb.top),null,gone&&py===hb.bottom]);px=(lb.left+lb.right)/2;py=lb.bottom}
+   const ys=top-14;P.push([seg(px,py,ys),null,gone&&py===hb.bottom&&!lab]);
    const xs=cs.map((c,i)=>fl(i)?(rr[i].left+rr[i].right)/2:null).filter(x=>x!=null);P.push(['M'+X(Math.min(...xs,px))+' '+Y(ys)+'H'+X(Math.max(...xs,px)),null]);
    cs.forEach((c,i)=>{const b=rr[i];if(!fl(i))return;P.push(['M'+X((b.left+b.right)/2)+' '+Y(ys)+'V'+Y(b.top),colorOf(c)])});
    const pi=cs.findIndex(c=>c.getAttribute('aria-pressed')==='true'||c.getAttribute('aria-selected')==='true'||c.classList.contains('on'));
