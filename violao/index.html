@@ -3208,6 +3208,27 @@ const CNTSYNC={rock:{a:3.4190,P:.85716,C:4,k:1,s:6.6},funk:{a:3.1896,P:.80003,C:
   const sl=[...document.querySelectorAll('#bar .slot')].filter(x=>{const c=x.querySelector('.cnt');return c&&c.classList.contains('b')});const el=sl[num];
   if(lastEl)lastEl.classList.remove('cnton');if(!el)return;void el.offsetWidth;el.classList.add('cnton');lastEl=el}
  requestAnimationFrame(loop)})();
+/* Letra de apoio (Rafael, item 5): sílabas embaixo do quadro das setas, fora dele, só com o botão Letra armado; a sílaba da vez acende no andamento */
+const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-','lo','Bri-','ga-','dei-','ro']};
+(function(){const el=document.createElement('div');el.id='ltrow';el.className='ltrow';el.hidden=true;let key='',lastI=-2;
+ function build(r){const L=LETRA[r.id],toks=(r.p||'').trim().split(/\s+/);key=r.id+'|'+r.p;lastI=-2;
+  if(!L){el.innerHTML='<span class="ltsoon">Letra de apoio em breve</span>';el.classList.add('soon');return}
+  el.classList.remove('soon');let k=0;el.innerHTML=toks.map((t,i)=>{const rest=/^[-–]$/.test(t);const w=rest?'':(L[k++]||'');const acc=/>/.test(t);
+   return '<span class="lts'+(acc?' acc':'')+(rest?' rest':'')+'" data-i="'+i+'">'+(w?'<b>'+esc(w.replace(/-$/,''))+'</b>'+(/-$/.test(w)?'<i>-</i>':''):'')+'</span>'}).join('')}
+ function fit(bar){const cs=getComputedStyle(bar);if(el.classList.contains('soon')){el.style.gridTemplateColumns='';el.style.width='';return}
+  el.style.gridTemplateColumns=cs.gridTemplateColumns;el.style.columnGap=cs.columnGap;el.style.width=bar.getBoundingClientRect().width+'px'}
+ function setOn(i){if(i===lastI)return;lastI=i;el.querySelectorAll('.lts').forEach(s=>{const n=+s.dataset.i;s.classList.toggle('on',n===i);s.classList.toggle('past',i>=0&&n<i)})}
+ function loop(){requestAnimationFrame(loop);const rs=document.getElementById('rstudy');const ch=document.querySelector('#fixbox .fxc.armed');
+  const show=!!(rs&&!rs.hidden&&ch&&/Letra/.test(ch.textContent));if(!show){if(!el.hidden)el.hidden=true;return}
+  const bar=document.querySelector('#rstudy #bar');if(!bar)return;if(el.previousElementSibling!==bar)bar.after(el);
+  let r;try{r=cur}catch(e){return}if(!r)return;if(key!==r.id+'|'+r.p)build(r);if(el.hidden)el.hidden=false;fit(bar);
+  const au=window.rvFixAu;let i=-1;const m=au&&!au.paused&&/fix-([a-z]+)-([2-9])\.mp3/.exec(au.src||'');const g=m&&typeof CNTSYNC!=='undefined'&&CNTSYNC[m[1]];
+  if(g&&m[1]===r.id){const sub=r.sub||2,n=(r.p||'').trim().split(/\s+/).length,t=au.currentTime,st=Math.max(g.s||0,g.a+g.C*g.P-.15);
+   if(t>=st){const pos=(t-g.a)/g.P*sub+.08;i=((Math.floor(pos)%n)+n)%n}}
+  if(i>=0){const sp=el.querySelectorAll('.lts');while(i>0&&sp[i]&&sp[i].classList.contains('rest'))i--}
+  else{const on=bar.querySelector('.slot.on');if(on)i=[...bar.querySelectorAll('.slot')].indexOf(on)}
+  setOn(i)}
+ requestAnimationFrame(loop)})();
 /* Volume separado nas práticas: Violão e Bateria (Rafael ajusta o equilíbrio conforme o aluno) */
 (function(){const IC='<svg viewBox="0 0 20 20"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7c1.2 1.6 1.2 4.4 0 6M15.4 5c2.2 2.8 2.2 7.2 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
  let pop=null;function close(){if(pop){pop.remove();pop=null;document.removeEventListener('pointerdown',out,true)}}function out(e){if(pop&&!pop.contains(e.target)&&!e.target.closest('.tb-mixb'))close()}
@@ -3614,6 +3635,15 @@ h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border
  addEventListener('resize',kick);document.addEventListener('click',()=>setTimeout(kick,60),true);addEventListener('scroll',kick,{passive:true});
  setInterval(draw,700);setTimeout(draw,300)})();
 </script>
+<style id="letra">.ltrow{display:grid;justify-items:center;align-items:start;margin:clamp(4px,1vh,12px) auto 0;min-height:clamp(34px,5vh,52px)}
+.ltrow.soon{display:flex;justify-content:center}.ltrow .ltsoon{font:500 15px Inter,system-ui,sans-serif;color:var(--muted)}
+.ltrow .lts{font:700 clamp(18px,2.3vw,34px)/1.1 Inter,system-ui,sans-serif;color:#cfcfcf;white-space:nowrap;transition:transform .14s ease,color .14s ease,opacity .2s,text-shadow .14s;transform-origin:50% 60%}
+.ltrow .lts i{font-style:normal;opacity:.45;margin-left:.08em}
+.ltrow .lts b{font-weight:inherit}.ltrow .lts.acc{color:#fff}.ltrow .lts.acc b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.ltrow .lts.past{opacity:.55}
+.ltrow .lts.on{color:#f5c542;transform:scale(1.28);text-shadow:0 0 18px rgba(245,197,66,.45);opacity:1}
+html[data-ui=light] .ltrow .lts{color:#444}html[data-ui=light] .ltrow .lts.acc{color:#111}
+</style>
 <style id="dedone">/* Dedilhado numa tela: título, mapa, conteúdo e Praticar (Rafael, item 7) */
 @media(min-width:901px){html[data-vt=arpejo] #v-ritmos #stage{margin-top:clamp(8px,1.6vh,18px)!important;padding-top:clamp(6px,1.2vh,14px)!important;padding-bottom:0!important}
 html[data-vt=arpejo] #v-ritmos #stage>#bar{padding-top:4px!important;padding-bottom:0!important}
