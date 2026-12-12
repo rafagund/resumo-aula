@@ -498,7 +498,7 @@ html[data-dock=right] #cview:not([data-mode=prac]){right:var(--sw)}
 #v-trilhas .trar[hidden]{display:none}
 #v-trilhas .trq{flex:none;scroll-snap-align:start;width:clamp(220px,17vw,280px);align-items:flex-start;height:150px;padding:16px 16px 16px 18px;transition:transform .2s ease,border-color .2s,background .2s;position:relative}
 #v-trilhas .trq>span{display:grid;align-content:start;gap:0}
-#v-trilhas .trq .trg{font-style:normal;display:block;font:700 13px Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--c);margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-trilhas .trq{border-left:3px solid var(--c)!important}#v-trilhas .trq::after{color:var(--c)}#v-trilhas .trq .trg{font-style:normal;display:block;font:700 13px Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--c);margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #v-trilhas .trq::after{align-self:center}
 #v-trilhas .trq .trmore{position:absolute;inset:1px;max-height:none;margin:0;padding:14px 16px;align-content:center;gap:8px;background:#0d0d0c;border-radius:inherit;transition:opacity .2s}#v-trilhas .trq .trmore b{font:600 14.5px Inter,system-ui,sans-serif;color:var(--fg)}#v-trilhas .trq .trmore span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}html[data-ui=light] #v-trilhas .trq .trmore{background:#000}
 #v-trilhas .trq .trmore span{font-size:12.5px;color:var(--muted)}
@@ -1138,7 +1138,7 @@ main select.tb-bv,.study select.tb-bv{background:none!important;border:0!importa
 @keyframes scrp1{0%{opacity:1;box-shadow:inset 0 0 0 5px rgba(245,197,66,.95),inset 0 0 90px 18px rgba(245,197,66,.45)}100%{opacity:0}}
 /* o mesmo brilho da moldura, dentro do quadradinho da seta/polegar que está tocando (Rafael 12/12) */
 .slot.on::after{content:"";position:absolute;inset:3px;border-radius:6px;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 3px rgba(245,197,66,.85),inset 0 0 40px 6px rgba(245,197,66,.35);animation:slfx .45s ease-out}
-#bar .slot.on:first-child::after{animation:slfx1 .6s ease-out}.slot.rest.on::after{display:none}
+#bar .slot.on:first-child::after{animation:slfx1 .6s ease-out}.slot.rest.on::after{display:none}.slot.cnton::after{content:"";position:absolute;inset:3px;border-radius:6px;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 3px rgba(245,197,66,.85),inset 0 0 40px 6px rgba(245,197,66,.35);animation:slfx .55s ease-out}.slot.cnton .cnt{color:#f5c542}
 @keyframes slfx{0%{opacity:.75}100%{opacity:0}}
 @keyframes slfx1{0%{opacity:1;box-shadow:inset 0 0 0 4px rgba(245,197,66,.95),inset 0 0 60px 10px rgba(245,197,66,.45)}100%{opacity:0}}
 
@@ -2694,7 +2694,7 @@ window.TRILHAS=[
  {id:'rep-a',cat:'Repertório',t:'Músicas do nível Avançado',d:'Músicas com tétrades, ritmos avançados e transposição.',g:'♫',tab:'repertorio'}]}];
 (function(){const nav=document.querySelector('.tabs'),main=document.querySelector('main.content');if(!nav||!main)return;
 const CC={Acordes:'#dcc49c',Ritmos:'#e0646c',Escalas:'#3ddc84',Ferramentas:'#9fb4c7',Repertório:'#c79fd8',Pestanas:'#e0a15a',Dedilhado:'#e07f9a',CAGED:'#dcc49c',Harmonia:'#7fc4c4'};
-const NVC=['#3ddc84','#dcc49c','#e0646c'];
+const NVC=['#3ddc84','#f5c542','#e0646c'];/* uma cor bem diferente por nível (Rafael 12/12): verde, amarelo, vermelho */
 const b=document.createElement('button');b.setAttribute('role','tab');b.dataset.tab='trilhas';b.title='Trilhas';b.setAttribute('aria-selected','false');
 b.innerHTML='<svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="5" height="16" rx="1.4"/><rect x="10" y="4" width="5" height="16" rx="1.4"/><path d="M17.5 5.2l3 .8-3.6 14-3-.8"/></svg><span class="tl">Trilhas</span>';
 {const q=nav.querySelector('[data-tab=inicio]');if(q)q.after(b);else nav.prepend(b)}
@@ -2704,11 +2704,11 @@ const poster=x=>{const c=CC[x.cat]||'#dcc49c';return '<button class="trc" data-i
 const row=(h,p,cards,cls)=>'<section class="trrow'+(cls?' '+cls:'')+'"><div class="hx-h"><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div><div class="trwrap"><button class="trar l" aria-label="Voltar" hidden>‹</button><div class="trsc">'+cards+'</div><button class="trar r" aria-label="Avançar">›</button></div></section>';
 function render(){const A=all(),rec=(store.get('trl_rec',[])||[]).map(id=>A.find(x=>x.id===id)).filter(Boolean);
  /* mescla (Rafael 12/12): fileiras que deslizam como nos pôsteres, com a fonte e o formato dos quadradinhos do Início */
- const sq=(x,sub)=>'<button class="hx-link trq" data-id="'+esc(x.id)+'" style="--c:'+(CC[x.cat]||'#dcc49c')+'"><span><em class="trg">'+esc(x.g||'')+'</em>'+esc(x.t)+'<small>'+esc(sub)+'</small><span class="trmore"><b>'+esc(x.t)+'</b><span>'+esc(x.d||'')+'</span><em>Acessar <svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></em></span></span></button>';
+ const sq=(x,sub)=>'<button class="hx-link trq" data-id="'+esc(x.id)+'" style="--c:'+NVC[(x.j||0)%3]+'"><span><em class="trg">'+esc(x.g||'')+'</em>'+esc(x.t)+'<small>'+esc(sub)+'</small><span class="trmore"><b>'+esc(x.t)+'</b><span>'+esc(x.d||'')+'</span><em>Acessar <svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></em></span></span></button>';
  const sec=(h,p,cards,cls)=>'<section class="hx-sec trrow'+(cls?' '+cls:'')+'"><div class="hx-h"><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div><div class="trwrap"><button class="trar l" aria-label="Voltar" hidden>‹</button><div class="trsc">'+cards+'</div><button class="trar r" aria-label="Avançar">›</button></div></section>';
  v.innerHTML='<div class="head"><div style="display:grid;gap:8px"><div class="eyb">Seu espaço</div><h2>Trilhas</h2><p class="hdesc">Escolha o seu nível e siga a trilha: cada etapa abre o conteúdo certo do curso.</p></div></div>'+
  (rec.length?sec('Continue de onde parou','',rec.map(x=>sq(x,x.nv+' · '+x.cat)).join(''),'trcont'):'')+
- window.TRILHAS.map((L,j)=>sec('<span class="trnv" style="--n:'+NVC[j%3]+'">'+esc(L.nv)+'</span>',esc(L.d||''),L.itens.map(x=>sq(x,x.cat)).join(''))).join('');
+ window.TRILHAS.map((L,j)=>sec('<span class="trnv" style="--n:'+NVC[j%3]+'">'+esc(L.nv)+'</span>',esc(L.d||''),L.itens.map(x=>sq({...x,j},x.cat)).join(''))).join('');
  v.querySelectorAll('.trsc').forEach(upd)}
 function upd(sc){const w=sc.parentElement;w.querySelector('.trar.l').hidden=sc.scrollLeft<8;w.querySelector('.trar.r').hidden=sc.scrollLeft>=sc.scrollWidth-sc.clientWidth-8}
 v.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('trsc'))upd(e.target)},true);
@@ -3061,7 +3061,7 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
 (function(){const APR={valsa:['Exemplo 1','Exemplo 2','Exemplo 3'],country:['Exemplo 1','Exemplo 2','Exemplo 3'],guarania:['Exemplo 1','Exemplo 2','Exemplo 3'],reggae:['Exemplo 1','Exemplo 2','Exemplo 3']};
  const FIX={country:['Contagem','Letra'],valsa:['Contagem','Letra'],guarania:['Contagem','Letra'],rock:['Contagem','Letra'],funk:['Contagem','Letra'],reggae:['Contagem','Letra'],balada:['Contagem','Letra'],baiao:['Contagem','Letra 1','Letra 2']};
  const PI='<svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>',PA='<svg viewBox="0 0 20 20"><path d="M5 4h4v12H5zM11 4h4v12h-4z" fill="currentColor"/></svg>';
- const au=new Audio();au.preload='none';let curSrc='',host=null;
+ const au=new Audio();window.rvFixAu=au;au.preload='none';let curSrc='',host=null;
  const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
  function paint(){document.querySelectorAll('[data-asrc]').forEach(b=>{const on=b.dataset.asrc===curSrc&&!au.paused;b.classList.toggle('on',on);const i=b.querySelector('.ai');if(i)i.innerHTML=on?PA:PI});
   document.querySelectorAll('.aprog').forEach(pg=>{const act=pg.dataset.for===curSrc;pg.hidden=!act;if(act){fitPg(pg);pg.querySelector('i').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';pg.querySelector('span').textContent=fmt(au.currentTime)+' / '+fmt(au.duration)}})}
@@ -3083,6 +3083,18 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
 function fitPg(pg){const f=pg.closest('.fixbox');if(!f)return;const c=[...f.querySelectorAll('.fxl,.fxc')].filter(x=>x.offsetParent);if(!c.length)return;const tp=c[0].offsetTop,row=c.filter(x=>Math.abs(x.offsetTop-tp)<6);
  const l=Math.min(...row.map(x=>x.getBoundingClientRect().left)),r=Math.max(...row.map(x=>x.getBoundingClientRect().right));const w=Math.round(r-l)+'px';pg.style.maxWidth='none';pg.style.width=w;pg.style.flex='0 0 '+w;pg.style.margin='0 calc((100% - '+w+') / 2)'}
 addEventListener('resize',()=>document.querySelectorAll('.fixbox .aprog:not([hidden])').forEach(fitPg));
+/* Contagem da Fixação: acende o quadradinho do número que está sendo falado (Rafael 12/12).
+   Grade medida em cada áudio: a = um tempo 1 (s), P = intervalo entre batidas da grade (s), C = batidas da grade por compasso, k = batidas da grade por número falado, s = início da contagem falada (s) */
+const CNTSYNC={rock:{a:3.4190,P:.85716,C:4,k:1,s:6.6},funk:{a:3.1896,P:.80003,C:4,k:1,s:6.2},baiao:{a:6.8467,P:.42858,C:4,k:2,s:6.6},balada:{a:2.5610,P:.42859,C:12,k:2,s:2.4},
+ valsa:{a:0,P:.74997,C:3,k:1,s:0},guarania:{a:2.1084,P:.70588,C:3,k:1,s:0},reggae:{a:2.993,P:.75,C:4,k:1,s:0},country:{a:.4876,P:1.00004,C:2,k:1,s:0}};
+(function(){let lastN=null,lastEl=null;
+ function loop(){requestAnimationFrame(loop);const au=window.rvFixAu;if(!au||au.paused){if(lastEl){lastEl.classList.remove('cnton');lastEl=null}lastN=null;return}
+  const m=/fix-([a-z]+)-1\.mp3/.exec(au.src||'');const g=m&&CNTSYNC[m[1]];if(!g)return;const t=au.currentTime;if(t<g.s)return;
+  const n=Math.round((t-g.a)/g.P),dt=t-(g.a+n*g.P);if(dt<-.03||dt>.3||n===lastN)return;lastN=n;
+  const rel=((n%g.C)+g.C)%g.C;if(rel%g.k)return;const num=rel/g.k;
+  const sl=[...document.querySelectorAll('#bar .slot')].filter(x=>{const c=x.querySelector('.cnt');return c&&c.classList.contains('b')});const el=sl[num];
+  if(lastEl)lastEl.classList.remove('cnton');if(!el)return;void el.offsetWidth;el.classList.add('cnton');lastEl=el}
+ requestAnimationFrame(loop)})();
 /* Volume separado nas práticas: Violão e Bateria (Rafael ajusta o equilíbrio conforme o aluno) */
 (function(){const IC='<svg viewBox="0 0 20 20"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7c1.2 1.6 1.2 4.4 0 6M15.4 5c2.2 2.8 2.2 7.2 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
  let pop=null;function close(){if(pop){pop.remove();pop=null;document.removeEventListener('pointerdown',out,true)}}function out(e){if(pop&&!pop.contains(e.target)&&!e.target.closest('.tb-mixb'))close()}
