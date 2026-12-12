@@ -502,7 +502,8 @@ html[data-dock=right] #cview:not([data-mode=prac]){right:var(--sw)}
 #v-trilhas .trq::after{align-self:center}
 #v-trilhas .trq .trmore{position:absolute;inset:1px;max-height:none;margin:0;padding:14px 16px;align-content:center;gap:8px;background:#0d0d0c;border-radius:inherit;transition:opacity .2s}#v-trilhas .trq .trmore b{font:600 14.5px Inter,system-ui,sans-serif;color:var(--fg)}#v-trilhas .trq .trmore span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}html[data-ui=light] #v-trilhas .trq .trmore{background:#000}
 #v-trilhas .trq .trmore span{font-size:12.5px;color:var(--muted)}
-#v-trilhas .trsc{padding:12px 4px 14px}#v-trilhas .trcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);align-items:start}
+#v-trilhas .trsc{padding:12px 4px 14px}.lvtag{justify-self:center;align-self:center;display:inline-flex;align-items:center;gap:7px;margin:0 auto 2px;padding:3px 11px 3px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent);color:var(--c);font:600 11.5px Inter,system-ui,sans-serif;letter-spacing:.04em;width:max-content}.lvtag i{width:7px;height:7px;border-radius:50%;background:var(--c)}html.haslv main.content{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--lvc) 75%,transparent)}
+#v-trilhas .trcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);align-items:start}
 #v-trilhas .trcol{display:grid;gap:12px;min-width:0;padding-top:12px;border-top:3px solid var(--c)}
 #v-trilhas .trcol .hx-h p{min-height:2.8em}
 #v-trilhas .trlist{display:grid;gap:10px}
@@ -2720,7 +2721,7 @@ function render(){const A=all(),rec=(store.get('trl_rec',[])||[]).map(id=>A.find
  v.querySelectorAll('.trsc').forEach(upd)}
 function upd(sc){const w=sc.parentElement;w.querySelector('.trar.l').hidden=sc.scrollLeft<8;w.querySelector('.trar.r').hidden=sc.scrollLeft>=sc.scrollWidth-sc.clientWidth-8}
 v.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('trsc'))upd(e.target)},true);
-function go(x){const r=(store.get('trl_rec',[])||[]).filter(i=>i!==x.id);r.unshift(x.id);store.set('trl_rec',r.slice(0,8));
+function go(x){store.set('trl_lv',x.j);const r=(store.get('trl_rec',[])||[]).filter(i=>i!==x.id);r.unshift(x.id);store.set('trl_rec',r.slice(0,8));
  try{subOpen=true}catch(e){}tab(x.tab);
  if(x.p&&(x.tab==='acordes'||x.tab==='pestanas')){const i=secPanels(x.tab).findIndex(p=>p.firstElementChild.textContent===x.p);if(i>=0)setSec(x.tab,i)}
  if(x.r)select(x.r);
@@ -2735,6 +2736,16 @@ const t1=tab;tab=t=>{if(t==='trilhas'){try{stop();dstop();estop()}catch(e){}
  document.querySelectorAll('main.content > .view').forEach(x=>x.hidden=x.id!=='v-trilhas');store.set('tab',t);curTab=t;render();if(innerWidth<=900){scrollTo(0,0);nav.scrollLeft=Math.max(0,b.offsetLeft-nav.clientWidth/2)}return}
  v.hidden=true;t1(t)};
 if(store.get('tab','')==='trilhas')tab('trilhas');
+/* cor do nível dentro do próprio conteúdo, discreta (Rafael 12/12): um selo "● Iniciante" acima do título */
+function lvNow(){const t=store.get('tab','');if(t==='trilhas'||t==='inicio')return -1;const A=all();
+ const pn=(t==='acordes'||t==='pestanas')?((secPanels(t)[store.get('sec_'+t,0)]||{}).firstElementChild||{}).textContent:null;
+ const m=A.filter(x=>{if(x.tab!==t)return false;if(x.p)return t==='pestanas'||x.p===pn;if(x.r)return x.r===store.get('r_'+(t==='arpejo'?'arp':'rit'),'');if(x.e)return x.e===store.get('esc2','M');return true});
+ if(!m.length)return -1;const pref=store.get('trl_lv',-1);return m.some(x=>x.j===pref)?pref:m[0].j}
+function lvPaint(){const j=lvNow(),vw=[...document.querySelectorAll('main.content > .view')].find(x=>!x.hidden);
+ document.querySelectorAll('.lvtag').forEach(x=>{if(!vw||!vw.contains(x)||j<0)x.remove()});const R0=document.documentElement;R0.classList.toggle('haslv',!!vw&&j>=0);if(!vw||j<0)return;R0.style.setProperty('--lvc',NVC[j%3]);
+ const h2=vw.querySelector(':scope>.head h2');if(!h2)return;let tg=vw.querySelector('.lvtag');if(!tg){tg=document.createElement('div');tg.className='lvtag';h2.before(tg)}
+ const L=window.TRILHAS[j];if(tg.dataset.j!==String(j)){tg.dataset.j=j;tg.style.setProperty('--c',NVC[j%3]);tg.innerHTML='<i></i>'+esc(L.nv)}}
+setInterval(lvPaint,500);document.addEventListener('click',()=>setTimeout(lvPaint,60),true);
 })();
 
 /* títulos dos ritmos em grafia normal (os chips seguem em caixa alta) */
