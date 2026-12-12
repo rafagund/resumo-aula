@@ -2618,7 +2618,7 @@ const CHF=[["Gostava Tanto de Você","Tim Maia","bossa",1],["Sampa","Caetano Vel
 (()=>{const nk=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');const ix={};MUS.forEach(m=>{(ix[nk(m.t)]=ix[nk(m.t)]||[]).push(m)});
  CHF.forEach(([t,a,r,f])=>{const h=ix[nk(t)];if(h){if(f)h.forEach(m=>m.r=r);return}const m={t,a,lv:2,r,chf:1};MUS.push(m);ix[nk(t)]=[m]})})();
 /* ritmo corrigido pelo Rafael (12/12) */
-const RFIX={'Trem Bala':'baiao','Trevo (Tu)':'baiao','Evidências':'funk','Gostava Tanto de Você':'bossa'};MUS.forEach(m=>{if(m.r==='funksoul')m.r='funk';if(RFIX[m.t])m.r=RFIX[m.t]});
+const RFIX={'Trem Bala':'baiao','Trevo (Tu)':'baiao','Evidências':'funk','Gostava Tanto de Você':'bossa','Anunciação':'baiao'};MUS.forEach(m=>{if(m.r==='funksoul')m.r='funk';if(RFIX[m.t])m.r=RFIX[m.t]});
 window.rvMUS=MUS;
 const LV=['Todas','Iniciante','Intermediário','Avançado'];
 const RIT=[['','TODOS']].concat(R.filter(r=>(r.g||'rit')==='rit').map(r=>[r.id,r.name]));
