@@ -513,6 +513,8 @@ html.haslv .aprc{border-left:3px solid var(--lvc)}
 #v-trilhas .trcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,26px);align-items:start}
 #v-trilhas .trcol{display:grid;gap:12px;min-width:0;padding-top:12px;border-top:3px solid var(--c)}
 #v-trilhas .trcol .hx-h p{min-height:2.8em}
+#v-trilhas .trme{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:-4px 0 22px;font-size:13px;color:var(--muted)}#v-trilhas .trme>b{font-weight:600;color:var(--fg);margin-right:2px}#v-trilhas .trme .trlv{font:inherit;font-size:13px;color:var(--muted);background:transparent;border:1px solid var(--line-2,#363636);border-radius:999px;padding:6px 14px;cursor:pointer}#v-trilhas .trme .trlv:hover{color:var(--fg)}#v-trilhas .trme .trlv.on{color:var(--fg);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}#v-trilhas .trme .trlv:disabled{cursor:default}#v-trilhas .trme small{flex-basis:100%;font-size:12px}#v-trilhas .trcol.me .hx-h h3::after{content:'Seu nível';margin-left:10px;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--c);vertical-align:middle}
+@media (max-width:900px){#v-trilhas .trcol.me{order:-1}}
 #v-trilhas .trlist{display:grid;gap:10px}
 #v-trilhas .trlist .trq{width:auto;height:122px}#v-trilhas .trlist .trq .trmore{padding:10px 16px;gap:6px}#v-trilhas .trlist .trq .trmore em{padding:6px 13px}
 #v-trilhas .trlist .trq .trmore span{-webkit-line-clamp:2}
@@ -2717,14 +2719,18 @@ const v=document.createElement('section');v.className='view tlv trv';v.id='v-tri
 const all=()=>window.TRILHAS.flatMap((L,j)=>L.itens.map(x=>({...x,nv:L.nv,j})));
 const poster=x=>{const c=CC[x.cat]||'#dcc49c';return '<button class="trc" data-id="'+esc(x.id)+'" style="--c:'+c+'"><span class="trart"><i>'+esc(x.g||x.t)+'</i></span><span class="trtx"><small>'+esc(x.cat)+'</small><b>'+esc(x.t)+'</b><span class="trmore"><span>'+esc(x.d||'')+'</span><em>Acessar <svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></em></span></span></button>'};
 const row=(h,p,cards,cls)=>'<section class="trrow'+(cls?' '+cls:'')+'"><div class="hx-h"><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div><div class="trwrap"><button class="trar l" aria-label="Voltar" hidden>‹</button><div class="trsc">'+cards+'</div><button class="trar r" aria-label="Avançar">›</button></div></section>';
+const meNv=()=>{const a=window.RV_AUTH,n=a&&a.nivel?a.nivel():null;return n!=null?{n:n,fix:1}:{n:store.get('perfil_nv',null),fix:0}};
 function render(){const A=all(),rec=(store.get('trl_rec',[])||[]).map(id=>A.find(x=>x.id===id)).filter(Boolean);
  /* mescla (Rafael 12/12): fileiras que deslizam como nos pôsteres, com a fonte e o formato dos quadradinhos do Início */
  const sq=(x,sub)=>'<button class="hx-link trq" data-id="'+esc(x.id)+'" style="--c:'+NVC[(x.j||0)%3]+'"><span><em class="trg">'+esc(x.g||'')+'</em>'+esc(x.t)+'<small>'+esc(sub)+'</small><span class="trmore"><b>'+esc(x.t)+'</b><span>'+esc(x.d||'')+'</span><em>Acessar <svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></em></span></span></button>';
  const sec=(h,p,cards,cls)=>'<section class="hx-sec trrow'+(cls?' '+cls:'')+'"><div class="hx-h"><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div><div class="trwrap"><button class="trar l" aria-label="Voltar" hidden>‹</button><div class="trsc">'+cards+'</div><button class="trar r" aria-label="Avançar">›</button></div></section>';
  v.innerHTML='<div class="head"><div style="display:grid;gap:8px"><div class="eyb">Seu espaço</div><h2>Trilhas</h2><p class="hdesc">Escolha o seu nível e siga a trilha: cada etapa abre o conteúdo certo do curso.</p></div></div>'+
+ /* perfil do aluno (Rafael 12/12): nível Iniciante, Intermediário ou Avançado. Vem da compra quando a oferta tem nível; senão o aluno escolhe. 3 = professor, vê tudo */
+ (()=>{const m=meNv(),a=window.RV_AUTH,em=a&&a.user?a.user():'';if(m.n===3)return '<div class="trme"><b>Seu perfil</b><span>Professor · acesso a todos os níveis</span>'+(em?'<small>'+esc(em)+'</small>':'')+'</div>';
+  return '<div class="trme"><b>Seu nível</b>'+window.TRILHAS.slice(0,3).map((L,j)=>'<button type="button" class="trlv'+(m.n===j?' on':'')+'" data-lv="'+j+'" style="--c:'+NVC[j%3]+'"'+(m.fix?' disabled':'')+' aria-pressed="'+(m.n===j)+'">'+esc(L.nv)+'</button>').join('')+'<small>'+(m.fix?'Nível definido pela sua compra.':m.n==null?'Escolha o seu nível para destacar a sua trilha.':'Você pode trocar quando quiser.')+(em?' · '+esc(em):'')+'</small></div>'})()+
  (rec.length?sec('Continue de onde parou','',rec.map(x=>sq(x,x.nv+' · '+x.cat)).join(''),'trcont'):'')+
  /* três colunas verticais, uma por nível (Rafael 12/12) */
- '<div class="trcols">'+window.TRILHAS.map((L,j)=>'<section class="trcol" style="--c:'+NVC[j%3]+'"><div class="hx-h"><div><h3><span class="trnv" style="--n:'+NVC[j%3]+'">'+esc(L.nv)+'</span></h3><p>'+esc(L.d||'')+'</p></div></div><div class="trlist">'+L.itens.map(x=>sq({...x,j},x.cat)).join('')+'</div></section>').join('')+'</div>';
+ '<div class="trcols">'+window.TRILHAS.map((L,j)=>'<section class="trcol'+(meNv().n===j?' me':'')+'" style="--c:'+NVC[j%3]+'"><div class="hx-h"><div><h3><span class="trnv" style="--n:'+NVC[j%3]+'">'+esc(L.nv)+'</span></h3><p>'+esc(L.d||'')+'</p></div></div><div class="trlist">'+L.itens.map(x=>sq({...x,j},x.cat)).join('')+'</div></section>').join('')+'</div>';
  v.querySelectorAll('.trsc').forEach(upd)}
 function upd(sc){const w=sc.parentElement;w.querySelector('.trar.l').hidden=sc.scrollLeft<8;w.querySelector('.trar.r').hidden=sc.scrollLeft>=sc.scrollWidth-sc.clientWidth-8}
 v.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('trsc'))upd(e.target)},true);
@@ -2734,7 +2740,8 @@ function go(x){store.set('trl_lv',x.j);const r=(store.get('trl_rec',[])||[]).fil
  if(x.r)select(x.r);
  if(x.e){const s=$('#escale');if(s){s.value=x.e;s.dispatchEvent(new Event('change'))}}
  window.scrollTo(0,0);setTimeout(render,400)}
-v.addEventListener('click',e=>{const a=e.target.closest('.trar');if(a){const sc=a.parentElement.querySelector('.trsc');sc.scrollBy({left:(a.classList.contains('l')?-1:1)*sc.clientWidth*.85,behavior:'smooth'});return}
+addEventListener('rvauth',()=>{if(!v.hidden)render()});
+v.addEventListener('click',e=>{const l=e.target.closest('.trlv');if(l){if(!l.disabled){store.set('perfil_nv',+l.dataset.lv);store.set('trl_lv',+l.dataset.lv);render()}return}const a=e.target.closest('.trar');if(a){const sc=a.parentElement.querySelector('.trsc');sc.scrollBy({left:(a.classList.contains('l')?-1:1)*sc.clientWidth*.85,behavior:'smooth'});return}
  const c=e.target.closest('[data-id]');if(!c)return;const x=all().find(y=>y.id===c.dataset.id);if(x)go(x)});
 addEventListener('resize',()=>v.querySelectorAll('.trsc').forEach(upd));
 render();
@@ -2845,7 +2852,7 @@ const D={
 'Seu espaço':'Your space','Início':'Home','Repertório':'Repertoire','Aprender':'Learn','Acordes':'Chords','Pestanas':'Barre chords','Escalas':'Scales','Campo Harmônico':'Harmonic Field','Executar':'Play','Ritmos':'Rhythms','Arpejo/Dedilhado':'Arpeggio/Fingerpicking','Arpejo':'Arpeggio','/Dedilhado':'/Fingerpicking','Ferramentas':'Tools','Áudio e PDF':'Audio and PDF','Baixar áudio':'Download audio','Baixar PDF':'Download PDF','Faixa do exercício':'Exercise track','Partitura e cifra':'Sheet music and chords','Em breve':'Coming soon','Editar links':'Edit links','CAGED':'CAGED','Forma de Dó':'C shape','Forma de Sol':'G shape','Forma de Ré':'D shape','Afinador':'Tuner','Metrônomo':'Metronome','Timbre':'Tone','Executar · Ritmos':'Play · Rhythms',
 'Buscar acorde, ritmo ou escala…':'Search chord, rhythm or scale…','Buscar':'Search','Agendar uma consultoria':'Book a consultation','Recolher ou expandir menu':'Collapse or expand menu','Fixar ou recolher o menu':'Pin or collapse menu','Arraste para mover o menu':'Drag to move the menu','Configurações':'Settings','Menu':'Menu',
 'Timbre do violão':'Guitar tone','Sintetizado':'Synthesized','Tema escuro (clique para claro)':'Dark theme (click for light)','Tema claro':'Light theme','Tema escuro':'Dark theme','Usar tema do dispositivo':'Use device theme','Idioma':'Language',
-'Iniciante':'Beginner','Intermediário':'Intermediate','Avançado':'Advanced','Todos':'All','Compasso 4/4':'4/4 time','Compasso 3/4':'3/4 time','Compasso 2/4':'2/4 time','Colcheias':'Eighth notes','Semínimas':'Quarter notes','Semicolcheias':'Sixteenth notes','Semínima':'Quarter note','Tercinas':'Triplets','Subdivisão':'Subdivision',
+'Seu nível':'Your level','Seu perfil':'Your profile','Nível definido pela sua compra.':'Level set by your purchase.','Escolha o seu nível para destacar a sua trilha.':'Choose your level to highlight your track.','Você pode trocar quando quiser.':'You can change it anytime.','Iniciante':'Beginner','Intermediário':'Intermediate','Avançado':'Advanced','Todos':'All','Compasso 4/4':'4/4 time','Compasso 3/4':'3/4 time','Compasso 2/4':'2/4 time','Colcheias':'Eighth notes','Semínimas':'Quarter notes','Semicolcheias':'Sixteenth notes','Semínima':'Quarter note','Tercinas':'Triplets','Subdivisão':'Subdivision',
 'Valsa':'Waltz','Balada Pop':'Pop Ballad','Balada':'Ballad','Guarânia':'Guarania','Baião':'Baião','Vanera':'Vanera','Bossa Nova':'Bossa Nova','Reggae':'Reggae','Rock':'Rock','Pop':'Pop','Country':'Country','Funk':'Funk','Funk-Soul':'Funk-Soul','Toque no Pulso':'Pulse only','Fox':'Fox',
 'Vídeo do professor':"Teacher's video",'Vídeo do ritmo em breve':'Rhythm video coming soon','O professor ainda não adicionou este vídeo.':"The teacher hasn't added this video yet.",'Abrir arquivo do computador':'Open file from computer','Como tocar':'How to play','Músicas para praticar':'Songs to practice','Bases de bateria':'Drum tracks','Arquivos da pasta Acustic Guitar Course no Drive.':'Files from the Acustic Guitar Course folder on Drive.','Pasta completa ↗':'Full folder ↗',
 'Ritmo':'Rhythm','Editar':'Edit','Concluir':'Done','Restaurar':'Restore','Tela cheia':'Full screen','Praticar':'Practice','Repetições':'Repeats','Tom':'Key','Volume':'Volume','Andamento':'Tempo','Estilo':'Style','Lento':'Slow','Estudo':'Study','Performance':'Performance','Tocar':'Play','Parar':'Stop','Começar':'Start','Pausar':'Pause',
@@ -3354,17 +3361,21 @@ for(const k of ['r','s']){const el=k==='r'?rb:sb;if(el&&now-lt[k]>1.6&&!BQ.some(
 (()=>{if(!/(^|\.)noteyou\.com\.br$/.test(location.hostname))return;
  const K='AIzaSyCBU6eeAyDri59c18ah2VB11V1NNh-U-jw',IT='https://identitytoolkit.googleapis.com/v1/accounts:',TK='rv_auth';
  const mail=u=>u.includes('@')?u:u+'@noteyou.com.br';
+ /* nível vindo da compra na Hotmart (claim "nivel" no token do Firebase, gravado pelo servidor do webhook) */
+ const nv=t=>{try{let p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';const n=JSON.parse(atob(p)).nivel;return n==null?null:+n}catch(e){return null}};
+ const tell=()=>{try{dispatchEvent(new Event('rvauth'))}catch(e){}};
  const get=()=>{try{return JSON.parse(localStorage.getItem(TK)||sessionStorage.getItem(TK)||'null')}catch(e){return null}};
  const put=(d,keep)=>{try{localStorage.removeItem(TK);sessionStorage.removeItem(TK);(keep?localStorage:sessionStorage).setItem(TK,JSON.stringify(d))}catch(e){}};
  const post=async(url,body,form)=>{const r=await fetch(url,{method:'POST',headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'},body:form?body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||'erro');return j};
  window.RV_AUTH={
-  async login(u,p,keep){const j=await post(IT+'signInWithPassword?key='+K,{email:mail(u),password:p,returnSecureToken:true});put({e:j.email,r:j.refreshToken,t:Date.now()},keep)},
+  async login(u,p,keep){const j=await post(IT+'signInWithPassword?key='+K,{email:mail(u),password:p,returnSecureToken:true});put({e:j.email,r:j.refreshToken,t:Date.now(),n:nv(j.idToken)},keep);tell()},
   async reset(u){await post(IT+'sendOobCode?key='+K,{requestType:'PASSWORD_RESET',email:mail(u)})},
   async current(){const d=get();if(!d||!d.r)return false;
-   try{const j=await post('https://securetoken.googleapis.com/v1/token?key='+K,'grant_type=refresh_token&refresh_token='+encodeURIComponent(d.r),1);d.r=j.refresh_token||d.r;d.t=Date.now();put(d,!!localStorage.getItem(TK));return true}
+   try{const j=await post('https://securetoken.googleapis.com/v1/token?key='+K,'grant_type=refresh_token&refresh_token='+encodeURIComponent(d.r),1);d.r=j.refresh_token||d.r;d.t=Date.now();d.n=nv(j.id_token);put(d,!!localStorage.getItem(TK));tell();return true}
    catch(e){return !navigator.onLine||!/TOKEN|USER|INVALID/.test(e.message)}},
   logout(){try{localStorage.removeItem(TK);sessionStorage.removeItem(TK)}catch(e){}location.hash='';location.reload()},
-  user(){const d=get();return d&&d.e}};
+  user(){const d=get();return d&&d.e},
+  nivel(){const d=get();return d&&d.n!=null?d.n:null}};
  window.rvLogout=()=>window.RV_AUTH.logout();
 })();
 </script>
