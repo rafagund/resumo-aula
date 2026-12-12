@@ -496,7 +496,17 @@ html[data-dock=right] #cview:not([data-mode=prac]){right:var(--sw)}
 #v-trilhas .trar.r{right:-4px;border-radius:0 14px 14px 0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.75))}
 #v-trilhas .trar.l{left:-4px;border-radius:14px 0 0 14px;background:linear-gradient(270deg,transparent,rgba(0,0,0,.75))}
 #v-trilhas .trar[hidden]{display:none}
-@media (max-width:900px){#v-trilhas .trcont .hx-link:nth-child(n+3){display:none}#v-trilhas .trar{display:none}#v-trilhas .trc{width:44vw;max-width:200px}#v-trilhas .trk{width:72vw}}
+#v-trilhas .trq{flex:none;scroll-snap-align:start;width:clamp(220px,17vw,280px);align-items:flex-start;height:150px;padding:16px 16px 16px 18px;transition:transform .2s ease,border-color .2s,background .2s;position:relative}
+#v-trilhas .trq>span{display:grid;align-content:start;gap:0}
+#v-trilhas .trq .trg{font-style:normal;display:block;font:700 13px Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--c);margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-trilhas .trq::after{align-self:center}
+#v-trilhas .trq .trmore{position:absolute;inset:1px;max-height:none;margin:0;padding:14px 16px;align-content:center;gap:8px;background:#0d0d0c;border-radius:inherit;transition:opacity .2s}#v-trilhas .trq .trmore b{font:600 14.5px Inter,system-ui,sans-serif;color:var(--fg)}#v-trilhas .trq .trmore span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}html[data-ui=light] #v-trilhas .trq .trmore{background:#000}
+#v-trilhas .trq .trmore span{font-size:12.5px;color:var(--muted)}
+#v-trilhas .trsc{padding:12px 4px 14px}
+#v-trilhas .trar{top:12px;bottom:14px}
+@media (hover:hover){#v-trilhas .trq:hover,#v-trilhas .trq:focus-visible{transform:scale(1.04);z-index:2;border-color:color-mix(in srgb,var(--c) 60%,transparent);background:rgba(255,255,255,.04)}
+#v-trilhas .trq:hover .trmore,#v-trilhas .trq:focus-visible .trmore{opacity:1}}
+@media (max-width:900px){#v-trilhas .trq{width:64vw}#v-trilhas .trar{display:none}#v-trilhas .trc{width:44vw;max-width:200px}#v-trilhas .trk{width:72vw}}
 
 .hx-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .hx-h h3{margin:0;font-size:20px;font-weight:650;letter-spacing:-.02em}
@@ -2693,13 +2703,14 @@ const all=()=>window.TRILHAS.flatMap((L,j)=>L.itens.map(x=>({...x,nv:L.nv,j})));
 const poster=x=>{const c=CC[x.cat]||'#dcc49c';return '<button class="trc" data-id="'+esc(x.id)+'" style="--c:'+c+'"><span class="trart"><i>'+esc(x.g||x.t)+'</i></span><span class="trtx"><small>'+esc(x.cat)+'</small><b>'+esc(x.t)+'</b><span class="trmore"><span>'+esc(x.d||'')+'</span><em>Acessar <svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></em></span></span></button>'};
 const row=(h,p,cards,cls)=>'<section class="trrow'+(cls?' '+cls:'')+'"><div class="hx-h"><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div><div class="trwrap"><button class="trar l" aria-label="Voltar" hidden>‹</button><div class="trsc">'+cards+'</div><button class="trar r" aria-label="Avançar">›</button></div></section>';
 function render(){const A=all(),rec=(store.get('trl_rec',[])||[]).map(id=>A.find(x=>x.id===id)).filter(Boolean);
- /* mesmo visual dos quadrados de "Seções do curso" no Início (Rafael 12/12) */
- const sq=(x,sub)=>'<button class="hx-link" data-id="'+esc(x.id)+'"><span>'+esc(x.t)+'<small>'+esc(sub)+'</small></span></button>';
- const sec=(h,p,cards)=>'<section class="hx-sec trrow"><div class="hx-h"><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div><div class="hx-grid">'+cards+'</div></section>';
+ /* mescla (Rafael 12/12): fileiras que deslizam como nos pôsteres, com a fonte e o formato dos quadradinhos do Início */
+ const sq=(x,sub)=>'<button class="hx-link trq" data-id="'+esc(x.id)+'" style="--c:'+(CC[x.cat]||'#dcc49c')+'"><span><em class="trg">'+esc(x.g||'')+'</em>'+esc(x.t)+'<small>'+esc(sub)+'</small><span class="trmore"><b>'+esc(x.t)+'</b><span>'+esc(x.d||'')+'</span><em>Acessar <svg viewBox="0 0 20 20"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></em></span></span></button>';
+ const sec=(h,p,cards,cls)=>'<section class="hx-sec trrow'+(cls?' '+cls:'')+'"><div class="hx-h"><div><h3>'+h+'</h3>'+(p?'<p>'+p+'</p>':'')+'</div></div><div class="trwrap"><button class="trar l" aria-label="Voltar" hidden>‹</button><div class="trsc">'+cards+'</div><button class="trar r" aria-label="Avançar">›</button></div></section>';
  v.innerHTML='<div class="head"><div style="display:grid;gap:8px"><div class="eyb">Seu espaço</div><h2>Trilhas</h2><p class="hdesc">Escolha o seu nível e siga a trilha: cada etapa abre o conteúdo certo do curso.</p></div></div>'+
- (rec.length?sec('Continue de onde parou','',rec.slice(0,5).map(x=>sq(x,x.nv+' · '+x.cat)).join('')).replace('hx-sec trrow','hx-sec trrow trcont'):'')+
- window.TRILHAS.map((L,j)=>sec('<span class="trnv" style="--n:'+NVC[j%3]+'">'+esc(L.nv)+'</span>',esc(L.d||''),L.itens.map(x=>sq(x,x.cat)).join(''))).join('')}
-function upd(){}
+ (rec.length?sec('Continue de onde parou','',rec.map(x=>sq(x,x.nv+' · '+x.cat)).join(''),'trcont'):'')+
+ window.TRILHAS.map((L,j)=>sec('<span class="trnv" style="--n:'+NVC[j%3]+'">'+esc(L.nv)+'</span>',esc(L.d||''),L.itens.map(x=>sq(x,x.cat)).join(''))).join('');
+ v.querySelectorAll('.trsc').forEach(upd)}
+function upd(sc){const w=sc.parentElement;w.querySelector('.trar.l').hidden=sc.scrollLeft<8;w.querySelector('.trar.r').hidden=sc.scrollLeft>=sc.scrollWidth-sc.clientWidth-8}
 v.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('trsc'))upd(e.target)},true);
 function go(x){const r=(store.get('trl_rec',[])||[]).filter(i=>i!==x.id);r.unshift(x.id);store.set('trl_rec',r.slice(0,8));
  try{subOpen=true}catch(e){}tab(x.tab);
