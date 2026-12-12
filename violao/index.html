@@ -3128,7 +3128,7 @@ addEventListener('resize',()=>document.querySelectorAll('.fixbox .aprog:not([hid
 /* Contagem da Fixação: acende o quadradinho do número que está sendo falado (Rafael 12/12).
    Grade medida em cada áudio: a = um tempo 1 (s), P = intervalo entre batidas da grade (s), C = batidas da grade por compasso, k = batidas da grade por número falado, s = início da contagem falada (s) */
 const CNTSYNC={rock:{a:3.4190,P:.85716,C:4,k:1,s:6.6},funk:{a:3.1896,P:.80003,C:4,k:1,s:6.2},baiao:{a:6.8467,P:.42858,C:4,k:2,s:6.6},balada:{a:2.5610,P:.42859,C:12,k:2,s:2.4},
- valsa:{a:0,P:.74997,C:3,k:1,s:0},guarania:{a:2.1084,P:.70588,C:3,k:1,s:0},reggae:{a:2.993,P:.75,C:4,k:1,s:0},country:{a:.9876,P:1.00004,C:2,k:1,s:0}};
+ valsa:{a:0,P:.74997,C:3,k:1,s:0},guarania:{a:2.1084,P:.70588,C:3,k:1,s:0},reggae:{a:2.993,P:.75,C:4,k:1,s:0},country:{a:1.9876,P:1.00004,C:2,k:1,s:0}};
 (function(){let lastN=null,lastEl=null;
  function loop(){requestAnimationFrame(loop);const au=window.rvFixAu;if(!au||au.paused){if(lastEl){lastEl.classList.remove('cnton');lastEl=null}lastN=null;return}
   const m=/fix-([a-z]+)-1\.mp3/.exec(au.src||'');const g=m&&CNTSYNC[m[1]];if(!g)return;const t=au.currentTime;if(t<g.s)return;
