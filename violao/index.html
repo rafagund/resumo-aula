@@ -2766,7 +2766,7 @@ if(store.get('tab','')==='trilhas')tab('trilhas');
 /* cor do nível dentro do próprio conteúdo, discreta (Rafael 12/12): um selo "● Iniciante" acima do título */
 function lvNow(){const t=store.get('tab','');if(t==='trilhas'||t==='inicio')return -1;const A=all();
  const pn=(t==='acordes'||t==='pestanas')?((secPanels(t)[store.get('sec_'+t,0)]||{}).firstElementChild||{}).textContent:null;
- const m=A.filter(x=>{if(x.tab!==t)return false;if(x.p)return t==='pestanas'||x.p===pn;if(x.r)return x.r===store.get('r_'+(t==='arpejo'?'arp':'rit'),'');if(x.e)return x.e===store.get('esc2','M');return true});
+ const m=A.filter(x=>{if(x.tab!==t)return false;if(x.p)return t==='pestanas'||x.p===pn;if(x.r)return t==='arpejo'||x.r===store.get('r_rit','pop');if(x.e)return x.e===store.get('esc2','M');return true});
  if(!m.length)return -1;const pref=store.get('trl_lv',-1);return m.some(x=>x.j===pref)?pref:m[0].j}
 function lvPaint(){const j=lvNow(),vw=[...document.querySelectorAll('main.content > .view')].find(x=>!x.hidden);
  document.querySelectorAll('.lvtag').forEach(x=>{if(!vw||!vw.contains(x)||j<0)x.remove()});const R0=document.documentElement;R0.classList.toggle('haslv',!!vw&&j>=0);if(!vw||j<0)return;R0.style.setProperty('--lvc',NVC[j%3]);
@@ -2774,29 +2774,30 @@ function lvPaint(){const j=lvNow(),vw=[...document.querySelectorAll('main.conten
  const L=window.TRILHAS[j];if(tg.dataset.j!==String(j)){tg.dataset.j=j;tg.style.setProperty('--c',NVC[j%3]);tg.innerHTML='<i></i>'+esc(L.nv)}}
 setInterval(lvPaint,500);document.addEventListener('click',()=>setTimeout(lvPaint,60),true);
 
-/* cadeado por nível (Rafael 12/12): o aluno vê o nível comprado e os de baixo. Só vale com nível vindo da compra (claim nivel); 3 = professor vê tudo; sem claim nada trava.
+/* cadeado por nível (Rafael 12/12): cada aluno vê só o nível comprado (Professor, nível 3, vê os três). Só vale com nível vindo da compra (claim nivel); 3 = professor vê tudo; sem claim nada trava.
    EF_PLANOS: link para o aluno mudar de plano (Hotmart). Vazio = sem link. */
 window.EF_PLANOS=window.EF_PLANOS||'';
 const LKSVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7a5 5 0 0110 0v3h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h6V7a3 3 0 00-6 0z"/></svg>';
 const lkMax=()=>{const a=window.RV_AUTH,n=a&&a.nivel?a.nivel():null;return n==null||n>=3?null:n};
-const tabMin=t=>{const js=all().filter(x=>x.tab===t).map(x=>x.j);return js.length?Math.min(...js):-1};
-function lvMin(){const t=store.get('tab','');if(t==='trilhas'||t==='inicio')return -1;const A=all();
+/* Ferramentas (afinador, metrônomo) ficam livres para todos */
+const tabLv=t=>all().filter(x=>x.tab===t&&x.cat!=='Ferramentas').map(x=>x.j);const okLv=(js,n)=>n==null||!js.length||js.includes(n);
+function lvMin(){const t=store.get('tab','');if(t==='trilhas'||t==='inicio')return [];const A=all();
  const pn=(t==='acordes'||t==='pestanas')?((secPanels(t)[store.get('sec_'+t,0)]||{}).firstElementChild||{}).textContent:null;
- const m=A.filter(x=>{if(x.tab!==t)return false;if(x.p)return t==='pestanas'||x.p===pn;if(x.r)return x.r===store.get('r_'+(t==='arpejo'?'arp':'rit'),'');if(x.e)return x.e===store.get('esc2','M');return true});
- return m.length?Math.min(...m.map(x=>x.j)):-1}
+ const m=A.filter(x=>{if(x.tab!==t)return false;if(x.p)return t==='pestanas'||x.p===pn;if(x.r)return t==='arpejo'||x.r===store.get('r_rit','pop');if(x.e)return x.e===store.get('esc2','M');return true});
+ return m.filter(x=>x.cat!=='Ferramentas').map(x=>x.j)}
 function lkPaint(){const n=lkMax();
- document.querySelectorAll('.tabs button[data-tab]').forEach(b=>{const j=n==null?-1:tabMin(b.dataset.tab);b.classList.toggle('lk',j>n)});
- v.querySelectorAll('.trcols>.trcol').forEach((c,j)=>c.classList.toggle('inc',n!=null&&j<n));
- v.querySelectorAll('.trq[data-id]').forEach(c=>{const x=all().find(y=>y.id===c.dataset.id);c.classList.toggle('lk',n!=null&&!!x&&x.j>n)});
+ document.querySelectorAll('.tabs button[data-tab]').forEach(b=>{b.classList.toggle('lk',!okLv(tabLv(b.dataset.tab),n))});
+ v.querySelectorAll('.trcols>.trcol').forEach((c,j)=>c.classList.toggle('inc',false));
+ v.querySelectorAll('.trq[data-id]').forEach(c=>{const x=all().find(y=>y.id===c.dataset.id);c.classList.toggle('lk',n!=null&&!!x&&x.cat!=='Ferramentas'&&x.j!==n)});
  const vw=[...document.querySelectorAll('main.content > .view')].find(x=>!x.hidden);
  document.querySelectorAll('.view.lvlk').forEach(x=>{if(x!==vw){x.classList.remove('lvlk');const c=x.querySelector(':scope>.lkcard');if(c)c.remove()}});
- if(!vw)return;const j=n==null?-1:lvMin(),lock=j>n;let card=vw.querySelector(':scope>.lkcard');
+ if(!vw)return;const js=n==null?[]:lvMin(),lock=!okLv(js,n),j=js.length?Math.min(...js):-1;let card=vw.querySelector(':scope>.lkcard');
  if(!lock){vw.classList.remove('lvlk');if(card)card.remove();return}
  if(!vw.classList.contains('lvlk')){try{stop();dstop();estop()}catch(e){}}
  vw.classList.add('lvlk');if(!card){card=document.createElement('div');card.className='lkcard';const h=vw.querySelector(':scope>.head');h?h.after(card):vw.prepend(card)}
  if(card.dataset.j!==String(j)){card.dataset.j=j;card.style.setProperty('--c',NVC[j%3]);const L=window.TRILHAS;
-  card.innerHTML=LKSVG+'<b>Conteúdo do nível '+esc(L[j].nv)+'</b><p>O seu plano é '+esc(L[n].nv)+'. Você tem acesso a '+(n?'tudo até o nível '+esc(L[n].nv):'todo o nível Iniciante')+'.</p><button type="button" class="lkgo">Ir para o conteúdo do meu nível</button>'+(window.EF_PLANOS?'<a class="lkup" href="'+esc(window.EF_PLANOS)+'" target="_blank" rel="noopener">Mudar de plano</a>':'');
-  card.querySelector('.lkgo').onclick=()=>{const t=store.get('tab',''),x=all().find(y=>y.tab===t&&y.j<=n);if(x)go(x);else tab('trilhas')}}}
+  card.innerHTML=LKSVG+'<b>Conteúdo do nível '+esc(L[j].nv)+'</b><p>O seu plano é '+esc(L[n].nv)+'. Você tem acesso ao conteúdo do nível '+esc(L[n].nv)+'.</p><button type="button" class="lkgo">Ir para o conteúdo do meu nível</button>'+(window.EF_PLANOS?'<a class="lkup" href="'+esc(window.EF_PLANOS)+'" target="_blank" rel="noopener">Mudar de plano</a>':'');
+  card.querySelector('.lkgo').onclick=()=>{const t=store.get('tab',''),x=all().find(y=>y.tab===t&&y.j===n);if(x)go(x);else tab('trilhas')}}}
 setInterval(lkPaint,500);document.addEventListener('click',()=>setTimeout(lkPaint,80),true);addEventListener('rvauth',lkPaint);
 })();
 
