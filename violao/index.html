@@ -1413,7 +1413,7 @@ tip:'Compasso 3/4: polegar (P) em cada tempo e ↓ no "e" do 1 e do 2. O 3 é ac
 songs:[],bases:[]},
 {id:'pop',name:'POP',lvl:'i',beats:4,bars:1,sub:2,bpm:90,p:'D - D U - U D -',sil:['','','','','','','',''],
 tip:'A mão nunca para: desce nos tempos e sobe nos contratempos. Os pontos são movimentos no ar, sem tocar as cordas.',
-songs:['O Sol','Trem Bala','Chamego Meu'],
+songs:['O Sol','Dias Melhores','Chamego Meu'],
 bases:[['Balada 55 BPM','160CeFXiv5GW4QVDGQWNwEXhx5PXRdKRJ'],['Balada 60 BPM','1Yvih0FW95NY3asWpy9RKORe9YhsqWjNF'],['Balada 70 BPM','1-pKbou_vbxlnyFOryCLc9f7WRwtGJ28v'],['Balada 75 BPM','12VFuRvGFH3LhDqlADxaqVppwZF0f7RQh']]},
 {id:'rock',name:'ROCK',lvl:'i',beats:4,bars:1,sub:2,bpm:100,p:'D - D U - U D U',sil:['','','','','','','',''],
 tip:'↓ no 1, ↓ no 2, ↑ no "e" do 2, ↑ no "e" do 3, ↓ no 4 e ↑ no "e" do 4. A mão segue o movimento contínuo ↓↑ e passa no ar onde há ponto. Conte "1 e 2 e 3 e 4 e".',
@@ -1435,7 +1435,7 @@ tip:'Compasso 6/8: ↓↑ contínuo em todas as colcheias, seis tempos por compa
 songs:[],bases:[]},
 {id:'baiao',name:'BAIÃO',lvl:'m',beats:2,bars:1,sub:4,bpm:75,p:'T> - - D - - D -',sil:['','','','','','','',''],
 tip:'Ritmo binário: polegar (P) no 1, ↓ logo antes do 2 (ligada, segura no 2) e ↓ no "e" do 2. Conte "1 e 2 e".',
-songs:['Asa Branca','Xote das Meninas','Paraíba'],
+songs:['Asa Branca','Xote das Meninas','Paraíba','Trem Bala','Trevo (Tu)'],
 bases:[['60 BPM','16Y4VPDCo7s7p0UVwgomVuQ4K9EZaAUFQ'],['75 BPM','1zpOAANYMB0aebPFJSXfMDqdbpuydn6ra'],['90 BPM','1QMGkeN8nTaemrnUvj6-NviBOK-rf3KZB'],['105 BPM','1L6vzh_wGOsWLJkEtCERmBeUEGG7QC7w2'],['Pasta','F:1TchyGmyRnEvkbB1vbSAX2ZpOXFevL1sR']]},
 {id:'vanera',name:'VANERA',lvl:'m',beats:4,bars:1,sub:2,bpm:110,p:'D - U x D U x -',sil:['','','','','','','',''],
 tip:'Ritmo gaúcho animado. O x é a batida abafada: encoste a palma da mão nas cordas logo depois de tocar, para cortar o som.',
@@ -2613,6 +2613,8 @@ const APOST=[["Marcha Soldado","Tradicional","country",1,1,"M2"],["Escravos de J
 {const k=y=>(y||'').toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
  APOST.forEach(([t,a,r,ls,lv,md])=>{const hit=MUS.filter(m=>k(m.t)===k(t)&&(!a||a==='Tradicional'||a==='Folclore'||k(m.a)===k(a)||!m.a));
   if(hit.length)hit.forEach(m=>{if(r)m.r=r;m.ap=ls;m.md=md});else MUS.push({t,a,lv,r:r||'pop',ap:ls,md})})}
+/* ritmo corrigido pelo Rafael (12/12) */
+const RFIX={'Trem Bala':'baiao','Trevo (Tu)':'baiao'};MUS.forEach(m=>{if(RFIX[m.t])m.r=RFIX[m.t]});
 window.rvMUS=MUS;
 const LV=['Todas','Iniciante','Intermediário','Avançado'];
 const RIT=[['','TODOS']].concat(R.filter(r=>(r.g||'rit')==='rit').map(r=>[r.id,r.name]));
@@ -3169,10 +3171,16 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
  /* Contagem e Letra controladas pela barra de baixo (Rafael 12/12): play/pausa, parar, andamento e volume.
     No andamento da gravação o áudio toca 100% original; fora dele o navegador ajusta a velocidade mantendo o tom. */
  au.preservesPitch=true;au.mozPreservesPitch=true;au.webkitPreservesPitch=true;let armed='';
- const fxRid=()=>{const m=/fix-([a-z]+)-\d+\.mp3/.exec(armed);return m&&m[1]};
- const fxBase=()=>{const g=typeof CNTSYNC!=='undefined'&&CNTSYNC[fxRid()];return g?Math.round(60/(g.P*g.k)):90};
+ const fxRid=()=>{const m=/fix-([a-z]+)-\d+\.mp3/.exec(armed);return m&&m[1]};const fxN=()=>{const m=/fix-[a-z]+-(\d+)\.mp3/.exec(armed);return m?+m[1]:1};
+ const fxBase=()=>{const g=fxGrid(fxRid(),fxN(),0);return g?Math.round(fxTempo(g)):90};
+ /* Gravações em outros andamentos (item 6): toca a gravação mais próxima do andamento escolhido e só estica o resto; ao trocar no meio, continua do mesmo ponto da música */
+ let G=null;window.rvFixG=null;
+ function fxSet(){const g=fxPick(fxRid(),fxN(),fxBpm());if(!g){au.playbackRate=1;return}const abs=new URL(g.src,location.href).href;
+  if(au.src!==abs){const old=G,was=!au.paused,t=au.currentTime;au.src=g.src;
+   if(old&&t>0){const tn=Math.max(0,g.a+(t-old.a)*g.P/old.P);const sk=()=>{au.removeEventListener('loadedmetadata',sk);try{au.currentTime=tn}catch(e){}};au.addEventListener('loadedmetadata',sk);if(was)au.play().catch(()=>{})}}
+  G=g;window.rvFixG=g;const r=fxBpm()/fxTempo(g);au.playbackRate=Math.abs(r-1)<1e-3?1:r}
  const fxBpm=()=>{const b=fxBase(),v=+store.get('fxbpm_'+fxRid(),b);return v>=30&&v<=220?v:b};
- const fxRate=()=>{const r=fxBpm()/fxBase();au.playbackRate=Math.abs(r-1)<1e-3?1:r};
+ const fxRate=fxSet;
  const fxVol=()=>{const v=document.getElementById('rvol');au.volume=v?Math.max(0,Math.min(1,+v.value/100)):1};
  document.addEventListener('input',e=>{if(e.target&&e.target.id==='rvol')fxVol()});
  const tb=()=>{try{RTB.sync()}catch(e){}};
@@ -3180,16 +3188,16 @@ up();addEventListener('resize',up);new ResizeObserver(up).observe(m);document.ad
  au.addEventListener('pause',()=>{if(armed&&curSrc===armed)try{RTB.paused()}catch(e){}});
  au.addEventListener('ended',()=>{try{RTB.reset()}catch(e){}});
  window.rvFix={active:()=>!!armed&&!document.getElementById('rstudy').hidden,
-  play(){if(curSrc!==armed){curSrc=armed;au.src=armed}fxRate();fxVol();if(typeof stop==='function'){try{stop()}catch(e){}}au.play().catch(()=>{});paint()},
+  play(){if(curSrc!==armed){curSrc=armed;G=null}fxRate();fxVol();if(typeof stop==='function'){try{stop()}catch(e){}}au.play().catch(()=>{});paint()},
   pause(){au.pause();paint()},playing:()=>curSrc===armed&&!au.paused,bpm:fxBpm,
-  setBpm(v){store.set('fxbpm_'+fxRid(),Math.max(30,Math.min(220,Math.round(v))));fxRate();tb()},
+  setBpm(v){store.set('fxbpm_'+fxRid(),Math.max(30,Math.min(220,Math.round(v))));if(curSrc===armed)fxRate();tb()},
   disarm(){armed='';au.pause();paint();try{RTB.reset()}catch(e){}tb()}};
  document.addEventListener('click',e=>{const b=e.target.closest('#rtb .tb-stop');if(b&&window.rvFix.active()){au.currentTime=0;paint()}});
  const fmt=t=>isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'0:00';
  function paint(){document.querySelectorAll('[data-asrc]').forEach(b=>{const on=b.dataset.asrc===curSrc&&!au.paused;b.classList.toggle('on',on);b.classList.toggle('armed',b.dataset.asrc===armed);const i=b.querySelector('.ai');if(i)i.innerHTML=on?PA:PI});
   document.querySelectorAll('.aprog').forEach(pg=>{const act=pg.dataset.for===curSrc;pg.hidden=!act;if(act){fitPg(pg);pg.querySelector('i').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%';pg.querySelector('span').textContent=fmt(au.currentTime)+' / '+fmt(au.duration)}})}
  ['play','pause','timeupdate','loadedmetadata','ended'].forEach(e=>au.addEventListener(e,paint));
- function play(src){const isFx=src.indexOf('/fix-')>=0;if(isFx&&armed!==src){try{RTB.reset()}catch(e){}}if(isFx)armed=src;if(curSrc===src&&!au.paused){au.pause();tb();return}if(curSrc!==src){curSrc=src;au.src=src}if(isFx){fxRate();fxVol()}
+ function play(src){const isFx=src.indexOf('/fix-')>=0;if(isFx&&armed!==src){try{RTB.reset()}catch(e){}}if(isFx)armed=src;if(curSrc===src&&!au.paused){au.pause();tb();return}if(curSrc!==src){curSrc=src;G=null;window.rvFixG=null;if(!isFx)au.src=src}if(isFx){fxRate();fxVol()}
   if(typeof stop==='function'&&src.indexOf('/fix-')>=0){try{stop()}catch(e){}}au.play().catch(()=>{});tb()}
  document.addEventListener('click',e=>{const b=e.target.closest('[data-asrc]');if(b){e.preventDefault();play(b.dataset.asrc);return}
   const pg=e.target.closest('.aprog');if(pg&&au.duration){const r=pg.querySelector('b').getBoundingClientRect();au.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*au.duration}});
@@ -3212,22 +3220,32 @@ addEventListener('resize',()=>document.querySelectorAll('.fixbox .aprog:not([hid
    Grade medida em cada áudio: a = um tempo 1 (s), P = intervalo entre batidas da grade (s), C = batidas da grade por compasso, k = batidas da grade por número falado, s = início da contagem falada (s) */
 const CNTSYNC={rock:{a:3.4190,P:.85716,C:4,k:1,s:6.6},funk:{a:3.1896,P:.80003,C:4,k:1,s:6.2},baiao:{a:6.8467,P:.42858,C:4,k:2,s:6.6},balada:{a:2.5650,P:.42859,C:6,k:1,s:2.4},
  valsa:{a:0,P:.74997,C:3,k:1,s:0},guarania:{a:2.1084,P:.70588,C:3,k:1,s:0},reggae:{a:2.993,P:.75,C:4,k:1,s:0},country:{a:1.9876,P:1.00004,C:2,k:1,s:0},pop:{a:3.4190,P:.85716,C:4,k:1,s:6.6},fox:{a:5.347,P:.6665,C:4,k:1,s:5.2}};
+/* Gravações da Fixação em outros andamentos (Rafael 12/12, pasta "Gravaçao Ritmo 2027"): FXV['rid-n'][bpm] = grade {a,P,s} medida em audio/fix-rid-n-bpm.mp3.
+   O andamento de cada arquivo é 60/(P*k). Pop usa as gravações do Rock. FXB corrige a grade do arquivo base quando ele não tem o andamento do CNTSYNC (Letra da Guarânia é 70). */
+const FXV={"baiao-1":{"100":{"a":4.7927,"P":0.30001,"s":4.62},"85":{"a":5.6385,"P":0.35295,"s":5.44}},"baiao-2":{"100":{"a":4.7927,"P":0.30001,"s":4.62},"85":{"a":5.6385,"P":0.35295,"s":5.44}},"baiao-3":{"100":{"a":4.8176,"P":0.30001,"s":4.64},"85":{"a":5.6434,"P":0.35295,"s":5.44}},"balada-1":{"55":{"a":3.2645,"P":0.54548,"s":3.05},"85":{"a":2.1124,"P":0.35296,"s":1.98}},"balada-2":{"55":{"a":3.2745,"P":0.54548,"s":3.06},"85":{"a":2.1473,"P":0.35296,"s":2.01}},"country-1":{"80":{"a":1.4907,"P":0.75003},"90":{"a":1.4049,"P":0.66669}},"country-2":{"80":{"a":1.4907,"P":0.75003},"90":{"a":1.3201,"P":0.66669}},"fox-1":{"100":{"a":4.8123,"P":0.59985,"s":4.68},"115":{"a":4.1796,"P":0.52161,"s":4.06}},"fox-2":{"100":{"a":4.8123,"P":0.59985,"s":4.68},"115":{"a":4.1846,"P":0.52161,"s":4.07}},"funk-1":{"50":{"a":4.7894,"P":1.20005,"s":9.3},"90":{"a":2.658,"P":0.66669,"s":5.17}},"funk-2":{"50":{"a":4.7894,"P":1.20005,"s":9.3},"90":{"a":2.658,"P":0.66669,"s":5.17}},"guarania-1":{"100":{"a":1.7921,"P":0.6},"70":{"a":2.5602,"P":0.85714}},"guarania-2":{"100":{"a":1.4709,"P":0.49412},"85":{"a":1.7363,"P":0.58131}},"reggae-1":{"100":{"a":2.4293,"P":0.6},"120":{"a":1.9953,"P":0.5}},"reggae-2":{"100":{"a":2.3944,"P":0.6},"120":{"a":1.9953,"P":0.5}},"rock-1":{"120":{"a":1.9894,"P":0.50001,"s":3.85},"90":{"a":2.6592,"P":0.66668,"s":5.13}},"rock-2":{"120":{"a":1.9894,"P":0.50001,"s":3.85},"90":{"a":2.6542,"P":0.66668,"s":5.13}},"valsa-1":{"100":{"a":0.01,"P":0.59998},"90":{"a":0.01,"P":0.66664}},"valsa-2":{"100":{"a":0.0,"P":0.59998},"90":{"a":0.0,"P":0.66664}}};
+const FXB={'guarania-2':{a:2.105,P:.85714,s:0}};
+function fxGrid(rid,n,bpm){if(!rid)return null;const r0=rid==='pop'?'rock':rid,c=CNTSYNC[rid]||CNTSYNC[r0];if(!c)return null;
+ if(!bpm)return Object.assign({},c,FXB[r0+'-'+n]||{},{rid,n,bpm:0,src:'audio/fix-'+r0+'-'+n+'.mp3'});
+ const v=(FXV[r0+'-'+n]||{})[bpm];return v?Object.assign({},c,{s:0},v,{rid,n,bpm,src:'audio/fix-'+r0+'-'+n+'-'+bpm+'.mp3'}):null}
+function fxTempo(g){return 60/(g.P*g.k)}
+function fxPick(rid,n,t){const r0=rid==='pop'?'rock':rid,L=[fxGrid(rid,n,0)].concat(Object.keys(FXV[r0+'-'+n]||{}).map(b=>fxGrid(rid,n,+b))).filter(Boolean);
+ return L.sort((x,y)=>Math.abs(Math.log(t/fxTempo(x)))-Math.abs(Math.log(t/fxTempo(y))))[0]||null}
 (function(){let lastN=null,lastEl=null;
  function loop(){requestAnimationFrame(loop);const au=window.rvFixAu;if(!au||au.paused){if(lastEl){lastEl.classList.remove('cnton');lastEl=null}lastN=null;return}
-  const m=/fix-([a-z]+)-1\.mp3/.exec(au.src||'');const g=m&&CNTSYNC[m[1]];if(!g)return;const t=au.currentTime;if(t<g.s)return;
+  const g=window.rvFixG;if(!g||g.n!==1||!(au.src||'').endsWith(g.src))return;const t=au.currentTime;if(t<g.s)return;
   const n=Math.round((t-g.a)/g.P),dt=t-(g.a+n*g.P);if(dt<-.03||dt>.3||n===lastN)return;lastN=n;
   const rel=((n%g.C)+g.C)%g.C;if(rel%g.k)return;const num=rel/g.k;
   const sl=[...document.querySelectorAll('#bar .slot')].filter(x=>{const c=x.querySelector('.cnt');return c&&c.classList.contains('b')});const el=sl[num];
   if(lastEl)lastEl.classList.remove('cnton');if(!el)return;void el.offsetWidth;el.classList.add('cnton');lastEl=el}
  requestAnimationFrame(loop)})();
 /* Exemplos no YouTube por ritmo (item 4): músicas do Repertório (apostila primeiro, depois Iniciante); YTEX[rid] = [{t,a,url}] fixa vídeos escolhidos pelo professor */
-const YTEX={};
+const YTEX={fox:[null,null,{t:'Dias Melhores',a:'Jota Quest'}]};/* null = escolha automática */
 (function(){const YI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#e0262b"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/></svg>';
  const yq=m=>'https://www.youtube.com/results?search_query='+encodeURIComponent((m.t.replace(/\s*\((vers[aã]o\s*\d+|facilitado)\)\s*/i,' ')+' '+(m.a&&!/Tradicional|Folclore/.test(m.a)?m.a:'')).replace(/\s+/g,' ').trim());
- function pick(id){if(YTEX[id])return YTEX[id];const M=(window.rvMUS||[]).filter(m=>m.r===id&&m.t);const sc=m=>(m.ap?0:10)+(m.lv||3)+(m.url?-.5:0);return M.slice().sort((a,b)=>sc(a)-sc(b)||a.t.localeCompare(b.t,'pt')).slice(0,3)}
+ function pick(id){const M=(window.rvMUS||[]).filter(m=>m.r===id&&m.t);const sc=m=>(m.ap?0:10)+(m.lv||3)+(m.url?-.5:0);const X=YTEX[id]||[],fx=X.filter(Boolean).map(x=>x.t);const au=M.filter(m=>fx.indexOf(m.t)<0).sort((a,b)=>sc(a)-sc(b)||a.t.localeCompare(b.t,'pt'));const out=[];for(let i=0;i<3;i++)out.push(X[i]||au.shift()||null);return out}
  function draw(id){/* Rafael 12/12: sem seção nova; os "Em breve" da Apreciação viram exemplos do YouTube */
   const off=[...document.querySelectorAll('#aprc .arow.aoff')];if(!off.length)return;let r;try{r=R.find(x=>x.id===id)}catch(e){}if(!r||(r.g||'rit')!=='rit')return;const L=pick(id);
-  off.forEach((row,i)=>{const m=L[i];if(!m)return;const a=document.createElement('a');a.className='arow ayt';a.target='_blank';a.rel='noopener';a.href=m.url&&/youtu/.test(m.url)?m.url:yq(m);a.title='Abrir no YouTube';
+  off.forEach(row=>{const i=+((/Exemplo (\d)/.exec(row.textContent)||[])[1]||0)-1;const m=L[i];if(i<0||!m)return;const a=document.createElement('a');a.className='arow ayt';a.target='_blank';a.rel='noopener';a.href=m.url&&/youtu/.test(m.url)?m.url:yq(m);a.title='Abrir no YouTube';
    a.innerHTML='<span class="ai">'+YI+'</span><span class="at"><b>Exemplo '+(i+1)+'</b><small>'+esc(m.t.replace(/\s*\(facilitado\)/i,''))+(m.a&&!/Tradicional|Folclore/.test(m.a)?' · '+esc(m.a):'')+'</small></span>';row.replaceWith(a)})}
  const go=()=>{try{draw(cur.id)}catch(e){}};
  const w=()=>{if(window.rvAud&&!rvAud._yt){const o=rvAud.render;rvAud.render=id=>{o(id);try{draw(id)}catch(e){}};rvAud._yt=1}};w();setTimeout(()=>{w();go()},0);
@@ -3247,8 +3265,8 @@ const LETRA={rock:['Bom','xi','Bom','xi','Bom','Bom'],reggae:['Ca-','ra-','me-',
   const show=!!(rs&&!rs.hidden&&ch&&/Letra/.test(ch.textContent));if(!show){if(!el.hidden)el.hidden=true;return}
   const bar=document.querySelector('#rstudy #bar');if(!bar)return;if(el.previousElementSibling!==bar)bar.after(el);
   let r;try{r=cur}catch(e){return}if(!r)return;const fn=(/-(\d+)\.mp3/.exec(ch.dataset.asrc||'')||[])[1]||'2';if(key!==r.id+'|'+r.p+'|'+fn)build(r,fn);if(el.hidden)el.hidden=false;fit(bar);
-  const au=window.rvFixAu;let i=-1;const m=au&&!au.paused&&/fix-([a-z]+)-([2-9])\.mp3/.exec(au.src||'');const g=m&&typeof CNTSYNC!=='undefined'&&CNTSYNC[m[1]];
-  if(g&&m[1]===r.id){const sub=r.sub||2,n=(r.p||'').trim().split(/\s+/).length,t=au.currentTime,st=Math.max(g.s||0,g.a+g.C*g.P-.15);
+  const au=window.rvFixAu;let i=-1;const g=au&&!au.paused&&window.rvFixG;
+  if(g&&g.n>=2&&g.rid===r.id&&(au.src||'').endsWith(g.src)){const sub=r.sub||2,n=(r.p||'').trim().split(/\s+/).length,t=au.currentTime,st=Math.max(g.s||0,g.a+g.C*g.P-.15);
    if(t>=st){const pos=(t-g.a)/g.P*sub+.08;i=((Math.floor(pos)%n)+n)%n}}
   if(i>=0){const sp=el.querySelectorAll('.lts');while(i>0&&sp[i]&&sp[i].classList.contains('rest'))i--}
   else{const on=bar.querySelector('.slot.on');if(on)i=[...bar.querySelectorAll('.slot')].indexOf(on)}
