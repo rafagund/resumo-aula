@@ -3225,9 +3225,10 @@ const YTEX={};
 (function(){const YI='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="#e0262b"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/></svg>';
  const yq=m=>'https://www.youtube.com/results?search_query='+encodeURIComponent((m.t.replace(/\s*\((vers[aã]o\s*\d+|facilitado)\)\s*/i,' ')+' '+(m.a&&!/Tradicional|Folclore/.test(m.a)?m.a:'')).replace(/\s+/g,' ').trim());
  function pick(id){if(YTEX[id])return YTEX[id];const M=(window.rvMUS||[]).filter(m=>m.r===id&&m.t);const sc=m=>(m.ap?0:10)+(m.lv||3)+(m.url?-.5:0);return M.slice().sort((a,b)=>sc(a)-sc(b)||a.t.localeCompare(b.t,'pt')).slice(0,3)}
- function draw(id){const vp=document.querySelector('#v-ritmos .vapr');if(!vp)return;let el=document.getElementById('ytex');if(!el){el=document.createElement('div');el.id='ytex';el.className='ytex';vp.after(el)}
-  let r;try{r=R.find(x=>x.id===id)}catch(e){}const L=r&&(r.g||'rit')==='rit'?pick(id):[];el.hidden=!L.length;if(!L.length)return;
-  el.innerHTML='<span class="ytl">Exemplos no YouTube</span>'+L.map(m=>'<a class="chip yta" target="_blank" rel="noopener" href="'+esc(m.url&&/youtu/.test(m.url)?m.url:yq(m))+'">'+YI+'<b>'+esc(m.t.replace(/\s*\(facilitado\)/i,''))+'</b>'+(m.a?'<small>'+esc(m.a)+'</small>':'')+'</a>').join('')}
+ function draw(id){/* Rafael 12/12: sem seção nova; os "Em breve" da Apreciação viram exemplos do YouTube */
+  const off=[...document.querySelectorAll('#aprc .arow.aoff')];if(!off.length)return;let r;try{r=R.find(x=>x.id===id)}catch(e){}if(!r||(r.g||'rit')!=='rit')return;const L=pick(id);
+  off.forEach((row,i)=>{const m=L[i];if(!m)return;const a=document.createElement('a');a.className='arow ayt';a.target='_blank';a.rel='noopener';a.href=m.url&&/youtu/.test(m.url)?m.url:yq(m);a.title='Abrir no YouTube';
+   a.innerHTML='<span class="ai">'+YI+'</span><span class="at"><b>Exemplo '+(i+1)+'</b><small>'+esc(m.t.replace(/\s*\(facilitado\)/i,''))+(m.a&&!/Tradicional|Folclore/.test(m.a)?' · '+esc(m.a):'')+'</small></span>';row.replaceWith(a)})}
  const go=()=>{try{draw(cur.id)}catch(e){}};
  const w=()=>{if(window.rvAud&&!rvAud._yt){const o=rvAud.render;rvAud.render=id=>{o(id);try{draw(id)}catch(e){}};rvAud._yt=1}};w();setTimeout(()=>{w();go()},0);
  document.addEventListener('click',e=>{if(e.target.closest('#mpick .chip,.tabs [data-tab=ritmos]'))setTimeout(go,60)})})();
@@ -3659,7 +3660,7 @@ h3.mmh{display:inline-block;padding:10px 26px;border:1px solid var(--mml);border
  setInterval(draw,700);setTimeout(draw,300)})();
 </script>
 <style id="rpap">#v-repertorio .rp-ap{flex:none}#v-repertorio .rp-ap[aria-pressed=true]{background:#f2f2f2;color:#111;border-color:#f2f2f2}</style>
-<style id="ytexs">.ytex{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:14px auto 0}.ytex .ytl{font:600 13px Inter,system-ui,sans-serif;color:var(--muted);margin-right:4px}.ytex .yta{display:inline-flex;align-items:center;gap:7px;text-decoration:none;min-height:36px;padding:4px 14px 4px 10px}.ytex .yta svg{width:22px;height:22px;flex:none}.ytex .yta b{font-weight:600;font-size:13px}.ytex .yta small{font-size:12px;color:var(--muted)}html[data-vt=arpejo] .ytex{display:none}</style>
+<style id="ytexs">#aprc .arow.ayt{text-decoration:none;color:inherit}#aprc .arow.ayt .ai{border:0;background:none}#aprc .arow.ayt .ai svg{width:26px;height:26px}#aprc .arow.ayt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:200px}</style>
 <style id="letra">.ltrow{display:grid;justify-items:center;align-items:start;margin:clamp(4px,1vh,12px) auto 0;min-height:clamp(34px,5vh,52px)}
 .ltrow.soon{display:flex;justify-content:center}.ltrow .ltsoon{font:500 15px Inter,system-ui,sans-serif;color:var(--muted)}
 .ltrow .lts{font:700 clamp(18px,2.3vw,34px)/1.1 Inter,system-ui,sans-serif;color:#cfcfcf;white-space:nowrap;transition:transform .14s ease,color .14s ease,opacity .2s,text-shadow .14s;transform-origin:50% 60%}
