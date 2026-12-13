@@ -93,7 +93,7 @@ function senhaAleatoria() {
 async function enviarEmailSenha(env, email) {
   const r = await fetch(IT + 'accounts:sendOobCode?key=' + env.FIREBASE_API_KEY, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Referer: 'https://noteyou.com.br/violao/' },
+    headers: { 'Content-Type': 'application/json', Referer: 'https://everfinger.com.br/app' },
     body: JSON.stringify({ requestType: 'PASSWORD_RESET', email }),
   });
   if (!r.ok) throw new Error('e-mail de senha: ' + (await r.text()));

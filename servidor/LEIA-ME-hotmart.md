@@ -2,7 +2,7 @@
 
 Como funciona: o aluno compra na Hotmart → a Hotmart avisa o servidor (Webhook) → o servidor cria a conta dele no Firebase e o Firebase manda um e-mail "crie sua senha". Se ele cancelar, pedir reembolso ou der chargeback, a conta é desativada e o app volta para a tela de login.
 
-O servidor é o arquivo `hotmart-worker.js`, rodando grátis na Cloudflare (onde já está o DNS do noteyou.com.br). Não precisa de plano pago no Firebase nem de conta nova.
+O servidor é o arquivo `hotmart-worker.js`, rodando grátis na Cloudflare (onde já estão os seus domínios). Não precisa de plano pago no Firebase nem de conta nova.
 
 ## 1. Pegar a chave do Firebase (2 min)
 1. Abra console.firebase.google.com → projeto **SEMPRE DEDO**.
@@ -14,7 +14,7 @@ O servidor é o arquivo `hotmart-worker.js`, rodando grátis na Cloudflare (onde
 1. Firebase → **Authentication** → aba **Modelos** (Templates) → **Redefinição de senha**.
 2. Lápis para editar. Idioma: português. Nome do remetente: `Everfinger`.
 3. Assunto: `Seu acesso ao Everfinger: crie sua senha`.
-4. Texto sugerido: "Olá! Use o link abaixo para criar ou trocar sua senha do Everfinger. Depois entre em noteyou.com.br/violao com este e-mail."
+4. Texto sugerido: "Olá! Use o link abaixo para criar ou trocar sua senha do Everfinger. Depois entre em everfinger.com.br/app com este e-mail."
    (O mesmo e-mail serve para o "Esqueci minha senha".)
 
 ## 3. Criar o servidor na Cloudflare (5 min)
