@@ -14,6 +14,11 @@
  *   NIVEIS            (texto, opcional) liga uma oferta ou produto a um nível, por exemplo
  *                     {"abc123":0,"def456":1,"ghi789":2,"prof01":3}
  *                     0 Iniciante, 1 Intermediário, 2 Avançado, 3 Professor (vê tudo).
+ *   RESEND_KEY        (segredo, opcional) chave do Resend: o e-mail de senha sai de acesso@everfinger.com.br, em português.
+ *                     Sem ela, usa o e-mail padrão do Firebase.
+ *   EMAIL_DE          (texto, opcional) remetente, padrão: Everfinger <acesso@everfinger.com.br>
+ *
+ * Rota /senha: o "Esqueci minha senha" do app chama POST /senha {"email"} e recebe o mesmo e-mail.
  */
 
 const LIBERA = new Set(['PURCHASE_APPROVED', 'PURCHASE_COMPLETE']);

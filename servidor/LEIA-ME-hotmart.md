@@ -58,3 +58,13 @@ Sem `NIVEIS`, o aluno escolhe o nível sozinho em Trilhas.
 
 ## Se algo falhar
 Worker → **Logs** (Observabilidade) mostra cada aviso da Hotmart. Quando o servidor dá erro, a Hotmart tenta de novo sozinha. Em último caso, crie o aluno à mão como antes.
+
+## 6. E-mail de senha com o domínio everfinger.com.br (Resend)
+O e-mail padrão do Firebase sai em inglês, de `noreply@everfinger-2674a.firebaseapp.com`, e o Gmail costuma mandar para o spam. Com o Resend (grátis até 3.000 e-mails por mês) ele sai de `acesso@everfinger.com.br`, em português, com o nome Everfinger.
+1. Crie a conta em resend.com.
+2. **Domains** → **Add Domain** → `everfinger.com.br` (região: São Paulo, se aparecer).
+3. Clique em **Auto configure** (Cloudflare) ou copie os registros DNS para Cloudflare → everfinger.com.br → **DNS** → **Records**, com a nuvem cinza (DNS only). Espere ficar **Verified**.
+4. **API Keys** → **Create API Key** (permissão *Sending access*) → copie a chave (começa com `re_`).
+5. No Worker → Settings → **+ Add variable**: `RESEND_KEY`, valor = a chave, **Secret**.
+6. **Edit code** → cole a versão nova do `hotmart-worker.js` → **Deploy**.
+7. Teste: no app, "Esqueci minha senha" com o seu e-mail (depois que o site estiver atualizado), ou uma compra teste.
