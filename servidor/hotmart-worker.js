@@ -3,7 +3,8 @@
  * Roda como um Cloudflare Worker (grátis). Cole este arquivo inteiro no editor do Worker.
  *
  * Compra aprovada  -> cria a conta (ou reativa) e manda o e-mail "crie sua senha".
- * Cancelamento, reembolso, pedido de reembolso, chargeback -> desativa a conta (o app volta para a tela de login).
+ * Reembolso, pedido de reembolso, chargeback, compra cancelada -> desativa a conta (o app volta para a tela de login).
+ * Cancelamento da assinatura -> o aluno usa até o fim do período pago (claim "ate"); depois o app pede para renovar.
  *
  * Variáveis do Worker (Settings > Variables and Secrets):
  *   HOTTOK            (segredo) o código hottok da tela de Webhook da Hotmart
@@ -22,7 +23,10 @@
  */
 
 const LIBERA = new Set(['PURCHASE_APPROVED', 'PURCHASE_COMPLETE']);
-const BLOQUEIA = new Set(['PURCHASE_CANCELED', 'PURCHASE_REFUNDED', 'PURCHASE_CHARGEBACK', 'PURCHASE_PROTEST', 'SUBSCRIPTION_CANCELLATION']);
+const BLOQUEIA = new Set(['PURCHASE_CANCELED', 'PURCHASE_REFUNDED', 'PURCHASE_CHARGEBACK', 'PURCHASE_PROTEST']);
+// Cancelar a assinatura só para as próximas cobranças: o aluno usa até o fim do período pago (claim "ate").
+const CANCELA = 'SUBSCRIPTION_CANCELLATION';
+const DIA = 86400000;
 const IT = 'https://identitytoolkit.googleapis.com/v1/';
 
 export default {
@@ -44,7 +48,7 @@ export default {
     const produto = String((d.product && d.product.id) || '');
     const oferta = String((d.purchase && d.purchase.offer && d.purchase.offer.code) || (d.offer && d.offer.code) || '');
 
-    if (!LIBERA.has(nome) && !BLOQUEIA.has(nome)) return ok('ignorado: ' + nome);
+    if (!LIBERA.has(nome) && !BLOQUEIA.has(nome) && nome !== CANCELA) return ok('ignorado: ' + nome);
     if (!email) return ok('sem e-mail');
     if (/@example\.(com|org)$/.test(email)) return ok('teste da Hotmart recebido: ' + nome);
     const lista = String(env.PRODUTOS || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -58,6 +62,18 @@ export default {
       if (BLOQUEIA.has(nome)) {
         if (user && !user.disabled) await fb.atualizar({ localId: user.localId, disableUser: true });
         return ok('bloqueado: ' + email);
+      }
+
+      if (nome === CANCELA) {
+        if (!user) return ok('cancelamento sem conta: ' + email);
+        // conta já bloqueada (reembolso, chargeback) continua bloqueada
+        if (user.disabled) return ok('cancelamento: conta já bloqueada: ' + email);
+        const fim = fimDoPeriodo(d);
+        let at = {};
+        try { at = JSON.parse(user.customAttributes || '{}'); } catch (e) {}
+        at.ate = fim.ate;
+        await fb.atualizar({ localId: user.localId, customAttributes: JSON.stringify(at) });
+        return ok('cancelamento: ' + email + ' usa até ' + new Date(fim.ate).toISOString().slice(0, 10) + ' (' + fim.pelo + ')');
       }
 
       let niveis = {};
@@ -88,7 +104,11 @@ export default {
         let at = {};
         try { at = JSON.parse(user.customAttributes || '{}'); } catch (e) {}
         // a compra mais recente manda: troca de plano para cima ou para baixo muda o nível
-        if (at.nivel !== nivel) { at.nivel = nivel; mud.customAttributes = JSON.stringify(at); }
+        let muda = at.nivel !== nivel;
+        at.nivel = nivel;
+        // compra nova ou assinatura de novo: tira a data de fim de um cancelamento anterior
+        if (nome === 'PURCHASE_APPROVED' && at.ate != null) { delete at.ate; muda = true; }
+        if (muda) mud.customAttributes = JSON.stringify(at);
       }
       if (Object.keys(mud).length > 1) await fb.atualizar(mud);
       // reativada, ou conta que nunca entrou no app (ex.: o envio do e-mail falhou numa tentativa anterior)
@@ -100,6 +120,25 @@ export default {
     }
   },
 };
+
+// Fim do período pago: a próxima cobrança que não vai acontecer. Sem data usável, conta a partir do cancelamento
+// (ou de hoje) um mês, ou um ano se o plano for anual. Nunca bloqueia na hora e nunca deixa aberto para sempre.
+function data(v) {
+  if (v == null || v === '') return null;
+  const n = typeof v === 'number' || /^\d+$/.test(String(v)) ? +v : Date.parse(v);
+  if (!isFinite(n)) return null;
+  return n < 1e11 ? n * 1000 : n;
+}
+function fimDoPeriodo(d) {
+  const s = d.subscription || {};
+  const agora = Date.now();
+  const prox = data(d.date_next_charge) || data(s.date_next_charge) || data(s.next_charge_date);
+  if (prox && prox > agora - 400 * DIA && prox < agora + 400 * DIA) return { ate: prox, pelo: 'próxima cobrança' };
+  const plano = [s.plan && s.plan.name, d.plan && d.plan.name, d.purchase && d.purchase.offer && d.purchase.offer.description].join(' ').toLowerCase();
+  const anual = /anual|annual/.test(plano);
+  const base = data(d.cancellation_date) || data(s.cancellation_date) || agora;
+  return { ate: Math.max(base, agora) + (anual ? 366 : 31) * DIA, pelo: 'sem data da Hotmart, ' + (anual ? '1 ano' : '1 mês') };
+}
 
 function nivelPeloNome(t) {
   const n = String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
