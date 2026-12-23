@@ -22,6 +22,8 @@ const IT = 'https://identitytoolkit.googleapis.com/v1/';
 
 export default {
   async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.pathname === '/senha') return esqueciSenha(req, env);
     if (req.method === 'GET') return new Response('Everfinger webhook ativo.');
     if (req.method !== 'POST') return new Response('Método não aceito', { status: 405 });
 
@@ -61,7 +63,7 @@ export default {
       if (!user) {
         const novo = await fb.criar({ email, password: senhaAleatoria(), displayName: nomeAluno || undefined, emailVerified: true });
         if (nivel != null) await fb.atualizar({ localId: novo.localId, customAttributes: JSON.stringify({ nivel }) });
-        await enviarEmailSenha(env, email);
+        await enviarEmailSenha(env, email, fb, nomeAluno, true);
         return ok('criado: ' + email);
       }
 
@@ -75,7 +77,7 @@ export default {
       }
       if (Object.keys(mud).length > 1) await fb.atualizar(mud);
       // reativada, ou conta que nunca entrou no app (ex.: o envio do e-mail falhou numa tentativa anterior)
-      if (user.disabled || (!user.lastLoginAt && nome === 'PURCHASE_APPROVED')) await enviarEmailSenha(env, email);
+      if (user.disabled || (!user.lastLoginAt && nome === 'PURCHASE_APPROVED')) await enviarEmailSenha(env, email, fb, nomeAluno, true);
       return ok('liberado: ' + email);
     } catch (e) {
       // 500 faz a Hotmart tentar de novo mais tarde.
@@ -91,14 +93,66 @@ function senhaAleatoria() {
   return b64u(b);
 }
 
-async function enviarEmailSenha(env, email) {
-  const r = await fetch(IT + 'accounts:sendOobCode?key=' + env.FIREBASE_API_KEY, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Referer: 'https://everfinger.com.br/app', 'X-Firebase-Locale': 'pt-BR' },
-    body: JSON.stringify({ requestType: 'PASSWORD_RESET', email }),
-  });
-  if (!r.ok) throw new Error('e-mail de senha: ' + (await r.text()));
+const APP = 'https://everfinger.com.br/app';
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
+
+// "Esqueci minha senha" do app: POST /senha {"email": "..."}
+async function esqueciSenha(req, env) {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+  if (req.method !== 'POST') return new Response('Método não aceito', { status: 405, headers: CORS });
+  let email = '';
+  try { email = String((await req.json()).email || '').trim().toLowerCase(); } catch (e) {}
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return new Response('e-mail inválido', { status: 400, headers: CORS });
+  try {
+    const fb = await firebase(JSON.parse(env.FIREBASE_SA));
+    const user = await fb.buscar(email);
+    // resposta igual exista ou não a conta, para não revelar quem é aluno
+    if (user && !user.disabled) await enviarEmailSenha(env, email, fb, user.displayName || '', false);
+    return new Response('ok', { headers: CORS });
+  } catch (e) {
+    return new Response('erro: ' + e.message, { status: 500, headers: CORS });
+  }
 }
+
+// Gera o link de criar/trocar senha pela conta de serviço e manda pelo Resend (remetente @everfinger.com.br, em português).
+// Sem RESEND_KEY, cai no e-mail padrão do Firebase.
+async function enviarEmailSenha(env, email, fb, nome, novo) {
+  if (!env.RESEND_KEY) {
+    const r = await fetch(IT + 'accounts:sendOobCode?key=' + env.FIREBASE_API_KEY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Referer: APP, 'X-Firebase-Locale': 'pt-BR' },
+      body: JSON.stringify({ requestType: 'PASSWORD_RESET', email }),
+    });
+    if (!r.ok) throw new Error('e-mail de senha: ' + (await r.text()));
+    return;
+  }
+  const j = await fb.link({ requestType: 'PASSWORD_RESET', email, returnOobLink: true, continueUrl: APP });
+  const u = new URL(j.oobLink);
+  u.searchParams.set('lang', 'pt-BR');
+  const link = u.toString();
+  const ola = nome ? 'Olá, ' + esc(nome.split(' ')[0]) + '!' : 'Olá!';
+  const titulo = novo ? 'Seu acesso ao Everfinger está pronto' : 'Troque sua senha do Everfinger';
+  const frase = novo
+    ? 'Obrigado pela compra! Clique no botão abaixo para criar a sua senha.'
+    : 'Recebemos um pedido para trocar a sua senha. Clique no botão abaixo para criar uma nova.';
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#161616">
+<p style="font-size:22px;font-weight:bold;margin:0 0 16px">Everfinger</p>
+<p style="font-size:16px;margin:0 0 8px">${ola}</p>
+<p style="font-size:16px;line-height:1.5;margin:0 0 24px">${frase}</p>
+<p style="margin:0 0 24px"><a href="${link}" style="display:inline-block;background:#161616;color:#fff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:999px">Criar minha senha</a></p>
+<p style="font-size:14px;line-height:1.5;color:#555;margin:0 0 8px">Depois, entre em <a href="${APP}" style="color:#161616">everfinger.com.br/app</a> com este e-mail: <b>${esc(email)}</b></p>
+<p style="font-size:13px;line-height:1.5;color:#888;margin:24px 0 0">Se você não pediu isso, pode ignorar este e-mail. O link vale por 1 hora; se expirar, use "Esqueci minha senha" no app.</p>
+</div>`;
+  const text = `${ola}\n\n${frase}\n\n${link}\n\nDepois, entre em ${APP} com este e-mail: ${email}\n\nO link vale por 1 hora; se expirar, use "Esqueci minha senha" no app.`;
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + env.RESEND_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: env.EMAIL_DE || 'Everfinger <acesso@everfinger.com.br>', to: [email], subject: titulo, html, text }),
+  });
+  if (!r.ok) throw new Error('Resend: ' + (await r.text()));
+}
+
+function esc(t) { return String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
 async function firebase(sa) {
   const tk = await tokenGoogle(sa);
@@ -113,6 +167,7 @@ async function firebase(sa) {
     async buscar(email) { const j = await call(base + ':lookup', { email: [email] }); return (j.users && j.users[0]) || null; },
     criar: body => call(base, body),
     atualizar: body => call(base + ':update', body),
+    link: body => call(IT + 'projects/' + sa.project_id + '/accounts:sendOobCode', body),
   };
 }
 
