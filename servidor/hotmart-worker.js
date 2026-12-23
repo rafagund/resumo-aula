@@ -74,7 +74,8 @@ export default {
         if (at.nivel !== nivel) { at.nivel = nivel; mud.customAttributes = JSON.stringify(at); }
       }
       if (Object.keys(mud).length > 1) await fb.atualizar(mud);
-      if (user.disabled) await enviarEmailSenha(env, email);
+      // reativada, ou conta que nunca entrou no app (ex.: o envio do e-mail falhou numa tentativa anterior)
+      if (user.disabled || (!user.lastLoginAt && nome === 'PURCHASE_APPROVED')) await enviarEmailSenha(env, email);
       return ok('liberado: ' + email);
     } catch (e) {
       // 500 faz a Hotmart tentar de novo mais tarde.
