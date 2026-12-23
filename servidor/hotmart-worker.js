@@ -42,7 +42,7 @@ export default {
     const d = ev.data || {};
     const email = String((d.buyer && d.buyer.email) || (d.subscriber && d.subscriber.email) || (d.user && d.user.email) || '').trim().toLowerCase();
     const produto = String((d.product && d.product.id) || '');
-    const oferta = String((d.purchase && d.purchase.offer && d.purchase.offer.code) || '');
+    const oferta = String((d.purchase && d.purchase.offer && d.purchase.offer.code) || (d.offer && d.offer.code) || '');
 
     if (!LIBERA.has(nome) && !BLOQUEIA.has(nome)) return ok('ignorado: ' + nome);
     if (!email) return ok('sem e-mail');
@@ -61,20 +61,24 @@ export default {
       }
 
       let niveis = {};
-      try { niveis = JSON.parse(env.NIVEIS || '{}'); } catch (e) {}
-      const nivel = oferta in niveis ? niveis[oferta] : produto in niveis ? niveis[produto] : null;
+      try { niveis = JSON.parse(String(env.NIVEIS || '{}').replace(/[\u201c\u201d\u201e\u2033]/g, '"')); } catch (e) {}
+      let nivel = oferta in niveis ? niveis[oferta] : produto in niveis ? niveis[produto] : null;
+      // Oferta sem nível conhecido: libera só o Iniciante (nunca tudo) e avisa na resposta do webhook.
+      const aviso = nivel == null ? ' · ATENÇÃO: oferta "' + oferta + '" fora do NIVEIS, liberado como Iniciante' : '';
+      if (nivel == null) nivel = 0;
+      nivel = +nivel;
       const nomeAluno = (d.buyer && d.buyer.name) || '';
 
       if (!user) {
         const novo = await fb.criar({ email, password: senhaAleatoria(), displayName: nomeAluno || undefined, emailVerified: true });
-        if (nivel != null) await fb.atualizar({ localId: novo.localId, customAttributes: JSON.stringify({ nivel }) });
+        await fb.atualizar({ localId: novo.localId, customAttributes: JSON.stringify({ nivel }) });
         await enviarEmailSenha(env, email, fb, nomeAluno, true);
-        return ok('criado: ' + email);
+        return ok('criado: ' + email + ' · nível ' + nivel + aviso);
       }
 
       const mud = { localId: user.localId };
       if (user.disabled) mud.disableUser = false;
-      if (nivel != null) {
+      {
         let at = {};
         try { at = JSON.parse(user.customAttributes || '{}'); } catch (e) {}
         // a compra mais recente manda: troca de plano para cima ou para baixo muda o nível
@@ -83,7 +87,7 @@ export default {
       if (Object.keys(mud).length > 1) await fb.atualizar(mud);
       // reativada, ou conta que nunca entrou no app (ex.: o envio do e-mail falhou numa tentativa anterior)
       if (user.disabled || (!user.lastLoginAt && nome === 'PURCHASE_APPROVED')) await enviarEmailSenha(env, email, fb, nomeAluno, true);
-      return ok('liberado: ' + email);
+      return ok('liberado: ' + email + ' · nível ' + nivel + aviso);
     } catch (e) {
       // 500 faz a Hotmart tentar de novo mais tarde.
       return new Response('erro: ' + e.message, { status: 500 });
