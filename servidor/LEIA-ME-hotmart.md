@@ -16,6 +16,7 @@ O servidor é o arquivo `hotmart-worker.js`, rodando grátis na Cloudflare (onde
 3. Assunto: `Seu acesso ao Everfinger: crie sua senha`.
 4. Texto sugerido: "Olá! Use o link abaixo para criar ou trocar sua senha do Everfinger. Depois entre em everfinger.com.br/app com este e-mail."
    (O mesmo e-mail serve para o "Esqueci minha senha".)
+   Se o Firebase disser que "as atualizações de modelos de e-mail estão indisponíveis" (acontece em projetos novos no plano grátis), pule este item: o servidor já pede o e-mail padrão do Firebase em português. Só confira em ⚙ **Configurações do projeto** → **Geral** que o **Nome público** é `Everfinger`, porque é esse nome que aparece no e-mail.
 
 ## 3. Criar o servidor na Cloudflare (5 min)
 1. dash.cloudflare.com → **Workers e Pages** → **Criar** → **Criar Worker**.
