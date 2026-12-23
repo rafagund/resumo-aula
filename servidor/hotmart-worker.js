@@ -63,8 +63,14 @@ export default {
       let niveis = {};
       try { niveis = JSON.parse(String(env.NIVEIS || '{}').replace(/[\u201c\u201d\u201e\u2033]/g, '"')); } catch (e) {}
       let nivel = oferta in niveis ? niveis[oferta] : produto in niveis ? niveis[produto] : null;
-      // Oferta sem nível conhecido: libera só o Iniciante (nunca tudo) e avisa na resposta do webhook.
-      const aviso = nivel == null ? ' · ATENÇÃO: oferta "' + oferta + '" fora do NIVEIS, liberado como Iniciante' : '';
+      // Compra com cupom chega com outro código de oferta: descobre o nível pelo nome do plano.
+      let pelo = 'oferta';
+      if (nivel == null) {
+        const nomes = [d.subscription && d.subscription.plan && d.subscription.plan.name, d.purchase && d.purchase.offer && d.purchase.offer.description];
+        for (const t of nomes) { const n = nivelPeloNome(t); if (n != null) { nivel = n; pelo = 'plano "' + t + '"'; break; } }
+      }
+      // Sem nível conhecido: libera só o Iniciante (nunca tudo) e avisa na resposta do webhook.
+      const aviso = nivel == null ? ' · ATENÇÃO: oferta "' + oferta + '" sem nível, liberado como Iniciante' : pelo === 'oferta' ? '' : ' (pelo ' + pelo + ')';
       if (nivel == null) nivel = 0;
       nivel = +nivel;
       const nomeAluno = (d.buyer && d.buyer.name) || '';
@@ -94,6 +100,15 @@ export default {
     }
   },
 };
+
+function nivelPeloNome(t) {
+  const n = String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (/professor/.test(n)) return 3;
+  if (/avancado/.test(n)) return 2;
+  if (/intermediario/.test(n)) return 1;
+  if (/iniciante/.test(n)) return 0;
+  return null;
+}
 
 function ok(t) { return new Response(t, { status: 200 }); }
 
