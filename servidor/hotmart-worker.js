@@ -121,8 +121,8 @@ export default {
   },
 };
 
-// Fim do período pago: a próxima cobrança que não vai acontecer. Sem data usável, conta a partir do cancelamento
-// (ou de hoje) um mês, ou um ano se o plano for anual. Nunca bloqueia na hora e nunca deixa aberto para sempre.
+// Fim do período pago. A Hotmart manda datas em segundos ou em milissegundos: aceita as duas.
+// Sem data usável, conta um mês (ou um ano, se o plano for anual). Nunca bloqueia na hora e nunca deixa aberto para sempre.
 function data(v) {
   if (v == null || v === '') return null;
   const n = typeof v === 'number' || /^\d+$/.test(String(v)) ? +v : Date.parse(v);
