@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Everfinger Roteiros</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Roteiros">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:D;font-weight:300;src:url(inter-Light.woff);font-display:swap}
+@font-face{font-family:D;font-weight:500;src:url(inter-Medium.woff);font-display:swap}
+@font-face{font-family:D;font-weight:600;src:url(inter-SemiBold.woff);font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:D,-apple-system,sans-serif;font-weight:500;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:3px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.fundo{position:fixed;inset:0;background:radial-gradient(60% 55% at 0 0,rgba(61,220,132,.07),transparent),radial-gradient(60% 60% at 100% 100%,rgba(124,108,240,.09),transparent),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath fill='%23fff' fill-opacity='.075' d='M9 9h2v2H9z'/%3E%3C/svg%3E")}
+.tela{position:relative;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 36px) 24px calc(env(safe-area-inset-bottom) + 48px)}
+.meio{max-width:760px;margin:0 auto}
+.pil{height:52px;padding:0 24px;border-radius:26px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:17px;white-space:nowrap}
+.pil.b{background:#fff;color:#000;font-weight:600;box-shadow:none}.pil:active{opacity:.65}.pil[disabled]{opacity:.35}
+/* lista */
+.marca{display:block;width:210px;margin:0 0 44px}
+h1{font-weight:300;font-size:46px;letter-spacing:-.03em;margin:0;line-height:1.05}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.card{display:flex;align-items:center;width:100%;border-radius:22px;background:rgba(18,18,20,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);margin-bottom:12px}
+.card .ab{flex:1;min-width:0;text-align:left;padding:22px 8px 22px 26px}
+.card b{display:block;font-weight:600;font-size:21px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card span{display:block;color:#a3a3a8;font-size:15px;margin-top:6px}
+.card .ed{width:64px;height:76px;display:grid;place-items:center;color:#c9c9ce;margin-right:8px}
+/* editor */
+.cab{display:flex;align-items:center;gap:12px;margin-bottom:22px}.cab .cresce{flex:1}
+.red{width:52px;padding:0}
+#tit{width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.16);border-radius:0;font-weight:300;font-size:34px;letter-spacing:-.02em;padding:8px 0 14px;outline-offset:6px}
+#txt{width:100%;height:calc(100vh - 330px);min-height:260px;resize:none;margin-top:18px;background:rgba(18,18,20,.92);border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border-radius:22px;padding:22px 24px;font-size:19px;line-height:1.5}
+::placeholder{color:#8a8a90;opacity:1}
+.nota{color:#a3a3a8;font-size:15px;line-height:1.45;margin:14px 2px 0}
+.apagar{color:#ff8a9c;font-size:16px;padding:14px 2px;margin-top:4px}
+/* leitura */
+#ler{position:fixed;inset:0;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#pal{position:absolute;inset:0}#pal.esp{transform:scaleX(-1)}
+#rol{position:absolute;left:0;right:0;top:0;padding:0 7vw;will-change:transform;font-size:var(--l);line-height:1.34;letter-spacing:-.012em;font-weight:500}
+#rol .col{max-width:17.5em;margin:0 auto}
+#rol p{margin:0 0 .62em}
+#rol .s{font-size:max(17px,.36em);color:#8f8f95;font-weight:600;letter-spacing:.01em;margin:1.4em 0 .7em;line-height:1.3}
+#rol .c{font-size:max(19px,.46em);color:#a9a9af;font-weight:300;letter-spacing:0;line-height:1.4;margin:0 0 1.1em;padding-left:.8em;border-left:2px solid rgba(255,255,255,.28)}
+#fimr{color:#8f8f95;font-size:.5em;font-weight:300;padding-top:.6em}
+.som{position:absolute;left:0;right:0;pointer-events:none}
+.som.a{top:0;height:32%;background:linear-gradient(#000 0,rgba(0,0,0,.86) 45%,rgba(0,0,0,.6) 82%,transparent)}
+.som.z{bottom:0;height:20%;background:linear-gradient(transparent,#000)}
+#seta{position:absolute;left:max(14px,calc(7vw - 40px));width:0;height:0;border:9px solid transparent;border-left:13px solid #fff;border-right:0;pointer-events:none}
+#pal.esp~#seta{left:auto;right:max(14px,calc(7vw - 40px));border-left:0;border-right:13px solid #fff}
+#voz{position:absolute;right:calc(env(safe-area-inset-right) + 22px);top:calc(env(safe-area-inset-top) + 20px);display:flex;align-items:center;gap:10px;color:#a3a3a8;font-size:15px}
+#voz i{width:12px;height:12px;border-radius:50%;background:#55555a}#voz.on i{background:#3ddc84}#voz.on{color:#fff}
+#barra{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:8px;border-radius:38px;background:#161618;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 18px 50px #000;transition:opacity .25s,transform .25s}
+#barra.off{opacity:0;transform:translate(-50%,24px);pointer-events:none;visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}
+#barra .q{width:52px;height:56px;border-radius:26px;display:grid;place-items:center;font-size:19px;color:#e6e6ea}#barra .q:active{background:rgba(255,255,255,.12)}
+#barra .q small{font-size:14px}#barra .d{width:1px;height:28px;background:rgba(255,255,255,.14);margin:0 4px}
+#barra .v{min-width:58px;text-align:center;font-size:15px;color:#a3a3a8;line-height:1.2}#barra .v b{display:block;color:#fff;font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+#vai{height:56px;padding:0 28px;border-radius:28px;background:#fff;color:#000;font-weight:600;font-size:18px;min-width:138px;margin:0 4px}
+#aviso{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 18px);transform:translateX(-50%);max-width:min(620px,86vw);background:#fff;color:#000;border-radius:20px;padding:14px 22px;font-size:17px;line-height:1.4;text-align:center}
+#aj{position:absolute;right:50%;transform:translateX(50%);bottom:calc(env(safe-area-inset-bottom) + 108px);width:min(480px,92vw);background:#161618;border-radius:28px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 24px 60px #000;padding:10px 24px}
+#aj .r{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1)}#aj .r:last-child{border:0}
+#aj .n{font-size:17px;font-weight:600;margin-bottom:12px}#aj .n span{display:block;font-weight:500;font-size:14px;color:#a3a3a8;margin-top:4px;line-height:1.4}
+.seg{display:flex;background:rgba(255,255,255,.07);border-radius:22px;padding:4px}.seg button{flex:1;height:44px;border-radius:20px;font-size:16px;color:#c9c9ce}.seg button[aria-pressed=true]{background:#fff;color:#000;font-weight:600}
+@media (max-width:640px){#barra .d,#barra .v{display:none}#barra .q{width:42px}#vai{min-width:104px;padding:0 18px}h1{font-size:36px}.topo .pil{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){#barra{transition:none}}
+</style></head><body>
+<div class="fundo"></div>
+<main class="tela" id="lista"><div class="meio">
+  <img class="marca" src="logo.svg" alt="Everfinger">
+  <div class="topo"><h1>Roteiros</h1><button class="pil b" id="novo"><svg class="i"><path d="M11 4v14M4 11h14"/></svg>Novo roteiro</button></div>
+  <div id="cards"></div>
+</div></main>
+<main class="tela" id="editor" hidden><div class="meio">
+  <div class="cab"><button class="pil red" id="volta" aria-label="Voltar para os roteiros"><svg class="i"><path d="M13 4l-7 7 7 7"/></svg></button><span class="cresce"></span>
+    <button class="pil" id="colar">Colar texto</button><button class="pil b" id="abre">Abrir para ler</button></div>
+  <input id="tit" placeholder="Nome do roteiro" aria-label="Nome do roteiro" autocomplete="off">
+  <textarea id="txt" placeholder="Cole ou escreva o roteiro aqui." aria-label="Texto do roteiro"></textarea>
+  <p class="nota">O que estiver entre parênteses numa linha só aparece menor, como lembrete de cena. Nos roteiros com seções, como [📍Abertura – 0:00], só as falas entre aspas ficam grandes.</p>
+  <button class="apagar" id="apaga">Apagar este roteiro</button>
+</div></main>
+<main id="ler" hidden>
+  <div id="pal"><div id="rol"></div><div class="som a"></div><div class="som z"></div></div>
+  <div id="seta"></div>
+  <div id="voz" role="status"><span id="vozt"></span><i></i></div>
+  <div id="aj" hidden>
+    <div class="r"><div class="n">Como seguir a leitura<span id="modot"></span></div><div class="seg" id="modo"><button data-v="voz">Ritmo da voz</button><button data-v="pal">Palavras (teste)</button></div></div>
+    <div class="r"><div class="n">Sensibilidade do microfone<span>Aumente se o texto parar enquanto você fala. Diminua se ele andar com barulho da sala.</span></div><div class="seg" id="sens"><button data-v="-1">Baixa</button><button data-v="0">Normal</button><button data-v="1">Alta</button></div></div>
+    <div class="r"><div class="n">Texto</div><div class="seg" id="esp"><button data-v="0">Normal</button><button data-v="1">Espelhado</button></div></div>
+  </div>
+  <div id="barra">
+    <button class="q" id="sai" aria-label="Sair da leitura"><svg class="i"><path d="M13 4l-7 7 7 7"/></svg></button>
+    <button class="q" id="ini" aria-label="Voltar ao início"><svg class="i"><path d="M4 11a7 7 0 1 0 2.2-5M4 3v4h4"/></svg></button><span class="d"></span>
+    <button class="q" id="lm" aria-label="Diminuir a letra"><small>A</small></button><button class="q" id="lM" aria-label="Aumentar a letra">A</button>
+    <button id="vai">Começar</button>
+    <button class="q" id="vm" aria-label="Mais devagar"><svg class="i"><path d="M4 11h14"/></svg></button><span class="v">Ritmo<b id="vv"></b></span><button class="q" id="vM" aria-label="Mais rápido"><svg class="i"><path d="M11 4v14M4 11h14"/></svg></button><span class="d"></span>
+    <button class="q" id="ajb" aria-label="Ajustes"><svg class="i"><path d="M3 6h9M16 6h3M3 16h3M10 16h9"/><circle cx="14" cy="6" r="2"/><circle cx="8" cy="16" r="2"/></svg></button>
+  </div>
+  <div id="aviso" role="alert" hidden></div>
+</main>
+<script src="voz.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},V=EFVoz,K='ef_roteiros',KA='ef_roteiros_ajustes';
+function le(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){avisa('Não consegui guardar neste iPad. Confira o espaço livre.');return false}}
+var A=Object.assign({l:64,vel:1,sens:0,modo:'voz',esp:0},le(KA,{})),R=le(K,null),at=null;
+if(!R){R=[{id:'teste',t:'Teste de voz',x:'Olá! Este é um teste do teleprompter do Everfinger.\nLeia em voz alta, no seu ritmo normal. O texto anda enquanto você fala.\n(Agora fique em silêncio por alguns segundos.)\nQuando você para, o texto espera. Quando volta a falar, ele continua do mesmo lugar.\nSe o texto ficar para trás ou passar na sua frente, arraste com o dedo. O ritmo se ajusta sozinho.\nToque na tela para pausar e ver os botões. Toque em Continuar quando quiser seguir.\n(Mude o tamanho da letra e o ritmo nos botões de baixo.)\nPronto. Agora volte, crie um roteiro novo, cole o seu texto e boa gravação!',m:Date.now()}];grava(K,R)}
+function mostra(q){['lista','editor','ler'].forEach(function(i){$(i).hidden=i!==q})}
+/* ---- lista ---- */
+function falas(x){return V.ler(x).filter(function(b){return b.t==='f'})}
+function tempo(x){var n=falas(x).reduce(function(s,b){return s+b.x.split(/\s+/).reduce(function(a,p){return a+(V.norm(p)?V.silabas(p):0)},0)},0),s=Math.round(n/4.6/10)*10;return !n?'Sem texto':s<60?'Cerca de '+Math.max(10,s)+' segundos de fala':'Cerca de '+Math.floor(s/60)+' min'+(s%60?' '+s%60+' s':'')+' de fala'}
+function lista(){mostra('lista');var c=$('cards');c.textContent='';
+  R.slice().sort(function(a,b){return b.m-a.m}).forEach(function(r){var d=document.createElement('div'),a=document.createElement('button'),b=document.createElement('b'),s=document.createElement('span'),e=document.createElement('button');
+    d.className='card';a.className='ab';b.textContent=r.t||'Sem nome';s.textContent=tempo(r.x);a.append(b,s);a.onclick=function(){at=r;falas(r.x).length?abrir():editor()};
+    e.className='ed';e.setAttribute('aria-label','Editar '+(r.t||'roteiro'));e.innerHTML='<svg class="i"><path d="M4 18l1-4L15 4l3 3L8 17z"/></svg>';e.onclick=function(){at=r;editor()};d.append(a,e);c.append(d)});
+  if(!R.length){var p=document.createElement('p');p.className='nota';p.textContent='Nenhum roteiro ainda. Toque em Novo roteiro para colar o primeiro.';c.append(p)}}
+/* ---- editor ---- */
+function editor(){mostra('editor');$('tit').value=at.t;$('txt').value=at.x;armaApaga(false);bot()}
+function guarda(){if(!at)return;at.t=$('tit').value.trim();at.x=$('txt').value;at.m=Date.now();
+  if(!at.t&&at.x.trim())at.t=at.x.trim().split('\n')[0].replace(/^\W+/u,'').slice(0,48);
+  R=R.filter(function(r){return r!==at});if(at.t||at.x.trim())R.push(at);grava(K,R)}
+function bot(){$('abre').disabled=!falas($('txt').value).length}
+var tg;$('txt').oninput=$('tit').oninput=function(){bot();clearTimeout(tg);tg=setTimeout(guarda,500)};
+$('novo').onclick=function(){at={id:'r'+Date.now(),t:'',x:'',m:Date.now()};editor()};
+$('volta').onclick=function(){clearTimeout(tg);guarda();lista()};
+$('abre').onclick=function(){clearTimeout(tg);guarda();abrir()};
+$('colar').onclick=function(){var t=$('txt');function po(x){if(!x)return;var a=t.selectionStart,v=t.value;t.value=v.trim()?v.slice(0,a)+x+v.slice(t.selectionEnd):x;t.oninput()}
+  if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(po,function(){t.focus()});else t.focus()};
+function armaApaga(s){$('apaga').dataset.s=s?1:'';$('apaga').textContent=s?'Toque de novo para apagar':'Apagar este roteiro'}
+$('apaga').onclick=function(){if(!this.dataset.s){armaApaga(true);setTimeout(function(){armaApaga(false)},4000);return}clearTimeout(tg);R=R.filter(function(r){return r!==at});at=null;grava(K,R);lista()};
+/* ---- leitura ---- */
+var L,W,Y,y=0,alvo=0,H=0,FOCO=.36,rod=false,raf=0,ult=0,arr=null,puxou=0;
+function abrir(){mostra('ler');$('aj').hidden=true;monta();L.p=0;y=alvo=yDe(0);pinta();estado(false);acorda()}
+function monta(){
+  var p0=L?L.p:0,c=document.createElement('div'),s=0;c.className='col';W=[];
+  V.ler(at.x).forEach(function(b){var p=document.createElement('p');if(b.t!=='f'){p.className=b.t;p.textContent=b.x}
+    else b.x.split(/\s+/).forEach(function(w,i){if(i)p.append(' ');var e=document.createElement('span');e.textContent=w;p.append(e);var n=V.norm(w);if(n){W.push({e:e,n:n,s:s});s+=V.silabas(w)}});c.append(p)});
+  var f=document.createElement('p');f.id='fimr';f.textContent='Fim do roteiro';c.append(f);$('rol').textContent='';$('rol').append(c);
+  L=new V.Leitor(s,{vel:A.vel,sens:A.sens});L.p=Math.min(p0,s);mede()}
+function mede(){
+  document.documentElement.style.setProperty('--l',A.l+'px');H=$('ler').clientHeight;
+  // cada linha: silaba em que comeca e altura do centro
+  Y=[];var ant=null;W.forEach(function(w){var t=w.e.offsetTop+w.e.offsetHeight/2;if(ant===null||Math.abs(t-ant)>4){Y.push([w.s,t]);ant=t}});
+  if(Y.length)Y.push([L.total,Y[Y.length-1][1]+A.l*1.34]);
+  $('seta').style.top=H*FOCO-9+'px';$('vv').textContent=Math.round(A.vel*100)+'%';$('pal').className=A.esp?'esp':'';
+  [['modo',A.modo],['sens',A.sens],['esp',A.esp]].forEach(function(q){$(q[0]).querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===String(q[1])))})});
+  $('modot').textContent=A.modo==='voz'?'O texto anda enquanto você fala e para no silêncio.':'Tenta reconhecer cada palavra. Precisa de internet e pode falhar em algumas versões do iPad. Se falhar, volto para o ritmo da voz.'}
+// silaba <-> altura. O texto anda de linha em linha de forma continua, com a linha da vez parada mais tempo.
+function yDe(p){if(!Y.length)return 0;var i=0;while(i<Y.length-2&&Y[i+1][0]<=p)i++;var a=Y[i],b=Y[i+1],k=b[0]>a[0]?Math.min(1,(p-a[0])/(b[0]-a[0])):0;return a[1]+(b[1]-a[1])*k}
+function pDe(q){if(!Y.length)return 0;if(q<=Y[0][1])return 0;for(var i=0;i<Y.length-1;i++)if(q<Y[i+1][1])return Y[i][0]+(Y[i+1][0]-Y[i][0])*(q-Y[i][1])/(Y[i+1][1]-Y[i][1]);return L.total}
+function pinta(){$('rol').style.transform='translate3d(0,'+(H*FOCO-y).toFixed(2)+'px,0)'}
+function quadro(t){raf=0;var dt=Math.min(.1,(t-ult)/1000||.016);ult=t;
+  if(rod){if(an){an.getFloatTimeDomainData(buf);var s=0;for(var i=0;i<buf.length;i++)s+=buf[i]*buf[i];var f=arr?false:L.passo(10*Math.log10(s/buf.length+1e-12),dt);if(!arr)ouve(f)}
+    if(L.p>=L.total&&L.total&&!arr){pausa();$('vai').textContent='De novo'}}
+  if(!arr){alvo=yDe(L.p);var d=alvo-y;y+=d*(1-Math.exp(-dt/(!rod?.14:rec?.55:.32)))}
+  pinta();if(rod||arr||Math.abs(alvo-y)>.3)pede()}
+function pede(){if(!raf){raf=requestAnimationFrame(quadro)}}
+function ouve(f){var c=f?'on':'';if($('voz').className!==c){$('voz').className=c;$('vozt').textContent=f?'Ouvindo você':'Esperando sua voz'}}
+/* microfone */
+var ctx,an,buf,fluxo,rec=null,recT=0,recOk=false,atual=0;
+function erroMic(e){var n=e&&e.name;return n==='NotAllowedError'||n==='SecurityError'?'O microfone não foi liberado. Toque em Começar de novo e escolha Permitir. Se a pergunta não aparecer, abra Ajustes do iPad, Apps, Safari, Microfone.':n==='NotFoundError'?'Não encontrei nenhum microfone neste aparelho.':'Outro app pode estar usando o microfone. Feche-o e toque em Começar de novo.'}
+function liga(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.reject({name:'x'});
+  var X=window.AudioContext||window.webkitAudioContext;if(!ctx||ctx.state==='closed')ctx=new X();var r=ctx.resume();
+  return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(m){
+    fluxo=m;m.getAudioTracks()[0].onended=function(){if(rod){pausa();avisa('O microfone parou. Toque em Continuar para ligar de novo.')}};
+    var s=ctx.createMediaStreamSource(m),h=ctx.createBiquadFilter(),l=ctx.createBiquadFilter();h.type='highpass';h.frequency.value=250;l.type='lowpass';l.frequency.value=3500;
+    an=ctx.createAnalyser();an.fftSize=1024;buf=new Float32Array(1024);s.connect(h);h.connect(l);l.connect(an);var g=ctx.createGain();g.gain.value=0;an.connect(g);g.connect(ctx.destination);/* mudo: so mantem o audio correndo no Safari */
+    ctx.onstatechange=function(){if(rod&&fluxo&&ctx.state!=='running')ctx.resume().catch(function(){pausa();avisa('O microfone foi interrompido. Toque em Continuar.')})};return r}).then(function(){if(ctx.state!=='running')return ctx.resume()})}
+function desliga(){if(ctx)ctx.onstatechange=null;if(fluxo){fluxo.getTracks().forEach(function(t){t.onended=null;t.stop()});fluxo=null}an=null;if(ctx&&ctx.state==='running')ctx.suspend();if(rec){var r=rec;rec=null;r.onend=r.onresult=r.onerror=null;try{r.abort()}catch(e){}}clearInterval(recT)}
+/* palavras: usa o reconhecimento do proprio iPad; se nao responder, volta para o ritmo da voz */
+function palavras(){return new Promise(function(ok,nao){
+  var S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return nao();
+  var inicio=Date.now(),lista=W.map(function(w){return w.n}),ligado=false,sobra=[],ultR=Date.now(),falhas=0;recOk=false;
+  atual=W.findIndex(function(w){return w.s>=L.p});if(atual<0)atual=0;
+  function cria(){var r=rec=new S();r.lang='pt-BR';r.continuous=true;r.interimResults=true;
+    r.onstart=function(){if(!ligado){ligado=true;ok()}};
+    r.onresult=function(e){recOk=true;falhas=0;ultR=Date.now();var t='';for(var i=Math.max(0,e.results.length-3);i<e.results.length;i++)t+=' '+e.results[i][0].transcript;
+      if(arr)return;var h=t.split(/\s+/).map(V.norm).filter(Boolean),k=V.achar(lista,atual,h);ouve(true);
+      if(k!==null){atual=k;var n=W[k+1];L.p=n?n.s:L.total}};
+    r.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='language-not-supported'||e.error==='network')falhas=9};
+    r.onend=function(){if(rec!==r)return;falhas++;if(!ligado)return nao();if(falhas>4)return volta();setTimeout(function(){if(rec===r&&rod)try{cria()}catch(x){volta()}},250)};
+    r.start()}
+  function volta(){if(!rod)return;desliga();liga().then(function(){avisa('O iPad parou de reconhecer as palavras. Continuo pelo ritmo da sua voz.',5000)},function(e){pausa();avisa(erroMic(e))})}
+  try{cria()}catch(e){return nao()}
+  setTimeout(function(){if(!ligado)nao()},4000);
+  recT=setInterval(function(){if(Date.now()-ultR>1200)ouve(false);if(!recOk&&Date.now()-inicio>9000||falhas>8)volta()},400)})}
+/* tela acesa */
+var trava=null;function acorda(){if(navigator.wakeLock&&!trava&&!$('ler').hidden)navigator.wakeLock.request('screen').then(function(t){trava=t;t.onrelease=function(){trava=null}},function(){})}
+function estado(on){rod=on;$('barra').classList.toggle('off',on);$('voz').hidden=!on;$('vai').disabled=false;if(on)$('aj').hidden=true;$('vai').textContent=L.p>0?'Continuar':'Começar'}
+function comeca(){if(rod)return;if(L.p>=L.total)irPara(0);$('aviso').hidden=true;$('vai').disabled=true;$('vai').textContent='Ligando…';acorda();
+  L.voz=new V.Voz({sens:A.sens});L.andou=0;
+  var q=A.modo==='pal'?palavras().catch(function(){desliga();avisa('O reconhecimento de palavras não abriu neste iPad. Continuo pelo ritmo da sua voz.',6000);return liga()}):liga();
+  q.then(function(){if($('ler').hidden){desliga();return}estado(true);ouve(false);$('vozt').textContent='Esperando sua voz';ult=performance.now();pede()},function(e){desliga();estado(false);avisa(erroMic(e))})}
+function pausa(){A.vel=L.vel;grava(KA,A);desliga();estado(false);mede()}
+function irPara(p){L.p=Math.max(0,Math.min(L.total,p));L.andou=0;pede()}
+var ta;function avisa(t,ms){$('aviso').textContent=t;$('aviso').hidden=false;clearTimeout(ta);ta=setTimeout(function(){$('aviso').hidden=true},ms||9000)}
+$('vai').onclick=comeca;
+$('sai').onclick=function(){pausa();if(trava)trava.release();lista()};
+$('ini').onclick=function(){irPara(0);atual=0;$('vai').textContent='Começar'};
+$('ajb').onclick=function(){$('aj').hidden=!$('aj').hidden};
+function letra(d){A.l=Math.max(36,Math.min(110,A.l+d));grava(KA,A);mede();y=alvo=yDe(L.p);pinta()}
+$('lm').onclick=function(){letra(-6)};$('lM').onclick=function(){letra(6)};
+function ritmo(d){A.vel=Math.max(.6,Math.min(1.7,Math.round((A.vel+d)*20)/20));L.vel=A.vel;grava(KA,A);mede()}
+$('vm').onclick=function(){ritmo(-.05)};$('vM').onclick=function(){ritmo(.05)};
+['modo','sens','esp'].forEach(function(k){$(k).onclick=function(e){var b=e.target.closest('button');if(!b)return;A[k]=k==='modo'?b.dataset.v:+b.dataset.v;grava(KA,A);mede()}});
+/* dedo: arrastar corrige a posicao, tocar pausa */
+var P=$('pal');
+P.addEventListener('pointerdown',function(e){if(arr)return;arr={id:e.pointerId,y0:e.clientY,s:y,mv:false};try{P.setPointerCapture(e.pointerId)}catch(x){}});
+P.addEventListener('pointermove',function(e){if(!arr||e.pointerId!==arr.id)return;var d=e.clientY-arr.y0;if(!arr.mv&&Math.abs(d)<9)return;arr.mv=true;y=Math.max(yDe(0),Math.min(yDe(L.total),arr.s-d));pinta()});
+function solta(e){if(!arr||e.pointerId!==arr.id)return;var a=arr;arr=null;
+  if(a.mv){var p=pDe(y);if(rod&&!rec)L.vai(p);else{L.p=p;L.andou=0}var i=W.findIndex(function(w){return w.s>=p});atual=i<0?0:i;if(!rod)$('vai').textContent=p>0?'Continuar':'Começar'}
+  else if(e.type==='pointerup'){if(!$('aj').hidden)$('aj').hidden=true;else if(rod)pausa()}
+  pede()}
+P.addEventListener('pointerup',solta);P.addEventListener('pointercancel',solta);
+document.addEventListener('keydown',function(e){if($('ler').hidden||e.target.tagName==='BUTTON'&&e.key!=='Escape')return;if(e.key===' '){e.preventDefault();rod?pausa():comeca()}else if(e.key==='Escape')$('sai').click()});
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(rod)pausa();if(!$('editor').hidden)guarda()}else acorda()});
+var tr;window.addEventListener('resize',function(){if($('ler').hidden)return;clearTimeout(tr);tr=setTimeout(function(){mede();y=alvo=yDe(L.p);pinta()},120)});
+window.EFT={get L(){return L},get y(){return y},yDe:yDe,get W(){return W}};
+lista();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script></body></html>
