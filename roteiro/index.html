@@ -22,6 +22,20 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .meio{max-width:760px;margin:0 auto}
 .pil{height:52px;padding:0 24px;border-radius:26px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:17px;white-space:nowrap}
 .pil.b{background:#fff;color:#000;font-weight:600;box-shadow:none}.pil:active{opacity:.65}.pil[disabled]{opacity:.35}
+/* login */
+#login{display:flex;flex-direction:column}#login .meio{width:100%;max-width:400px;margin:auto}
+#login .marca{margin:0 auto 40px}
+#login h1{font-size:36px;margin-bottom:26px}
+#login label{display:block;font-size:15px;color:#c9c9ce;margin-bottom:18px}
+#login .cx{display:flex;align-items:center;margin-top:8px;height:58px;border-radius:20px;background:rgba(18,18,20,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+#login .cx:focus-within{box-shadow:inset 0 0 0 2px #fff}
+#login input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;padding:0 20px;font-size:18px;color:#fff;border-radius:20px;-webkit-appearance:none}
+#login input:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff;transition:background-color 99999s}
+#verS{height:58px;padding:0 20px;font-size:15px;color:#c9c9ce}
+#entra{width:100%;height:58px;border-radius:29px;margin-top:8px}
+#esq{display:block;margin:10px auto 0;height:48px;padding:0 16px;font-size:15px;color:#c9c9ce}
+#lmsg{min-height:46px;margin:8px 0 0;font-size:15px;line-height:1.5;text-align:center;color:#ff8a9c}#lmsg.ok{color:#fff}
+.sair{color:#a3a3a8;font-size:15px;height:48px;padding:0 4px;margin-top:20px}
 /* lista */
 .marca{display:block;width:210px;margin:0 0 44px}
 h1{font-weight:300;font-size:46px;letter-spacing:-.03em;margin:0;line-height:1.05}
@@ -70,10 +84,22 @@ h1{font-weight:300;font-size:46px;letter-spacing:-.03em;margin:0;line-height:1.0
 @media (prefers-reduced-motion:reduce){#barra{transition:none}}
 </style></head><body>
 <div class="fundo"></div>
-<main class="tela" id="lista"><div class="meio">
+<main class="tela" id="login" hidden><div class="meio">
+  <img class="marca" src="logo.svg" alt="Everfinger">
+  <form id="lf" novalidate>
+    <h1>Entrar</h1>
+    <label for="lu">E-mail<span class="cx"><input id="lu" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></span></label>
+    <label for="ls">Senha<span class="cx"><input id="ls" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false"><button type="button" id="verS" aria-label="Mostrar senha">Mostrar</button></span></label>
+    <button class="pil b" id="entra">Entrar</button>
+    <button type="button" id="esq">Esqueci minha senha</button>
+    <p id="lmsg" role="alert"></p>
+  </form>
+</div></main>
+<main class="tela" id="lista" hidden><div class="meio">
   <img class="marca" src="logo.svg" alt="Everfinger">
   <div class="topo"><h1>Roteiros</h1><button class="pil b" id="novo"><svg class="i"><path d="M11 4v14M4 11h14"/></svg>Novo roteiro</button></div>
   <div id="cards"></div>
+  <button class="sair" id="sairConta">Sair da conta</button>
 </div></main>
 <main class="tela" id="editor" hidden><div class="meio">
   <div class="cab"><button class="pil red" id="volta" aria-label="Voltar para os roteiros"><svg class="i"><path d="M13 4l-7 7 7 7"/></svg></button><span class="cresce"></span>
@@ -110,7 +136,7 @@ function le(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){retu
 function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){avisa('Não consegui guardar neste iPad. Confira o espaço livre.');return false}}
 var A=Object.assign({l:64,vel:1,sens:0,modo:'voz',esp:0},le(KA,{})),R=le(K,null),at=null;
 if(!R){R=[{id:'teste',t:'Teste de voz',x:'Olá! Este é um teste do teleprompter do Everfinger.\nLeia em voz alta, no seu ritmo normal. O texto anda enquanto você fala.\n(Agora fique em silêncio por alguns segundos.)\nQuando você para, o texto espera. Quando volta a falar, ele continua do mesmo lugar.\nSe o texto ficar para trás ou passar na sua frente, arraste com o dedo. O ritmo se ajusta sozinho.\nToque na tela para pausar e ver os botões. Toque em Continuar quando quiser seguir.\n(Mude o tamanho da letra e o ritmo nos botões de baixo.)\nPronto. Agora volte, crie um roteiro novo, cole o seu texto e boa gravação!',m:Date.now()}];grava(K,R)}
-function mostra(q){['lista','editor','ler'].forEach(function(i){$(i).hidden=i!==q})}
+function mostra(q){['login','lista','editor','ler'].forEach(function(i){$(i).hidden=i!==q})}
 /* ---- lista ---- */
 function falas(x){return V.ler(x).filter(function(b){return b.t==='f'})}
 function tempo(x){var n=falas(x).reduce(function(s,b){return s+b.x.split(/\s+/).reduce(function(a,p){return a+(V.norm(p)?V.silabas(p):0)},0)},0),s=Math.round(n/4.6/10)*10;return !n?'Sem texto':s<60?'Cerca de '+Math.max(10,s)+' segundos de fala':'Cerca de '+Math.floor(s/60)+' min'+(s%60?' '+s%60+' s':'')+' de fala'}
@@ -221,8 +247,29 @@ P.addEventListener('pointerup',solta);P.addEventListener('pointercancel',solta);
 document.addEventListener('keydown',function(e){if($('ler').hidden||e.target.tagName==='BUTTON'&&e.key!=='Escape')return;if(e.key===' '){e.preventDefault();rod?pausa():comeca()}else if(e.key==='Escape')$('sai').click()});
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(rod)pausa();if(!$('editor').hidden)guarda()}else acorda()});
 var tr;window.addEventListener('resize',function(){if($('ler').hidden)return;clearTimeout(tr);tr=setTimeout(function(){mede();y=alvo=yDe(L.p);pinta()},120)});
+/* ---- login: a mesma conta do Everfinger (Firebase Auth). So o professor entra. ---- */
+var KL='ef_roteiros_login',CONTAS=['admin@everfinger.com.br'],FK='AIzaSyCBU6eeAyDri59c18ah2VB11V1NNh-U-jw',IT='https://identitytoolkit.googleapis.com/v1/accounts:';
+function manda(u,corpo,form){return fetch(u,{method:'POST',headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'},body:form?corpo:JSON.stringify(corpo)}).catch(function(){throw new Error('REDE')}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error&&j.error.message||'ERRO '+r.status);return j})})}
+function email(){var u=$('lu').value.trim().toLowerCase();return u&&u.indexOf('@')<0?u+'@everfinger.com.br':u}
+function lmsg(t,ok){$('lmsg').textContent=t;$('lmsg').className=ok?'ok':''}
+function pedeLogin(t){mostra('login');$('ls').value='';lmsg(t||'')}
+function erroLogin(e){var m=e.message;return m==='REDE'?'Sem conexão. Para entrar pela primeira vez, o iPad precisa de internet.':/TOO_MANY/.test(m)?'Muitas tentativas. Espere alguns minutos e tente de novo.':/PASSWORD|LOGIN|EMAIL/.test(m)?'E-mail ou senha incorretos.':'Não consegui entrar agora. Tente de novo em instantes.'}
+$('lf').onsubmit=function(ev){ev.preventDefault();var u=email(),s=$('ls').value;if(!u||!s){lmsg('Preencha o e-mail e a senha.');return}
+  var b=$('entra');b.disabled=true;b.textContent='Entrando…';lmsg('');
+  manda(IT+'signInWithPassword?key='+FK,{email:u,password:s,returnSecureToken:true}).then(function(j){
+    if(CONTAS.indexOf(String(j.email).toLowerCase())<0){lmsg('Esta conta não tem acesso aos roteiros.');return}
+    if(!grava(KL,{e:j.email,r:j.refreshToken})){lmsg('Não consegui guardar o login neste iPad.');return}$('ls').value='';lista()
+  },function(e){lmsg(erroLogin(e))}).then(function(){b.disabled=false;b.textContent='Entrar'})};
+$('verS').onclick=function(){var v=$('ls').type==='password';$('ls').type=v?'text':'password';this.textContent=v?'Ocultar':'Mostrar';this.setAttribute('aria-label',v?'Ocultar senha':'Mostrar senha')};
+$('esq').onclick=function(){var u=email(),b=this;if(!u){lmsg('Escreva seu e-mail e toque de novo em Esqueci minha senha.');return}if(CONTAS.indexOf(u)<0){lmsg('Esta conta não tem acesso aos roteiros.');return}b.disabled=true;
+  fetch('https://everfinger-hotmart.rafaelfagundesilva.workers.dev/senha',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:u})}).then(function(r){if(!r.ok)throw 0}).catch(function(){return manda(IT+'sendOobCode?key='+FK,{requestType:'PASSWORD_RESET',email:u})})
+  .then(function(){lmsg('Enviei um e-mail para você criar uma senha nova.',true)},function(e){lmsg(e.message==='REDE'?'Sem conexão. Confira a internet do iPad.':'Não consegui enviar o e-mail agora. Tente de novo em instantes.')}).then(function(){b.disabled=false})};
+$('sairConta').onclick=function(){try{localStorage.removeItem(KL)}catch(e){}pedeLogin()};
+function entra(){var d=le(KL,null);if(!d||!d.r){pedeLogin();return}lista();
+  // confere a conta com calma; sem internet, continua aberto
+  manda('https://securetoken.googleapis.com/v1/token?key='+FK,'grant_type=refresh_token&refresh_token='+encodeURIComponent(d.r),1).then(function(j){if(j.refresh_token){d.r=j.refresh_token;grava(KL,d)}},function(e){if(/TOKEN|USER/.test(e.message)){try{localStorage.removeItem(KL)}catch(x){}if($('ler').hidden){if(!$('editor').hidden)guarda();pedeLogin('Entre de novo para continuar.')}}})}
 window.EFT={get L(){return L},get y(){return y},yDe:yDe,get W(){return W}};
-lista();
+entra();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
 </script></body></html>
